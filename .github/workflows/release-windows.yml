@@ -1,0 +1,86 @@
+name: Release Windows
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version, such as 1.2.0. Empty uses the one in pubspec.yaml."
+        type: string
+      notes:
+        description: "Extra text for the top of the release notes"
+        type: string
+      prerelease:
+        description: "Mark as a pre-release"
+        type: boolean
+        default: false
+
+concurrency: release-windows
+
+jobs:
+  release:
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Work out the version
+        env:
+          REQUESTED: ${{ inputs.version }}
+        run: |
+          version="${REQUESTED:-$(sed -n 's/^version: *\([^+[:space:]]*\).*/\1/p' pubspec.yaml)}"
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::'$version' is not a version like 1.2.0"; exit 1; }
+          if gh release view "windows-v$version" > /dev/null 2>&1; then
+            echo "::error::windows-v$version is already released. Enter a newer version."
+            exit 1
+          fi
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.41.6
+          cache: true
+
+      - name: Build the app, the installer and the zip
+        shell: pwsh
+        run: |
+          flutter pub get
+          flutter build windows --release --build-name="$env:VERSION" --build-number="$env:GITHUB_RUN_NUMBER"
+          if ($LASTEXITCODE -ne 0) { throw 'The Windows build failed.' }
+
+          function Find-Compiler {
+            Get-ChildItem "${env:ProgramFiles(x86)}\Inno Setup *\ISCC.exe", "$env:ProgramFiles\Inno Setup *\ISCC.exe" -ErrorAction SilentlyContinue |
+              Select-Object -First 1
+          }
+          if (-not (Find-Compiler)) { choco install innosetup --no-progress --yes }
+          $compiler = Find-Compiler
+          if (-not $compiler) { throw 'Inno Setup was not installed.' }
+          & $compiler.FullName installer\docket.iss
+          if ($LASTEXITCODE -ne 0) { throw "Inno Setup failed with code $LASTEXITCODE." }
+
+          Copy-Item build\installer\DocketSetup-*.exe "DocketSetup-$env:VERSION.exe"
+          Compress-Archive -Path build\windows\x64\runner\Release\* -DestinationPath "docket-$env:VERSION-windows.zip"
+
+      - name: Publish the release
+        env:
+          EXTRA: ${{ inputs.notes }}
+          PRERELEASE: ${{ inputs.prerelease }}
+        run: |
+          previous=$(git describe --tags --abbrev=0 --match 'windows-v*' 2> /dev/null || true)
+          {
+            printf '%s\n\n' "$EXTRA"
+            git log --no-merges --pretty='- %s' "${previous:+$previous..}HEAD"
+          } > notes.md
+          gh release create "windows-v$VERSION" "DocketSetup-$VERSION.exe" "docket-$VERSION-windows.zip" \
+            --target "$GITHUB_SHA" \
+            --title "Docket for Windows $VERSION" \
+            --notes-file notes.md \
+            --prerelease="$PRERELEASE"

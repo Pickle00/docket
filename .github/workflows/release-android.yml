@@ -1,0 +1,95 @@
+name: Release Android
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version, such as 1.2.0. Empty uses the one in pubspec.yaml."
+        type: string
+      notes:
+        description: "Extra text for the top of the release notes"
+        type: string
+      prerelease:
+        description: "Mark as a pre-release"
+        type: boolean
+        default: false
+
+concurrency: release-android
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Work out the version
+        env:
+          REQUESTED: ${{ inputs.version }}
+        run: |
+          version="${REQUESTED:-$(sed -n 's/^version: *\([^+[:space:]]*\).*/\1/p' pubspec.yaml)}"
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::'$version' is not a version like 1.2.0"; exit 1; }
+          if gh release view "android-v$version" > /dev/null 2>&1; then
+            echo "::error::android-v$version is already released. Enter a newer version."
+            exit 1
+          fi
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.41.6
+          cache: true
+
+      - name: Set up the signing key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "::warning::No signing key in the repository secrets. Signing with a debug key."
+            exit 0
+          fi
+          echo "$KEYSTORE_BASE64" | base64 --decode > android/app/release.jks
+          password="${KEYSTORE_PASSWORD//\\/\\\\}"
+          printf '%s\n' \
+            "storeFile=release.jks" \
+            "storePassword=$password" \
+            "keyAlias=docket" \
+            "keyPassword=$password" > android/key.properties
+          echo "SIGNED=true" >> "$GITHUB_ENV"
+
+      - name: Build the APK
+        run: |
+          flutter pub get
+          flutter build apk --release --build-name="$VERSION" --build-number="$GITHUB_RUN_NUMBER"
+          cp build/app/outputs/flutter-apk/app-release.apk "docket-$VERSION-android.apk"
+
+      - name: Publish the release
+        env:
+          EXTRA: ${{ inputs.notes }}
+          PRERELEASE: ${{ inputs.prerelease }}
+        run: |
+          previous=$(git describe --tags --abbrev=0 --match 'android-v*' 2> /dev/null || true)
+          {
+            printf '%s\n\n' "$EXTRA"
+            git log --no-merges --pretty='- %s' "${previous:+$previous..}HEAD"
+            if [ "${SIGNED:-}" != "true" ]; then
+              printf '\n> Signed with a temporary key. Uninstall an older Docket before installing it.\n'
+            fi
+          } > notes.md
+          gh release create "android-v$VERSION" "docket-$VERSION-android.apk" \
+            --target "$GITHUB_SHA" \
+            --title "Docket for Android $VERSION" \
+            --notes-file notes.md \
+            --prerelease="$PRERELEASE"
