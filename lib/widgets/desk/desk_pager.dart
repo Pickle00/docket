@@ -25,6 +25,23 @@ class _DeskPagerState extends State<DeskPager> {
   final PageController _controller = PageController();
   final ValueNotifier<int> _page = ValueNotifier(0);
 
+  /// Whether any of the page at [index] is in view, as it is mid swipe.
+  bool _shows(int index) {
+    final scrolled =
+        _controller.hasClients && _controller.position.hasContentDimensions;
+    final place = scrolled ? _controller.page! : _page.value.toDouble();
+    // A settled page can be a hair off a whole number.
+    return (place - index).abs() < 0.999;
+  }
+
+  /// Stops the animations and timers of a page that cannot be seen, which
+  /// would otherwise go on while it is kept alive.
+  Widget _still(int index, Widget page) => ListenableBuilder(
+    listenable: _controller,
+    child: page,
+    builder: (_, child) => TickerMode(enabled: _shows(index), child: child!),
+  );
+
   @override
   void dispose() {
     _controller.dispose();
@@ -45,7 +62,10 @@ class _DeskPagerState extends State<DeskPager> {
           controller: _controller,
           scrollDirection: widget.axis,
           onPageChanged: (page) => _page.value = page,
-          children: [for (final page in widget.pages) _KeptAlive(child: page)],
+          children: [
+            for (final (index, page) in widget.pages.indexed)
+              _KeptAlive(child: _still(index, page)),
+          ],
         ),
       ),
       Positioned.fill(

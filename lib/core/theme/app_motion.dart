@@ -9,6 +9,10 @@ abstract final class AppMotion {
   /// when the next one arrives.
   static const Duration reading = Duration(seconds: 1);
 
+  /// How often a song's progress is redrawn. The bar moves so slowly that
+  /// drawing it on every frame shows no difference.
+  static const Duration progressStep = Duration(milliseconds: 250);
+
   /// How long a bar stays where it was dragged to while the PC catches up.
   static const Duration settle = Duration(milliseconds: 1500);
 

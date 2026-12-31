@@ -44,10 +44,10 @@ Windows app, in `build\windows\x64\runner\Release` (keep the whole folder togeth
 flutter build windows --release
 ```
 
-Android app, at `build\app\outputs\flutter-apk\app-release.apk` (signed with debug keys, so for your own phone):
+Android app, one APK per processor type in `build\app\outputs\flutter-apk` (signed with debug keys, so for your own phone). Most phones need `app-arm64-v8a-release.apk`:
 
 ```powershell
-flutter build apk --release
+flutter build apk --release --split-per-abi
 ```
 
 Windows installer: install [Inno Setup 6](https://jrsoftware.org/isdl.php), build the Windows app, then open `installer\docket.iss` and press Compile. The setup file lands in `build\installer`.

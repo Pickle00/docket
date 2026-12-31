@@ -1,3 +1,4 @@
+import 'package:docket/core/theme/app_motion.dart';
 import 'package:docket/core/theme/app_radii.dart';
 import 'package:docket/core/theme/desk_colors.dart';
 import 'package:docket/core/theme/desk_sizes.dart';
@@ -24,6 +25,7 @@ class SongProgress extends StatelessWidget {
       child: SongPosition(
         playback: desk.playback,
         durationMs: length,
+        every: AppMotion.progressStep,
         builder: (context, position) => Semantics(
           label:
               'Song position ${formatSongTime(position)} '

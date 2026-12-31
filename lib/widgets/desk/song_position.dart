@@ -3,31 +3,28 @@ import 'dart:async';
 import 'package:docket/core/utils/playback_utils.dart';
 import 'package:docket/models/song_model.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/scheduler.dart';
 
-/// Rebuilds its child as the song moves on: every frame for a moving bar, or
-/// a few times a second when [every] is given. A paused song rebuilds nothing.
+/// Rebuilds its child as the song moves on, [every] so often. A paused song
+/// rebuilds nothing.
 class SongPosition extends StatefulWidget {
   const SongPosition({
     required this.playback,
     required this.durationMs,
     required this.builder,
-    this.every,
+    required this.every,
     super.key,
   });
 
   final PlaybackModel? playback;
   final int durationMs;
-  final Duration? every;
+  final Duration every;
   final Widget Function(BuildContext context, int positionMs) builder;
 
   @override
   State<SongPosition> createState() => _SongPositionState();
 }
 
-class _SongPositionState extends State<SongPosition>
-    with SingleTickerProviderStateMixin {
-  late final Ticker _ticker = createTicker((_) => setState(() {}));
+class _SongPositionState extends State<SongPosition> {
   Timer? _timer;
   bool _visible = true;
 
@@ -49,20 +46,14 @@ class _SongPositionState extends State<SongPosition>
 
   void _follow() {
     _timer?.cancel();
-    _ticker.stop();
-    // A hidden window must not be drawn, so the timer stops with the ticker.
+    // A hidden page or window must not be redrawn.
     if (!_visible || !(widget.playback?.playing ?? false)) return;
-    if (widget.every case final every?) {
-      _timer = Timer.periodic(every, (_) => setState(() {}));
-    } else {
-      _ticker.start();
-    }
+    _timer = Timer.periodic(widget.every, (_) => setState(() {}));
   }
 
   @override
   void dispose() {
     _timer?.cancel();
-    _ticker.dispose();
     super.dispose();
   }
 
