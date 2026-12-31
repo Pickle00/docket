@@ -5,6 +5,7 @@ import 'package:docket/core/utils/song_palette.dart';
 import 'package:docket/models/desk_model.dart';
 import 'package:docket/models/lyrics_model.dart';
 import 'package:docket/widgets/desk/plain_lyrics.dart';
+import 'package:docket/widgets/desk/song_controls.dart';
 import 'package:docket/widgets/desk/song_cover.dart';
 import 'package:docket/widgets/desk/song_heading.dart';
 import 'package:docket/widgets/desk/song_progress.dart';
@@ -51,6 +52,10 @@ class LyricsView extends StatelessWidget {
                   'Not synced, scroll to read',
                   style: DeskTypography.body.copyWith(color: secondary),
                 ),
+              SongControls(
+                playing: desk.playback?.playing ?? false,
+                compact: true,
+              ),
             ],
           ),
           Expanded(

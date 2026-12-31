@@ -86,6 +86,7 @@ abstract final class DeskSizes {
   static const double playerGap = 44;
   static const double playerWidth = 467;
   static const double controlGap = 22;
+  static const double controlGapCompact = 6;
   static const double blur = 60;
   static const double backdropOverflow = 1.2;
 

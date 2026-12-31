@@ -4,8 +4,7 @@ import 'package:docket/core/theme/desk_typography.dart';
 import 'package:docket/core/utils/song_palette.dart';
 import 'package:docket/models/desk_model.dart';
 import 'package:docket/models/lyrics_model.dart';
-import 'package:docket/models/song_model.dart';
-import 'package:docket/widgets/desk/song_button.dart';
+import 'package:docket/widgets/desk/song_controls.dart';
 import 'package:docket/widgets/desk/song_cover.dart';
 import 'package:docket/widgets/desk/song_heading.dart';
 import 'package:docket/widgets/desk/song_progress.dart';
@@ -55,21 +54,7 @@ class PlayerView extends StatelessWidget {
                       ),
                     ),
                   SongProgress(desk: desk),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    spacing: DeskSizes.controlGap,
-                    children: [
-                      _skip(MusicCommand.previous, playing),
-                      SongButton(
-                        command: MusicCommand.playPause,
-                        playing: playing,
-                        size: DeskSizes.buttonLarge,
-                        iconSize: DeskSizes.buttonLargeIcon,
-                        filled: true,
-                      ),
-                      _skip(MusicCommand.next, playing),
-                    ],
-                  ),
+                  SongControls(playing: playing),
                 ],
               ),
             ),
@@ -78,10 +63,4 @@ class PlayerView extends StatelessWidget {
       ),
     );
   }
-
-  Widget _skip(MusicCommand command, bool playing) => SongButton(
-    command: command,
-    playing: playing,
-    iconSize: DeskSizes.skipIcon,
-  );
 }
