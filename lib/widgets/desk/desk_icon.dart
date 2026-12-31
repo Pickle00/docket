@@ -1,7 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
-enum DeskGlyph { play, pause, previous, next, cpu, gpu, memory, disk, down, up }
+enum DeskGlyph {
+  play,
+  pause,
+  previous,
+  next,
+  cpu,
+  gpu,
+  memory,
+  disk,
+  down,
+  up,
+  volume,
+  muted,
+  close,
+}
 
 /// One of the icons from the Figma file.
 class DeskIcon extends StatelessWidget {

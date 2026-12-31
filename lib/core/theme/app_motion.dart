@@ -9,6 +9,9 @@ abstract final class AppMotion {
   /// when the next one arrives.
   static const Duration reading = Duration(seconds: 1);
 
+  /// How long a bar stays where it was dragged to while the PC catches up.
+  static const Duration settle = Duration(milliseconds: 1500);
+
   /// One outward pulse of the search drawing.
   static const Duration searchPulse = Duration(milliseconds: 2400);
 

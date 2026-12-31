@@ -16,6 +16,7 @@ add_executable(${BINARY_NAME} WIN32
   "readers/spotify_reader.cpp"
   "readers/system_reader.cpp"
   "readers/text.cpp"
+  "readers/volume_reader.cpp"
   "main.cpp"
   "utils.cpp"
   "win32_window.cpp"

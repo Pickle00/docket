@@ -19,6 +19,7 @@ import 'package:docket/core/services/spotify_service.dart';
 import 'package:docket/core/services/startup_service.dart';
 import 'package:docket/core/services/switched_player.dart';
 import 'package:docket/core/services/tray_service.dart';
+import 'package:docket/core/services/volume_service.dart';
 import 'package:docket/core/services/youtube_music_service.dart';
 import 'package:docket/core/storage/lyrics_cache.dart';
 import 'package:docket/repositories/desk_feed_repo/desk_feed_repo.dart';
@@ -71,6 +72,7 @@ void _configureDeskFeed() {
     ..registerLazySingleton(() => MusicSettingsRepo(store: sl()))
     ..registerFactory(() => MusicSettingsBloc(repo: sl()))
     ..registerLazySingleton(PcMonitorService.new)
+    ..registerLazySingleton(VolumeService.new)
     ..registerLazySingleton(SpotifyService.new)
     ..registerLazySingleton(
       () => YoutubeMusicService(
@@ -105,6 +107,7 @@ void _configureDeskFeed() {
         monitor: sl(),
         music: sl(),
         lyrics: sl(),
+        volume: sl(),
       ),
     )
     ..registerFactory(() => DeskBloc(feed: sl()));

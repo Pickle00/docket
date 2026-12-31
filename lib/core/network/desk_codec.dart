@@ -7,6 +7,7 @@ import 'package:docket/models/link_message_model.dart';
 import 'package:docket/models/lyrics_model.dart';
 import 'package:docket/models/resources_model.dart';
 import 'package:docket/models/song_model.dart';
+import 'package:docket/models/volume_model.dart';
 import 'package:image/image.dart';
 
 /// Turns news for the display into messages on the link.
@@ -38,14 +39,44 @@ import 'package:image/image.dart';
     data: resources.toJson(),
     image: null,
   ),
+  VolumeUpdate(:final volume) => (
+    type: LinkMessageType.volume,
+    data: {'volume': volume?.toJson()},
+    image: null,
+  ),
   ConnectionUpdate() => null,
 };
+
+/// The mixer change a `command` asks for, or null when it asks for none.
+({int channel, int? level, bool? muted})? decodeVolumeCommand(
+  Map<String, dynamic> data,
+) => switch (data) {
+  {
+    'action': LinkAction.setLevel,
+    'channel': final int channel,
+    'level': final int level,
+  }
+      when _isChannel(channel) && level >= 0 && level <= 100 =>
+    (channel: channel, level: level, muted: null),
+  {
+    'action': LinkAction.setMuted,
+    'channel': final int channel,
+    'muted': final bool muted,
+  }
+      when _isChannel(channel) =>
+    (channel: channel, level: null, muted: muted),
+  _ => null,
+};
+
+/// The mixer's ids are small numbers, as Windows counts them.
+bool _isChannel(int channel) => channel >= 0 && channel <= 0x7FFFFFFF;
 
 /// Reads those messages back, trusting nothing about them.
 class DeskDecoder {
   static const int _maxText = 300;
   static const int _maxLines = 1000;
   static const int _maxListed = 8;
+  static const int _maxVolumeApps = 32;
   static const int _maxSongMs = 24 * 60 * 60 * 1000;
   static const int maxCoverSide = 600;
 
@@ -104,6 +135,9 @@ class DeskDecoder {
         );
       case LinkMessageType.resources:
         return DeskUpdate.resources(_resources(data));
+      case LinkMessageType.volume:
+        final json = data['volume'] as Map<String, dynamic>?;
+        return DeskUpdate.volume(json == null ? null : _volume(json));
       default:
         return null;
     }
@@ -144,6 +178,18 @@ class DeskDecoder {
             drive.copyWith(name: _clip(drive.name)),
         ],
       ),
+    );
+  }
+
+  VolumeModel _volume(Map<String, dynamic> json) {
+    final volume = VolumeModel.fromJson(json);
+    VolumeChannelModel checked(VolumeChannelModel channel) => channel.copyWith(
+      name: _clip(channel.name),
+      level: channel.level.clamp(0, 100),
+    );
+    return VolumeModel(
+      master: checked(volume.master),
+      apps: [for (final app in volume.apps.take(_maxVolumeApps)) checked(app)],
     );
   }
 

@@ -7,6 +7,7 @@ import 'package:docket/core/network/link_protocol.dart';
 import 'package:docket/core/services/desk_feed.dart';
 import 'package:docket/core/services/now_playing_service.dart';
 import 'package:docket/core/services/pc_monitor_service.dart';
+import 'package:docket/core/services/volume_service.dart';
 import 'package:docket/core/utils/app_clock.dart';
 import 'package:docket/core/utils/cover_utils.dart';
 import 'package:docket/core/utils/playback_utils.dart';
@@ -16,10 +17,12 @@ import 'package:docket/models/link_status_model.dart';
 import 'package:docket/models/lyrics_model.dart';
 import 'package:docket/models/resources_model.dart';
 import 'package:docket/models/song_model.dart';
+import 'package:docket/models/volume_model.dart';
 import 'package:docket/repositories/desktop_link_repo/desktop_link_repo.dart';
 import 'package:docket/repositories/lyrics_repo/lyrics_repo.dart';
 
-/// Sends the song, its lyrics, and the PC's usage to the connected phone.
+/// Sends the song, its lyrics, the PC's usage, and its volume mixer to the
+/// connected phone.
 /// Without a connected phone it reads nothing and sends nothing.
 class PhoneFeedService implements DeskFeed {
   PhoneFeedService({
@@ -27,10 +30,12 @@ class PhoneFeedService implements DeskFeed {
     required PcMonitorService monitor,
     required NowPlayingService music,
     required LyricsRepo lyrics,
+    required VolumeService volume,
   }) : _link = link,
        _monitor = monitor,
        _music = music,
-       _lyrics = lyrics;
+       _lyrics = lyrics,
+       _volume = volume;
 
   static const Duration _positionEvery = Duration(seconds: 5);
 
@@ -47,12 +52,14 @@ class PhoneFeedService implements DeskFeed {
   final PcMonitorService _monitor;
   final NowPlayingService _music;
   final LyricsRepo _lyrics;
+  final VolumeService _volume;
 
   final StreamController<DeskUpdate> _updates = StreamController.broadcast();
   StreamSubscription<bool>? _connections;
   StreamSubscription<LinkMessageModel>? _commands;
   StreamSubscription<ResourcesModel>? _resources;
   StreamSubscription<PlayerModel?>? _player;
+  StreamSubscription<VolumeModel?>? _mixer;
   Timer? _positionTimer;
   Timer? _lyricsTimer;
   Timer? _silenceTimer;
@@ -87,9 +94,25 @@ class PhoneFeedService implements DeskFeed {
   @override
   void control(MusicCommand command) => unawaited(_music.control(command));
 
+  @override
+  void setLevel(int channel, int level) =>
+      unawaited(_volume.setLevel(channel, level));
+
+  @override
+  void setMuted(int channel, {required bool muted}) =>
+      unawaited(_volume.setMuted(channel, muted: muted));
+
   void _onCommand(LinkMessageModel message) {
     final command = MusicCommand.values.asNameMap()[message.data['action']];
-    if (command != null) control(command);
+    if (command != null) return control(command);
+    switch (decodeVolumeCommand(message.data)) {
+      case (:final channel, :final level?, muted: _):
+        setLevel(channel, level);
+      case (:final channel, level: _, :final muted?):
+        setMuted(channel, muted: muted);
+      default:
+        break;
+    }
   }
 
   /// The players and the monitor report their full state when they start, so
@@ -104,6 +127,9 @@ class PhoneFeedService implements DeskFeed {
       (reading) => _emit(DeskUpdate.resources(reading)),
     );
     _player ??= _music.song.listen(_onPlayer);
+    _mixer ??= _volume.watch().listen(
+      (volume) => _emit(DeskUpdate.volume(volume)),
+    );
   }
 
   Future<void> _end() async {
@@ -113,10 +139,13 @@ class PhoneFeedService implements DeskFeed {
     _forgetSong();
     final resources = _resources;
     final player = _player;
+    final mixer = _mixer;
     _resources = null;
     _player = null;
+    _mixer = null;
     await resources?.cancel();
     await player?.cancel();
+    await mixer?.cancel();
   }
 
   void _forgetSong() {

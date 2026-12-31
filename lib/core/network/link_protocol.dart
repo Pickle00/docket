@@ -8,7 +8,7 @@ abstract final class LinkProtocol {
   static const int maxTextBytes = 256 * 1024;
   static const int maxImageBytes = 1024 * 1024;
   static const int maxMessagesPerSecondFromPc = 20;
-  static const int maxMessagesPerSecondFromPhone = 5;
+  static const int maxMessagesPerSecondFromPhone = 20;
 
   /// Connections that have not proven who they are yet.
   static const int maxPendingConnections = 4;
@@ -34,6 +34,7 @@ abstract final class LinkMessageType {
   static const String lyrics = 'lyrics';
   static const String position = 'position';
   static const String resources = 'resources';
+  static const String volume = 'volume';
 
   /// A binary message: the picture that the last `cover` announced.
   static const String image = 'image';
@@ -42,7 +43,7 @@ abstract final class LinkMessageType {
   static const String command = 'command';
 
   static const Set<String> display = {
-    song, cover, image, lyrics, position, resources, //
+    song, cover, image, lyrics, position, resources, volume, //
   };
 
   static const Set<String> known = {
@@ -50,6 +51,12 @@ abstract final class LinkMessageType {
     pairNonce, pairReveal, pairConfirm, pairCancel, pairDone,
     command, ...display,
   };
+}
+
+/// What a `command` can ask besides controlling the song.
+abstract final class LinkAction {
+  static const String setLevel = 'setLevel';
+  static const String setMuted = 'setMuted';
 }
 
 /// Waiting times. Replaceable so that slow paths can be exercised quickly.

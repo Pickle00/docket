@@ -16,7 +16,8 @@ mixin _$DeskModel {
 
 /// While false, everything here is from before the connection was lost.
  bool get connected; SongModel? get song; CoverModel? get cover; PlaybackModel? get playback;/// Null while the PC is still looking for them.
- LyricsModel? get lyrics;/// The last minute of readings, newest last.
+ LyricsModel? get lyrics;/// Null without a connection, or when the PC has no sound output.
+ VolumeModel? get volume;/// The last minute of readings, newest last.
  List<ReadingModel> get history;
 /// Create a copy of DeskModel
 /// with the given fields replaced by the non-null parameter values.
@@ -28,16 +29,16 @@ $DeskModelCopyWith<DeskModel> get copyWith => _$DeskModelCopyWithImpl<DeskModel>
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is DeskModel&&(identical(other.connected, connected) || other.connected == connected)&&(identical(other.song, song) || other.song == song)&&(identical(other.cover, cover) || other.cover == cover)&&(identical(other.playback, playback) || other.playback == playback)&&(identical(other.lyrics, lyrics) || other.lyrics == lyrics)&&const DeepCollectionEquality().equals(other.history, history));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is DeskModel&&(identical(other.connected, connected) || other.connected == connected)&&(identical(other.song, song) || other.song == song)&&(identical(other.cover, cover) || other.cover == cover)&&(identical(other.playback, playback) || other.playback == playback)&&(identical(other.lyrics, lyrics) || other.lyrics == lyrics)&&(identical(other.volume, volume) || other.volume == volume)&&const DeepCollectionEquality().equals(other.history, history));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,connected,song,cover,playback,lyrics,const DeepCollectionEquality().hash(history));
+int get hashCode => Object.hash(runtimeType,connected,song,cover,playback,lyrics,volume,const DeepCollectionEquality().hash(history));
 
 @override
 String toString() {
-  return 'DeskModel(connected: $connected, song: $song, cover: $cover, playback: $playback, lyrics: $lyrics, history: $history)';
+  return 'DeskModel(connected: $connected, song: $song, cover: $cover, playback: $playback, lyrics: $lyrics, volume: $volume, history: $history)';
 }
 
 
@@ -48,11 +49,11 @@ abstract mixin class $DeskModelCopyWith<$Res>  {
   factory $DeskModelCopyWith(DeskModel value, $Res Function(DeskModel) _then) = _$DeskModelCopyWithImpl;
 @useResult
 $Res call({
- bool connected, SongModel? song, CoverModel? cover, PlaybackModel? playback, LyricsModel? lyrics, List<ReadingModel> history
+ bool connected, SongModel? song, CoverModel? cover, PlaybackModel? playback, LyricsModel? lyrics, VolumeModel? volume, List<ReadingModel> history
 });
 
 
-$SongModelCopyWith<$Res>? get song;$CoverModelCopyWith<$Res>? get cover;$PlaybackModelCopyWith<$Res>? get playback;$LyricsModelCopyWith<$Res>? get lyrics;
+$SongModelCopyWith<$Res>? get song;$CoverModelCopyWith<$Res>? get cover;$PlaybackModelCopyWith<$Res>? get playback;$LyricsModelCopyWith<$Res>? get lyrics;$VolumeModelCopyWith<$Res>? get volume;
 
 }
 /// @nodoc
@@ -65,14 +66,15 @@ class _$DeskModelCopyWithImpl<$Res>
 
 /// Create a copy of DeskModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? connected = null,Object? song = freezed,Object? cover = freezed,Object? playback = freezed,Object? lyrics = freezed,Object? history = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? connected = null,Object? song = freezed,Object? cover = freezed,Object? playback = freezed,Object? lyrics = freezed,Object? volume = freezed,Object? history = null,}) {
   return _then(_self.copyWith(
 connected: null == connected ? _self.connected : connected // ignore: cast_nullable_to_non_nullable
 as bool,song: freezed == song ? _self.song : song // ignore: cast_nullable_to_non_nullable
 as SongModel?,cover: freezed == cover ? _self.cover : cover // ignore: cast_nullable_to_non_nullable
 as CoverModel?,playback: freezed == playback ? _self.playback : playback // ignore: cast_nullable_to_non_nullable
 as PlaybackModel?,lyrics: freezed == lyrics ? _self.lyrics : lyrics // ignore: cast_nullable_to_non_nullable
-as LyricsModel?,history: null == history ? _self.history : history // ignore: cast_nullable_to_non_nullable
+as LyricsModel?,volume: freezed == volume ? _self.volume : volume // ignore: cast_nullable_to_non_nullable
+as VolumeModel?,history: null == history ? _self.history : history // ignore: cast_nullable_to_non_nullable
 as List<ReadingModel>,
   ));
 }
@@ -123,6 +125,18 @@ $LyricsModelCopyWith<$Res>? get lyrics {
 
   return $LyricsModelCopyWith<$Res>(_self.lyrics!, (value) {
     return _then(_self.copyWith(lyrics: value));
+  });
+}/// Create a copy of DeskModel
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$VolumeModelCopyWith<$Res>? get volume {
+    if (_self.volume == null) {
+    return null;
+  }
+
+  return $VolumeModelCopyWith<$Res>(_self.volume!, (value) {
+    return _then(_self.copyWith(volume: value));
   });
 }
 }
@@ -206,10 +220,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool connected,  SongModel? song,  CoverModel? cover,  PlaybackModel? playback,  LyricsModel? lyrics,  List<ReadingModel> history)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool connected,  SongModel? song,  CoverModel? cover,  PlaybackModel? playback,  LyricsModel? lyrics,  VolumeModel? volume,  List<ReadingModel> history)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _DeskModel() when $default != null:
-return $default(_that.connected,_that.song,_that.cover,_that.playback,_that.lyrics,_that.history);case _:
+return $default(_that.connected,_that.song,_that.cover,_that.playback,_that.lyrics,_that.volume,_that.history);case _:
   return orElse();
 
 }
@@ -227,10 +241,10 @@ return $default(_that.connected,_that.song,_that.cover,_that.playback,_that.lyri
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool connected,  SongModel? song,  CoverModel? cover,  PlaybackModel? playback,  LyricsModel? lyrics,  List<ReadingModel> history)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool connected,  SongModel? song,  CoverModel? cover,  PlaybackModel? playback,  LyricsModel? lyrics,  VolumeModel? volume,  List<ReadingModel> history)  $default,) {final _that = this;
 switch (_that) {
 case _DeskModel():
-return $default(_that.connected,_that.song,_that.cover,_that.playback,_that.lyrics,_that.history);case _:
+return $default(_that.connected,_that.song,_that.cover,_that.playback,_that.lyrics,_that.volume,_that.history);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -247,10 +261,10 @@ return $default(_that.connected,_that.song,_that.cover,_that.playback,_that.lyri
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool connected,  SongModel? song,  CoverModel? cover,  PlaybackModel? playback,  LyricsModel? lyrics,  List<ReadingModel> history)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool connected,  SongModel? song,  CoverModel? cover,  PlaybackModel? playback,  LyricsModel? lyrics,  VolumeModel? volume,  List<ReadingModel> history)?  $default,) {final _that = this;
 switch (_that) {
 case _DeskModel() when $default != null:
-return $default(_that.connected,_that.song,_that.cover,_that.playback,_that.lyrics,_that.history);case _:
+return $default(_that.connected,_that.song,_that.cover,_that.playback,_that.lyrics,_that.volume,_that.history);case _:
   return null;
 
 }
@@ -262,7 +276,7 @@ return $default(_that.connected,_that.song,_that.cover,_that.playback,_that.lyri
 
 
 class _DeskModel implements DeskModel {
-  const _DeskModel({this.connected = true, this.song, this.cover, this.playback, this.lyrics, final  List<ReadingModel> history = const <ReadingModel>[]}): _history = history;
+  const _DeskModel({this.connected = true, this.song, this.cover, this.playback, this.lyrics, this.volume, final  List<ReadingModel> history = const <ReadingModel>[]}): _history = history;
   
 
 /// While false, everything here is from before the connection was lost.
@@ -272,6 +286,8 @@ class _DeskModel implements DeskModel {
 @override final  PlaybackModel? playback;
 /// Null while the PC is still looking for them.
 @override final  LyricsModel? lyrics;
+/// Null without a connection, or when the PC has no sound output.
+@override final  VolumeModel? volume;
 /// The last minute of readings, newest last.
  final  List<ReadingModel> _history;
 /// The last minute of readings, newest last.
@@ -292,16 +308,16 @@ _$DeskModelCopyWith<_DeskModel> get copyWith => __$DeskModelCopyWithImpl<_DeskMo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _DeskModel&&(identical(other.connected, connected) || other.connected == connected)&&(identical(other.song, song) || other.song == song)&&(identical(other.cover, cover) || other.cover == cover)&&(identical(other.playback, playback) || other.playback == playback)&&(identical(other.lyrics, lyrics) || other.lyrics == lyrics)&&const DeepCollectionEquality().equals(other._history, _history));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _DeskModel&&(identical(other.connected, connected) || other.connected == connected)&&(identical(other.song, song) || other.song == song)&&(identical(other.cover, cover) || other.cover == cover)&&(identical(other.playback, playback) || other.playback == playback)&&(identical(other.lyrics, lyrics) || other.lyrics == lyrics)&&(identical(other.volume, volume) || other.volume == volume)&&const DeepCollectionEquality().equals(other._history, _history));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,connected,song,cover,playback,lyrics,const DeepCollectionEquality().hash(_history));
+int get hashCode => Object.hash(runtimeType,connected,song,cover,playback,lyrics,volume,const DeepCollectionEquality().hash(_history));
 
 @override
 String toString() {
-  return 'DeskModel(connected: $connected, song: $song, cover: $cover, playback: $playback, lyrics: $lyrics, history: $history)';
+  return 'DeskModel(connected: $connected, song: $song, cover: $cover, playback: $playback, lyrics: $lyrics, volume: $volume, history: $history)';
 }
 
 
@@ -312,11 +328,11 @@ abstract mixin class _$DeskModelCopyWith<$Res> implements $DeskModelCopyWith<$Re
   factory _$DeskModelCopyWith(_DeskModel value, $Res Function(_DeskModel) _then) = __$DeskModelCopyWithImpl;
 @override @useResult
 $Res call({
- bool connected, SongModel? song, CoverModel? cover, PlaybackModel? playback, LyricsModel? lyrics, List<ReadingModel> history
+ bool connected, SongModel? song, CoverModel? cover, PlaybackModel? playback, LyricsModel? lyrics, VolumeModel? volume, List<ReadingModel> history
 });
 
 
-@override $SongModelCopyWith<$Res>? get song;@override $CoverModelCopyWith<$Res>? get cover;@override $PlaybackModelCopyWith<$Res>? get playback;@override $LyricsModelCopyWith<$Res>? get lyrics;
+@override $SongModelCopyWith<$Res>? get song;@override $CoverModelCopyWith<$Res>? get cover;@override $PlaybackModelCopyWith<$Res>? get playback;@override $LyricsModelCopyWith<$Res>? get lyrics;@override $VolumeModelCopyWith<$Res>? get volume;
 
 }
 /// @nodoc
@@ -329,14 +345,15 @@ class __$DeskModelCopyWithImpl<$Res>
 
 /// Create a copy of DeskModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? connected = null,Object? song = freezed,Object? cover = freezed,Object? playback = freezed,Object? lyrics = freezed,Object? history = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? connected = null,Object? song = freezed,Object? cover = freezed,Object? playback = freezed,Object? lyrics = freezed,Object? volume = freezed,Object? history = null,}) {
   return _then(_DeskModel(
 connected: null == connected ? _self.connected : connected // ignore: cast_nullable_to_non_nullable
 as bool,song: freezed == song ? _self.song : song // ignore: cast_nullable_to_non_nullable
 as SongModel?,cover: freezed == cover ? _self.cover : cover // ignore: cast_nullable_to_non_nullable
 as CoverModel?,playback: freezed == playback ? _self.playback : playback // ignore: cast_nullable_to_non_nullable
 as PlaybackModel?,lyrics: freezed == lyrics ? _self.lyrics : lyrics // ignore: cast_nullable_to_non_nullable
-as LyricsModel?,history: null == history ? _self._history : history // ignore: cast_nullable_to_non_nullable
+as LyricsModel?,volume: freezed == volume ? _self.volume : volume // ignore: cast_nullable_to_non_nullable
+as VolumeModel?,history: null == history ? _self._history : history // ignore: cast_nullable_to_non_nullable
 as List<ReadingModel>,
   ));
 }
@@ -388,6 +405,18 @@ $LyricsModelCopyWith<$Res>? get lyrics {
 
   return $LyricsModelCopyWith<$Res>(_self.lyrics!, (value) {
     return _then(_self.copyWith(lyrics: value));
+  });
+}/// Create a copy of DeskModel
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$VolumeModelCopyWith<$Res>? get volume {
+    if (_self.volume == null) {
+    return null;
+  }
+
+  return $VolumeModelCopyWith<$Res>(_self.volume!, (value) {
+    return _then(_self.copyWith(volume: value));
   });
 }
 }
@@ -714,7 +743,7 @@ extension DeskUpdatePatterns on DeskUpdate {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( SongUpdate value)?  song,TResult Function( CoverUpdate value)?  cover,TResult Function( PlaybackUpdate value)?  playback,TResult Function( LyricsUpdate value)?  lyrics,TResult Function( ResourcesUpdate value)?  resources,TResult Function( ConnectionUpdate value)?  connection,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( SongUpdate value)?  song,TResult Function( CoverUpdate value)?  cover,TResult Function( PlaybackUpdate value)?  playback,TResult Function( LyricsUpdate value)?  lyrics,TResult Function( ResourcesUpdate value)?  resources,TResult Function( VolumeUpdate value)?  volume,TResult Function( ConnectionUpdate value)?  connection,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case SongUpdate() when song != null:
@@ -722,7 +751,8 @@ return song(_that);case CoverUpdate() when cover != null:
 return cover(_that);case PlaybackUpdate() when playback != null:
 return playback(_that);case LyricsUpdate() when lyrics != null:
 return lyrics(_that);case ResourcesUpdate() when resources != null:
-return resources(_that);case ConnectionUpdate() when connection != null:
+return resources(_that);case VolumeUpdate() when volume != null:
+return volume(_that);case ConnectionUpdate() when connection != null:
 return connection(_that);case _:
   return orElse();
 
@@ -741,7 +771,7 @@ return connection(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( SongUpdate value)  song,required TResult Function( CoverUpdate value)  cover,required TResult Function( PlaybackUpdate value)  playback,required TResult Function( LyricsUpdate value)  lyrics,required TResult Function( ResourcesUpdate value)  resources,required TResult Function( ConnectionUpdate value)  connection,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( SongUpdate value)  song,required TResult Function( CoverUpdate value)  cover,required TResult Function( PlaybackUpdate value)  playback,required TResult Function( LyricsUpdate value)  lyrics,required TResult Function( ResourcesUpdate value)  resources,required TResult Function( VolumeUpdate value)  volume,required TResult Function( ConnectionUpdate value)  connection,}){
 final _that = this;
 switch (_that) {
 case SongUpdate():
@@ -749,7 +779,8 @@ return song(_that);case CoverUpdate():
 return cover(_that);case PlaybackUpdate():
 return playback(_that);case LyricsUpdate():
 return lyrics(_that);case ResourcesUpdate():
-return resources(_that);case ConnectionUpdate():
+return resources(_that);case VolumeUpdate():
+return volume(_that);case ConnectionUpdate():
 return connection(_that);}
 }
 /// A variant of `map` that fallback to returning `null`.
@@ -764,7 +795,7 @@ return connection(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( SongUpdate value)?  song,TResult? Function( CoverUpdate value)?  cover,TResult? Function( PlaybackUpdate value)?  playback,TResult? Function( LyricsUpdate value)?  lyrics,TResult? Function( ResourcesUpdate value)?  resources,TResult? Function( ConnectionUpdate value)?  connection,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( SongUpdate value)?  song,TResult? Function( CoverUpdate value)?  cover,TResult? Function( PlaybackUpdate value)?  playback,TResult? Function( LyricsUpdate value)?  lyrics,TResult? Function( ResourcesUpdate value)?  resources,TResult? Function( VolumeUpdate value)?  volume,TResult? Function( ConnectionUpdate value)?  connection,}){
 final _that = this;
 switch (_that) {
 case SongUpdate() when song != null:
@@ -772,7 +803,8 @@ return song(_that);case CoverUpdate() when cover != null:
 return cover(_that);case PlaybackUpdate() when playback != null:
 return playback(_that);case LyricsUpdate() when lyrics != null:
 return lyrics(_that);case ResourcesUpdate() when resources != null:
-return resources(_that);case ConnectionUpdate() when connection != null:
+return resources(_that);case VolumeUpdate() when volume != null:
+return volume(_that);case ConnectionUpdate() when connection != null:
 return connection(_that);case _:
   return null;
 
@@ -790,14 +822,15 @@ return connection(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( SongModel? song)?  song,TResult Function( int songId,  CoverModel? cover)?  cover,TResult Function( PlaybackModel playback)?  playback,TResult Function( int songId,  LyricsModel lyrics)?  lyrics,TResult Function( ResourcesModel resources)?  resources,TResult Function( bool connected)?  connection,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( SongModel? song)?  song,TResult Function( int songId,  CoverModel? cover)?  cover,TResult Function( PlaybackModel playback)?  playback,TResult Function( int songId,  LyricsModel lyrics)?  lyrics,TResult Function( ResourcesModel resources)?  resources,TResult Function( VolumeModel? volume)?  volume,TResult Function( bool connected)?  connection,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case SongUpdate() when song != null:
 return song(_that.song);case CoverUpdate() when cover != null:
 return cover(_that.songId,_that.cover);case PlaybackUpdate() when playback != null:
 return playback(_that.playback);case LyricsUpdate() when lyrics != null:
 return lyrics(_that.songId,_that.lyrics);case ResourcesUpdate() when resources != null:
-return resources(_that.resources);case ConnectionUpdate() when connection != null:
+return resources(_that.resources);case VolumeUpdate() when volume != null:
+return volume(_that.volume);case ConnectionUpdate() when connection != null:
 return connection(_that.connected);case _:
   return orElse();
 
@@ -816,14 +849,15 @@ return connection(_that.connected);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( SongModel? song)  song,required TResult Function( int songId,  CoverModel? cover)  cover,required TResult Function( PlaybackModel playback)  playback,required TResult Function( int songId,  LyricsModel lyrics)  lyrics,required TResult Function( ResourcesModel resources)  resources,required TResult Function( bool connected)  connection,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( SongModel? song)  song,required TResult Function( int songId,  CoverModel? cover)  cover,required TResult Function( PlaybackModel playback)  playback,required TResult Function( int songId,  LyricsModel lyrics)  lyrics,required TResult Function( ResourcesModel resources)  resources,required TResult Function( VolumeModel? volume)  volume,required TResult Function( bool connected)  connection,}) {final _that = this;
 switch (_that) {
 case SongUpdate():
 return song(_that.song);case CoverUpdate():
 return cover(_that.songId,_that.cover);case PlaybackUpdate():
 return playback(_that.playback);case LyricsUpdate():
 return lyrics(_that.songId,_that.lyrics);case ResourcesUpdate():
-return resources(_that.resources);case ConnectionUpdate():
+return resources(_that.resources);case VolumeUpdate():
+return volume(_that.volume);case ConnectionUpdate():
 return connection(_that.connected);}
 }
 /// A variant of `when` that fallback to returning `null`
@@ -838,14 +872,15 @@ return connection(_that.connected);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( SongModel? song)?  song,TResult? Function( int songId,  CoverModel? cover)?  cover,TResult? Function( PlaybackModel playback)?  playback,TResult? Function( int songId,  LyricsModel lyrics)?  lyrics,TResult? Function( ResourcesModel resources)?  resources,TResult? Function( bool connected)?  connection,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( SongModel? song)?  song,TResult? Function( int songId,  CoverModel? cover)?  cover,TResult? Function( PlaybackModel playback)?  playback,TResult? Function( int songId,  LyricsModel lyrics)?  lyrics,TResult? Function( ResourcesModel resources)?  resources,TResult? Function( VolumeModel? volume)?  volume,TResult? Function( bool connected)?  connection,}) {final _that = this;
 switch (_that) {
 case SongUpdate() when song != null:
 return song(_that.song);case CoverUpdate() when cover != null:
 return cover(_that.songId,_that.cover);case PlaybackUpdate() when playback != null:
 return playback(_that.playback);case LyricsUpdate() when lyrics != null:
 return lyrics(_that.songId,_that.lyrics);case ResourcesUpdate() when resources != null:
-return resources(_that.resources);case ConnectionUpdate() when connection != null:
+return resources(_that.resources);case VolumeUpdate() when volume != null:
+return volume(_that.volume);case ConnectionUpdate() when connection != null:
 return connection(_that.connected);case _:
   return null;
 
@@ -1235,6 +1270,84 @@ $ResourcesModelCopyWith<$Res> get resources {
   
   return $ResourcesModelCopyWith<$Res>(_self.resources, (value) {
     return _then(_self.copyWith(resources: value));
+  });
+}
+}
+
+/// @nodoc
+
+
+class VolumeUpdate implements DeskUpdate {
+  const VolumeUpdate(this.volume);
+  
+
+ final  VolumeModel? volume;
+
+/// Create a copy of DeskUpdate
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$VolumeUpdateCopyWith<VolumeUpdate> get copyWith => _$VolumeUpdateCopyWithImpl<VolumeUpdate>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is VolumeUpdate&&(identical(other.volume, volume) || other.volume == volume));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,volume);
+
+@override
+String toString() {
+  return 'DeskUpdate.volume(volume: $volume)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $VolumeUpdateCopyWith<$Res> implements $DeskUpdateCopyWith<$Res> {
+  factory $VolumeUpdateCopyWith(VolumeUpdate value, $Res Function(VolumeUpdate) _then) = _$VolumeUpdateCopyWithImpl;
+@useResult
+$Res call({
+ VolumeModel? volume
+});
+
+
+$VolumeModelCopyWith<$Res>? get volume;
+
+}
+/// @nodoc
+class _$VolumeUpdateCopyWithImpl<$Res>
+    implements $VolumeUpdateCopyWith<$Res> {
+  _$VolumeUpdateCopyWithImpl(this._self, this._then);
+
+  final VolumeUpdate _self;
+  final $Res Function(VolumeUpdate) _then;
+
+/// Create a copy of DeskUpdate
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? volume = freezed,}) {
+  return _then(VolumeUpdate(
+freezed == volume ? _self.volume : volume // ignore: cast_nullable_to_non_nullable
+as VolumeModel?,
+  ));
+}
+
+/// Create a copy of DeskUpdate
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$VolumeModelCopyWith<$Res>? get volume {
+    if (_self.volume == null) {
+    return null;
+  }
+
+  return $VolumeModelCopyWith<$Res>(_self.volume!, (value) {
+    return _then(_self.copyWith(volume: value));
   });
 }
 }

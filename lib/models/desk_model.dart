@@ -1,6 +1,7 @@
 import 'package:docket/models/lyrics_model.dart';
 import 'package:docket/models/resources_model.dart';
 import 'package:docket/models/song_model.dart';
+import 'package:docket/models/volume_model.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'desk_model.freezed.dart';
@@ -17,6 +18,9 @@ abstract class DeskModel with _$DeskModel {
 
     /// Null while the PC is still looking for them.
     LyricsModel? lyrics,
+
+    /// Null without a connection, or when the PC has no sound output.
+    VolumeModel? volume,
 
     /// The last minute of readings, newest last.
     @Default(<ReadingModel>[]) List<ReadingModel> history,
@@ -42,6 +46,8 @@ sealed class DeskUpdate with _$DeskUpdate {
       LyricsUpdate;
   const factory DeskUpdate.resources(ResourcesModel resources) =
       ResourcesUpdate;
+
+  const factory DeskUpdate.volume(VolumeModel? volume) = VolumeUpdate;
 
   const factory DeskUpdate.connection({required bool connected}) =
       ConnectionUpdate;

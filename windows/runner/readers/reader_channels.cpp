@@ -16,6 +16,7 @@ using flutter::EncodableValue;
 
 constexpr UINT kResourcesReady = WM_APP + 40;
 constexpr UINT kSongReady = WM_APP + 41;
+constexpr UINT kVolumeReady = WM_APP + 42;
 
 EncodableValue Number(const std::optional<double>& value) {
   return value ? EncodableValue(*value) : EncodableValue();
@@ -62,6 +63,60 @@ EncodableValue Encode(const PcReadings& pc) {
                      {"memoryTotalGb", Number(pc.gpu_memory_total_gb)}};
   }
   return readings;
+}
+
+// The names match lib/models/volume_model.dart.
+EncodableValue Encode(const VolumeChannel& channel) {
+  return EncodableMap{{"id", channel.id},
+                      {"name", channel.name},
+                      {"level", channel.level},
+                      {"muted", channel.muted}};
+}
+
+// Null when the PC has no sound output.
+EncodableValue Encode(const VolumeReading& volume) {
+  if (!volume.available) {
+    return EncodableValue();
+  }
+  EncodableList apps;
+  for (const auto& app : volume.apps) {
+    apps.push_back(Encode(app));
+  }
+  return EncodableMap{{"master", Encode(volume.master)}, {"apps", apps}};
+}
+
+// The channel and new level or mute in the arguments of a volume call.
+std::optional<VolumeChange> ReadChange(const std::string& method,
+                                       const EncodableValue* arguments) {
+  const auto* map =
+      arguments ? std::get_if<EncodableMap>(arguments) : nullptr;
+  if (!map) {
+    return std::nullopt;
+  }
+  const auto find = [map](const char* name) {
+    const auto entry = map->find(EncodableValue(name));
+    return entry == map->end() ? nullptr : &entry->second;
+  };
+  const auto* channel = find("channel");
+  const auto* id = channel ? std::get_if<int32_t>(channel) : nullptr;
+  if (!id) {
+    return std::nullopt;
+  }
+  VolumeChange change{*id, std::nullopt, std::nullopt};
+  if (method == "setLevel") {
+    const auto* value = find("level");
+    if (const auto* level = value ? std::get_if<int32_t>(value) : nullptr) {
+      change.level = *level;
+      return change;
+    }
+  } else if (method == "setMuted") {
+    const auto* value = find("muted");
+    if (const auto* muted = value ? std::get_if<bool>(value) : nullptr) {
+      change.muted = *muted;
+      return change;
+    }
+  }
+  return std::nullopt;
 }
 
 std::unique_ptr<flutter::StreamHandler<EncodableValue>> MakeHandler(
@@ -123,17 +178,46 @@ ReaderChannels::ReaderChannels(flutter::BinaryMessenger* messenger,
         spotify_.Send(command->second);
         result->Success();
       });
+
+  volume_channel_ =
+      std::make_unique<Channel>(messenger, "docket/volume", codec);
+  volume_channel_->SetStreamHandler(MakeHandler(
+      volume_sink_,
+      [this, window] { volume_.Start(window, kVolumeReady); },
+      [this] { volume_.Stop(); }));
+
+  volume_control_channel_ =
+      std::make_unique<flutter::MethodChannel<EncodableValue>>(
+          messenger, "docket/volume_control", codec);
+  volume_control_channel_->SetMethodCallHandler(
+      [this](const flutter::MethodCall<EncodableValue>& call,
+             std::unique_ptr<flutter::MethodResult<EncodableValue>> result) {
+        const auto change = ReadChange(call.method_name(), call.arguments());
+        if (!change) {
+          result->NotImplemented();
+          return;
+        }
+        volume_.Send(*change);
+        result->Success();
+      });
 }
 
 ReaderChannels::~ReaderChannels() {
   monitor_.Stop();
   spotify_.Stop();
+  volume_.Stop();
 }
 
 bool ReaderChannels::HandleMessage(UINT message) {
   if (message == kResourcesReady) {
     if (const auto readings = monitor_.Take(); readings && resources_sink_) {
       resources_sink_->Success(Encode(*readings));
+    }
+    return true;
+  }
+  if (message == kVolumeReady) {
+    if (const auto volume = volume_.Take(); volume && volume_sink_) {
+      volume_sink_->Success(Encode(*volume));
     }
     return true;
   }

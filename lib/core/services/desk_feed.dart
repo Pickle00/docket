@@ -9,4 +9,8 @@ abstract interface class DeskFeed {
   void start();
   Future<void> stop();
   void control(MusicCommand command);
+
+  /// [channel] is one of the mixer's ids, and [level] runs from 0 to 100.
+  void setLevel(int channel, int level);
+  void setMuted(int channel, {required bool muted});
 }

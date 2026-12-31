@@ -18,6 +18,12 @@ class DeskBloc extends Bloc<DeskEvent, DeskState> {
       super(const DeskState.initial()) {
     on<DeskStarted>(_onStarted);
     on<DeskControlPressed>((event, _) => _feed.control(event.command));
+    on<DeskLevelChanged>(
+      (event, _) => _feed.setLevel(event.channel, event.level),
+    );
+    on<DeskMuteChanged>(
+      (event, _) => _feed.setMuted(event.channel, muted: event.muted),
+    );
   }
 
   /// A little more than the minute the graphs show, so that their left edge
@@ -67,6 +73,7 @@ class DeskBloc extends Bloc<DeskEvent, DeskState> {
             : DeskModel(
                 connected: desk.connected,
                 history: desk.history,
+                volume: desk.volume,
                 song: song,
               );
       case CoverUpdate(:final songId, :final cover):
@@ -86,6 +93,8 @@ class DeskBloc extends Bloc<DeskEvent, DeskState> {
             ReadingModel(at: now, resources: resources),
           ],
         );
+      case VolumeUpdate(:final volume):
+        return desk.copyWith(volume: volume);
       case ConnectionUpdate(connected: true):
         return desk.copyWith(connected: true, history: const []);
       case ConnectionUpdate():
@@ -93,6 +102,8 @@ class DeskBloc extends Bloc<DeskEvent, DeskState> {
         final playback = desk.playback;
         return desk.copyWith(
           connected: false,
+          // Nothing can be changed from here, so the mixer goes away.
+          volume: null,
           playback: playback?.copyWith(
             playing: false,
             positionMs: positionAt(playback),

@@ -90,6 +90,25 @@ abstract final class DeskSizes {
   static const double blur = 60;
   static const double backdropOverflow = 1.2;
 
+  // Volume.
+  static const double volumeButton = 40;
+  static const double volumeButtonIcon = 20;
+  static const double volumeButtonRight = 2;
+  static const double volumeButtonBottom = 0;
+  static const double volumeIcon = 22;
+  static const double volumeBar = 48;
+  static const double volumeBarGap = 12;
+  static const double volumeBarPadding = 20;
+  static const double drawerWidth = 600;
+  static const double drawerRadius = 30;
+  static const double drawerTop = 10;
+  static const double drawerClose = 44;
+  static const double drawerSectionGap = 12;
+  static const double drawerLabelGap = 6;
+  static const double drawerScrollbar = 4;
+  static const double drawerScrollbarRight = 7;
+  static const double scrimOpacity = 0.66;
+
   // Clock.
   static const double clockTop = 34;
 

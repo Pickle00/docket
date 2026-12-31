@@ -12,6 +12,7 @@
 
 #include "readers/pc_monitor.h"
 #include "readers/spotify_reader.h"
+#include "readers/volume_reader.h"
 
 // Connects the readers to Dart. A reader runs only while Dart listens to it.
 class ReaderChannels {
@@ -34,11 +35,16 @@ class ReaderChannels {
   std::unique_ptr<Channel> spotify_channel_;
   std::unique_ptr<flutter::MethodChannel<flutter::EncodableValue>>
       control_channel_;
+  std::unique_ptr<Channel> volume_channel_;
+  std::unique_ptr<flutter::MethodChannel<flutter::EncodableValue>>
+      volume_control_channel_;
   std::unique_ptr<Sink> resources_sink_;
   std::unique_ptr<Sink> spotify_sink_;
+  std::unique_ptr<Sink> volume_sink_;
 
   PcMonitor monitor_;
   SpotifyReader spotify_;
+  VolumeReader volume_;
 
   // A cover is large, so it is only passed on when it is a new one.
   std::vector<uint8_t> sent_cover_;

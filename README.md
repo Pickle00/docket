@@ -23,9 +23,9 @@ On the PC:
 
 <img src="docs/screenshots/desktop.png" width="520" alt="The desktop app connected to a phone">
 
-**Planned, not built yet:** a volume mixer for the PC, opened from the phone.
+**Volume:** the speaker button in the corner of every screen opens your PC's mixer. Drag a bar to set the level of the whole PC or of one app, or tap the speaker beside it to mute.
 
-<img src="docs/screenshots/volume.png" width="520" alt="Design of the volume mixer with a master slider and one slider per app">
+<img src="docs/screenshots/volume.png" width="520" alt="The volume mixer with a master slider and one slider per app">
 
 The pictures are from the Figma design, so the app may differ slightly.
 
@@ -87,6 +87,7 @@ Keep the folder where it is, because the browser loads the extension from there.
 - The phone and PC talk directly and encrypted, only after pairing.
 - The extension talks only to your own PC (`127.0.0.1`, port 47801) and needs your key.
 - Only the lyrics lookup uses the internet: title, artist, album and length go to [LRCLIB](https://lrclib.net).
+- A paired phone can only control the song and change volumes. It cannot run anything on the PC.
 - Nothing is read or sent while no phone is connected.
 
 ## Development

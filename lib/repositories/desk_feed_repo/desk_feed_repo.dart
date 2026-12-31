@@ -14,8 +14,9 @@ import 'package:docket/repositories/phone_link_repo/phone_link_repo.dart';
 class DeskFeedRepo implements DeskFeed {
   DeskFeedRepo({required PhoneLinkRepo link}) : _link = link;
 
-  /// Faster than this, the PC would close the connection.
+  /// Faster than these together, the PC would close the connection.
   static const Duration _commandGap = Duration(milliseconds: 250);
+  static const Duration _volumeGap = Duration(milliseconds: 100);
 
   final PhoneLinkRepo _link;
   final StreamController<DeskUpdate> _updates = StreamController.broadcast();
@@ -23,6 +24,10 @@ class DeskFeedRepo implements DeskFeed {
   StreamSubscription<bool>? _connections;
   DeskDecoder _decoder = DeskDecoder();
   Duration? _lastCommand;
+
+  /// Volume changes waiting their turn, only the newest of each kind.
+  final Map<(int, String), Map<String, dynamic>> _changes = {};
+  Timer? _changeTimer;
 
   @override
   Stream<DeskUpdate> get updates => _updates.stream;
@@ -35,6 +40,8 @@ class DeskFeedRepo implements DeskFeed {
         .distinct()
         .listen((connected) {
           _decoder = DeskDecoder();
+          // What was asked of the last connection is out of date.
+          _changes.clear();
           _updates.add(DeskUpdate.connection(connected: connected));
         });
   }
@@ -45,6 +52,8 @@ class DeskFeedRepo implements DeskFeed {
     await _connections?.cancel();
     _messages = null;
     _connections = null;
+    _changes.clear();
+    _changeTimer?.cancel();
   }
 
   @override
@@ -53,6 +62,38 @@ class DeskFeedRepo implements DeskFeed {
     if (_lastCommand case final last? when now - last < _commandGap) return;
     _lastCommand = now;
     _link.send(LinkMessageType.command, {'action': command.name});
+  }
+
+  @override
+  void setLevel(int channel, int level) => _change(channel, {
+    'action': LinkAction.setLevel,
+    'channel': channel,
+    'level': level,
+  });
+
+  @override
+  void setMuted(int channel, {required bool muted}) => _change(channel, {
+    'action': LinkAction.setMuted,
+    'channel': channel,
+    'muted': muted,
+  });
+
+  /// A dragged bar changes far more often than may be sent. The first change
+  /// goes at once, and later ones replace each other until their turn.
+  void _change(int channel, Map<String, dynamic> data) {
+    final key = (channel, data['action'] as String);
+    // Back of the queue, so that a level and a mute keep the order asked.
+    _changes
+      ..remove(key)
+      ..[key] = data;
+    if (_changeTimer?.isActive != true) _sendChange();
+  }
+
+  void _sendChange() {
+    if (_changes.isEmpty) return;
+    final data = _changes.remove(_changes.keys.first)!;
+    _link.send(LinkMessageType.command, data);
+    _changeTimer = Timer(_volumeGap, _sendChange);
   }
 
   void _onMessage(LinkMessageModel message) {
