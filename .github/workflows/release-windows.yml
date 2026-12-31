@@ -3,9 +3,6 @@ name: Release Windows
 on:
   workflow_dispatch:
     inputs:
-      version:
-        description: "Version, such as 1.2.0. Empty uses the one in pubspec.yaml."
-        type: string
       notes:
         description: "Extra text for the top of the release notes"
         type: string
@@ -31,14 +28,12 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Work out the version
-        env:
-          REQUESTED: ${{ inputs.version }}
+      - name: Read the version from pubspec.yaml
         run: |
-          version="${REQUESTED:-$(sed -n 's/^version: *\([^+[:space:]]*\).*/\1/p' pubspec.yaml)}"
-          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::'$version' is not a version like 1.2.0"; exit 1; }
+          version=$(sed -n 's/^version: *\([^+[:space:]]*\).*/\1/p' pubspec.yaml)
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::pubspec.yaml has '$version', not a version like 1.2.0"; exit 1; }
           if gh release view "windows-v$version" > /dev/null 2>&1; then
-            echo "::error::windows-v$version is already released. Enter a newer version."
+            echo "::error::windows-v$version is already released. Raise the version in pubspec.yaml."
             exit 1
           fi
           echo "VERSION=$version" >> "$GITHUB_ENV"
@@ -53,7 +48,7 @@ jobs:
         shell: pwsh
         run: |
           flutter pub get
-          flutter build windows --release --build-name="$env:VERSION" --build-number="$env:GITHUB_RUN_NUMBER"
+          flutter build windows --release
           if ($LASTEXITCODE -ne 0) { throw 'The Windows build failed.' }
 
           function Find-Compiler {
