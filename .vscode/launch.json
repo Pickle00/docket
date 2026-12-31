@@ -1,0 +1,36 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Desktop app (Windows)",
+      "type": "dart",
+      "request": "launch",
+      "program": "lib/main.dart",
+      "deviceId": "windows"
+    },
+    {
+      // Runs on the phone picked in the bottom right corner of VS Code.
+      "name": "Mobile app (selected phone)",
+      "type": "dart",
+      "request": "launch",
+      "program": "lib/main.dart"
+    },
+    {
+      // The phone's side in a window on this PC, for trying it without a phone.
+      "name": "Mobile app (window on this PC)",
+      "type": "dart",
+      "request": "launch",
+      "program": "lib/main.dart",
+      "deviceId": "windows",
+      "toolArgs": ["--dart-define=DOCKET_ROLE=phone"]
+    },
+    {
+      "name": "Desktop app (release)",
+      "type": "dart",
+      "request": "launch",
+      "program": "lib/main.dart",
+      "deviceId": "windows",
+      "flutterMode": "release"
+    }
+  ]
+}

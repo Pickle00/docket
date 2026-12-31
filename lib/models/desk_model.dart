@@ -1,0 +1,48 @@
+import 'package:docket/models/lyrics_model.dart';
+import 'package:docket/models/resources_model.dart';
+import 'package:docket/models/song_model.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
+
+part 'desk_model.freezed.dart';
+
+/// Everything the display shows.
+@freezed
+abstract class DeskModel with _$DeskModel {
+  const factory DeskModel({
+    /// While false, everything here is from before the connection was lost.
+    @Default(true) bool connected,
+    SongModel? song,
+    CoverModel? cover,
+    PlaybackModel? playback,
+
+    /// Null while the PC is still looking for them.
+    LyricsModel? lyrics,
+
+    /// The last minute of readings, newest last.
+    @Default(<ReadingModel>[]) List<ReadingModel> history,
+  }) = _DeskModel;
+}
+
+/// The PC's usage at a moment on this device's own clock.
+@freezed
+abstract class ReadingModel with _$ReadingModel {
+  const factory ReadingModel({
+    required Duration at,
+    required ResourcesModel resources,
+  }) = _ReadingModel;
+}
+
+/// One piece of news from the PC.
+@freezed
+sealed class DeskUpdate with _$DeskUpdate {
+  const factory DeskUpdate.song(SongModel? song) = SongUpdate;
+  const factory DeskUpdate.cover(int songId, CoverModel? cover) = CoverUpdate;
+  const factory DeskUpdate.playback(PlaybackModel playback) = PlaybackUpdate;
+  const factory DeskUpdate.lyrics(int songId, LyricsModel lyrics) =
+      LyricsUpdate;
+  const factory DeskUpdate.resources(ResourcesModel resources) =
+      ResourcesUpdate;
+
+  const factory DeskUpdate.connection({required bool connected}) =
+      ConnectionUpdate;
+}

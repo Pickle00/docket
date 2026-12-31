@@ -1,0 +1,18 @@
+import 'package:flutter/animation.dart';
+
+abstract final class AppMotion {
+  static const Duration short = Duration(milliseconds: 150);
+  static const Duration medium = Duration(milliseconds: 250);
+  static const Duration long = Duration(milliseconds: 400);
+
+  /// The time between readings of the PC, so that an indicator is still moving
+  /// when the next one arrives.
+  static const Duration reading = Duration(seconds: 1);
+
+  /// One outward pulse of the search drawing.
+  static const Duration searchPulse = Duration(milliseconds: 2400);
+
+  static const Curve standard = Curves.easeInOutCubic;
+  static const Curve enter = Curves.easeOut;
+  static const Curve exit = Curves.easeIn;
+}

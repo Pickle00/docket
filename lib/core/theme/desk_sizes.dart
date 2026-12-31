@@ -1,0 +1,105 @@
+/// Measures of the desk display from the Figma file, where the screen is
+/// [width] by [height] units. Larger screens scale all of it.
+abstract final class DeskSizes {
+  static const double width = 915;
+  static const double height = 412;
+  static const double maxTextScale = 1.3;
+
+  // Pages.
+  static const double margin = 40;
+  static const double marginTop = 20;
+  static const double marginBottom = 28;
+  static const double marginBesideDots = 47;
+  static const double tileGap = 15;
+  static const double cardGap = 20;
+  static const double tilePadding = 26;
+  static const double tileRadius = 44;
+  static const double dotsBottom = 11;
+  static const double dotsRight = 17;
+  static const double tileDotsRight = 18;
+
+  // Dots.
+  static const double dot = 6;
+  static const double dotCurrent = 18;
+  static const double dotGap = 7;
+  static const double dotOpacity = 0.55;
+
+  // Rings and graphs.
+  static const double ringSmall = 112;
+  static const double ringSmallStroke = 13;
+  static const double ringMedium = 168;
+  static const double ringMediumStroke = 18;
+  static const double ringLarge = 304;
+  static const double ringLargeStroke = 28;
+  static const double ringColumn = 180;
+  static const double nestedRings = 332;
+  static const double nestedStroke = 30;
+  static const double nestedStep = 36;
+  static const double tintOpacity = 0.2;
+  static const double areaOpacity = 0.24;
+  static const double lineStroke = 3.5;
+  static const double sparkStroke = 2.5;
+  static const double sparkWidth = 104;
+  static const double sparkHeight = 40;
+  static const double graphHeight = 120;
+  static const double networkGraphHeight = 130;
+  static const double badge = 44;
+  static const double readingWidth = 84;
+  static const double splitGap = 2;
+  static const double splitBar = 20;
+  static const double driveBar = 14;
+  static const double keyDot = 11;
+
+  // Song.
+  static const double coverSmall = 60;
+  static const double coverSmallRadius = 14;
+  static const double coverTile = 68;
+  static const double coverTileRadius = 16;
+  static const double coverTileLarge = 176;
+  static const double coverTileLargeRadius = 26;
+  static const double coverPage = 300;
+  static const double coverPageLarge = 332;
+  static const double coverPageRadius = 30;
+  static const double playerRight = 64;
+  static const double lyricsRight = 75;
+  static const double progress = 8;
+  static const double button = 56;
+  static const double buttonLarge = 76;
+  static const double buttonIcon = 28;
+  static const double skipIcon = 34;
+  static const double buttonLargeIcon = 38;
+  static const double coverOpacity = 0.35;
+  static const double shadeOpacity = 0.34;
+
+  // PC pages.
+  static const double ringsTop = 30;
+  static const double listTop = 37;
+  static const double listWidth = 456;
+  static const double detailsWidth = 476;
+  static const double detailsGap = 48;
+  static const double columnGap = 40;
+  static const double rowGap = 6;
+  static const double badgeGap = 14;
+  static const double sectionGap = 18;
+
+  // Music pages.
+  static const double playerGap = 44;
+  static const double playerWidth = 467;
+  static const double controlGap = 22;
+  static const double blur = 60;
+  static const double backdropOverflow = 1.2;
+
+  // Clock.
+  static const double clockTop = 34;
+
+  /// How far the display moves to protect an OLED screen.
+  static const double shift = 3;
+
+  static const double iconSmall = 20;
+  static const double icon = 24;
+  static const double iconMedium = 28;
+  static const double iconLarge = 36;
+
+  /// How much of the display stays visible without a connection.
+  static const double staleOpacity = 0.35;
+}

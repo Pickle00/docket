@@ -1,0 +1,38 @@
+import 'package:docket/core/theme/desk_colors.dart';
+import 'package:docket/core/theme/desk_sizes.dart';
+import 'package:docket/models/desk_model.dart';
+import 'package:docket/widgets/desk/clock/clock_page.dart';
+import 'package:docket/widgets/desk/desk_pager.dart';
+import 'package:docket/widgets/desk/home/home_page.dart';
+import 'package:docket/widgets/desk/music/music_page.dart';
+import 'package:docket/widgets/desk/pc/pc_page.dart';
+import 'package:flutter/material.dart';
+
+/// Home, Music, PC, and Clock, side by side.
+class DeskPages extends StatelessWidget {
+  const DeskPages({required this.desk, this.onSettings, super.key});
+
+  final DeskModel desk;
+  final VoidCallback? onSettings;
+
+  @override
+  Widget build(BuildContext context) => Material(
+    color: DeskColors.of(context).screen,
+    child: DeskPager(
+      dotsAlignment: Alignment.bottomCenter,
+      dotsPadding: const EdgeInsets.only(bottom: DeskSizes.dotsBottom),
+      pages: [
+        _fade(HomePage(desk: desk)),
+        _fade(MusicPage(desk: desk)),
+        _fade(PcPage(desk: desk)),
+        ClockPage(onSettings: onSettings),
+      ],
+    ),
+  );
+
+  /// What came from the PC is dimmed while there is no connection to it.
+  Widget _fade(Widget page) => Opacity(
+    opacity: desk.connected ? 1 : DeskSizes.staleOpacity,
+    child: page,
+  );
+}
