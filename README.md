@@ -1,10 +1,10 @@
-<img src="docs/screenshots/icon.png" width="72" alt="">
+<img src="docs/logo.png" width="96" alt="Docket logo">
 
 # Docket
 
 A spare phone as a small desk display. It shows what your PC is playing, the lyrics as they are sung, and how hard the PC is working, over your own Wi-Fi.
 
-![Home: the current song and lyrics beside the PC's usage](docs/screenshots/home.png)
+![Docket: the app icon and name above the Home screen, with the current song, lyrics and PC usage](docs/social-preview.png)
 
 ## Screens
 
