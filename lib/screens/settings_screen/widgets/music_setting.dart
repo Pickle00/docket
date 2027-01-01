@@ -1,6 +1,8 @@
 import 'package:docket/blocs/music_settings_bloc/music_settings_bloc.dart';
 import 'package:docket/core/router/app_routes.dart';
+import 'package:docket/core/theme/app_colors.dart';
 import 'package:docket/core/theme/app_spacing.dart';
+import 'package:docket/screens/settings_screen/widgets/service_row.dart';
 import 'package:docket/widgets/app_panel.dart';
 import 'package:docket/widgets/switch_row.dart';
 import 'package:flutter/material.dart';
@@ -39,30 +41,17 @@ class _YoutubeRow extends StatelessWidget {
   const _YoutubeRow();
 
   @override
-  Widget build(BuildContext context) {
-    final text = Theme.of(context).textTheme;
-    return AppPanel(
-      child: Row(
-        spacing: AppSpacing.m,
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text('YouTube Music', style: text.titleMedium),
-                Text(
-                  'Needs the Docket browser extension',
-                  style: text.bodySmall,
-                ),
-              ],
-            ),
-          ),
-          FilledButton.tonal(
-            onPressed: () => context.push(AppRoutes.youtubeSetup),
-            child: const Text('Set up'),
-          ),
-        ],
-      ),
-    );
-  }
+  Widget build(BuildContext context) =>
+      BlocSelector<MusicSettingsBloc, MusicSettingsState, bool>(
+        selector: (state) =>
+            state is MusicSettingsSuccess && state.youtubeLinked,
+        builder: (context, linked) => ServiceRow(
+          title: 'YouTube Music',
+          detail: linked
+              ? 'Connected to your browser'
+              : 'Needs the Docket browser extension',
+          statusColor: linked ? AppColors.ok : null,
+          onPressed: () => context.push(AppRoutes.youtubeSetup),
+        ),
+      );
 }

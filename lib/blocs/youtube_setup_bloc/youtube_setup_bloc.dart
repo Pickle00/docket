@@ -6,6 +6,7 @@ import 'package:docket/core/security/link_security.dart';
 import 'package:docket/core/services/browser_extension_service.dart';
 import 'package:docket/core/services/youtube_music_service.dart';
 import 'package:docket/models/extension_link_model.dart';
+import 'package:docket/models/song_model.dart';
 import 'package:docket/repositories/music_settings_repo/music_settings_repo.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
@@ -27,6 +28,7 @@ class YoutubeSetupBloc extends Bloc<YoutubeSetupEvent, YoutubeSetupState> {
     on<YoutubeSetupStarted>(_onStarted);
     on<YoutubeKeyCopied>(_onKeyCopied);
     on<YoutubeFolderOpened>(_onFolderOpened);
+    on<YoutubeDisconnected>(_onDisconnected);
   }
 
   final MusicSettingsRepo _repo;
@@ -51,16 +53,34 @@ class YoutubeSetupBloc extends Bloc<YoutubeSetupEvent, YoutubeSetupState> {
       );
       return;
     }
-    await emit.forEach(
-      _youtube.link,
-      onData: (link) {
-        final state = this.state;
-        return state is YoutubeSetupSuccess
-            ? state.copyWith(link: link)
-            : YoutubeSetupState.success(link: link);
-      },
-    );
+    await Future.wait([
+      emit.forEach(
+        _youtube.link,
+        onData: (link) {
+          final state = this.state;
+          return state is YoutubeSetupSuccess
+              ? state.copyWith(link: link)
+              : YoutubeSetupState.success(link: link);
+        },
+      ),
+      emit.forEach(
+        _youtube.watch(),
+        onData: (player) {
+          final state = this.state;
+          return state is YoutubeSetupSuccess
+              ? state.copyWith(player: player)
+              : state;
+        },
+      ),
+    ]);
   }
+
+  Future<void> _onDisconnected(
+    YoutubeDisconnected event,
+    Emitter<YoutubeSetupState> emit,
+  ) => _try(emit, "Couldn't disconnect the extension.", () async {
+    await _repo.save((await _repo.load()).copyWith(youtubeKey: null));
+  });
 
   /// Made the first time it is needed. Docket listens from then on.
   Future<String> _key() async {

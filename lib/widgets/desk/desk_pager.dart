@@ -12,6 +12,10 @@ class DeskPager extends StatefulWidget {
     required this.dotsPadding,
     this.axis = Axis.horizontal,
     this.panel,
+    this.page,
+    this.show,
+    this.dotless,
+    this.dotsChange,
     super.key,
   });
 
@@ -23,6 +27,18 @@ class DeskPager extends StatefulWidget {
   /// Which set of pages these are, to come back to the one last shown.
   final DeskPanel? panel;
 
+  /// Kept up to date with the page that is shown, for who wants to know.
+  final ValueNotifier<int>? page;
+
+  /// A page to turn to by itself, whenever it changes.
+  final int? show;
+
+  /// Whether a page has no room for the dots.
+  final bool Function(int page)? dotless;
+
+  /// Says when [dotless] may answer differently.
+  final Listenable? dotsChange;
+
   @override
   State<DeskPager> createState() => _DeskPagerState();
 }
@@ -31,19 +47,57 @@ class _DeskPagerState extends State<DeskPager> {
   late final PageController _controller;
   late final ValueNotifier<int> _page;
 
+  /// The page that was left on, while there are not yet that many.
+  int? _wanted;
+
   @override
   void initState() {
     super.initState();
     final panel = widget.panel;
-    final saved = panel == null
-        ? 0
-        : DeskPageMemory.maybeOf(context)?.pageOf(panel) ?? 0;
+    final saved =
+        widget.show ??
+        (panel == null
+            ? 0
+            : DeskPageMemory.maybeOf(context)?.pageOf(panel) ?? 0);
     final first = saved.clamp(0, widget.pages.length - 1);
+    if (saved != first) _wanted = saved;
     _controller = PageController(initialPage: first);
-    _page = ValueNotifier(first);
+    _page = widget.page ?? ValueNotifier(first);
+    // Whoever listens cannot be told while this is still being built.
+    if (_page.value != first) _afterFrame(() => _page.value = first);
   }
 
+  @override
+  void didUpdateWidget(DeskPager oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    final wanted = _wanted;
+    final last = widget.pages.length - 1;
+    if (widget.show case final show? when show != oldWidget.show) {
+      _turnTo(show);
+    } else if (wanted != null && wanted <= last) {
+      _wanted = null;
+      _turnTo(wanted);
+    } else if (_page.value > last) {
+      _turnTo(last);
+    }
+  }
+
+  /// Once the pages are laid out, which is when they can be turned.
+  void _turnTo(int page) => _afterFrame(() {
+    if (!_controller.hasClients) return;
+    final target = page.clamp(0, widget.pages.length - 1);
+    _controller.jumpToPage(target);
+    _page.value = target;
+  });
+
+  void _afterFrame(VoidCallback run) =>
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) run();
+      });
+
   void _onPageChanged(int page) {
+    // Somebody swiped, so the page that was left on is no longer waited for.
+    _wanted = null;
     _page.value = page;
     if (widget.panel case final panel?) {
       DeskPageMemory.maybeOf(context)?.onPage(panel, page);
@@ -59,8 +113,6 @@ class _DeskPagerState extends State<DeskPager> {
     return (place - index).abs() < 0.999;
   }
 
-  /// Stops the animations and timers of a page that cannot be seen, which
-  /// would otherwise go on while it is kept alive.
   Widget _still(int index, Widget page) => ListenableBuilder(
     listenable: _controller,
     child: page,
@@ -70,7 +122,7 @@ class _DeskPagerState extends State<DeskPager> {
   @override
   void dispose() {
     _controller.dispose();
-    _page.dispose();
+    if (widget.page == null) _page.dispose();
     super.dispose();
   }
 
@@ -99,13 +151,15 @@ class _DeskPagerState extends State<DeskPager> {
             padding: widget.dotsPadding,
             child: Align(
               alignment: widget.dotsAlignment,
-              child: ValueListenableBuilder(
-                valueListenable: _page,
-                builder: (_, page, _) => PageDots(
-                  count: widget.pages.length,
-                  current: page,
-                  axis: widget.axis,
-                ),
+              child: ListenableBuilder(
+                listenable: Listenable.merge([_page, widget.dotsChange]),
+                builder: (_, _) => widget.dotless?.call(_page.value) ?? false
+                    ? const SizedBox.shrink()
+                    : PageDots(
+                        count: widget.pages.length,
+                        current: _page.value,
+                        axis: widget.axis,
+                      ),
               ),
             ),
           ),

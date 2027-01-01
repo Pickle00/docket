@@ -4,6 +4,7 @@ import 'package:docket/core/utils/app_clock.dart';
 import 'package:docket/core/utils/playback_utils.dart';
 import 'package:docket/models/desk_model.dart';
 import 'package:docket/models/song_model.dart';
+import 'package:docket/models/stream_model.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
@@ -27,6 +28,7 @@ class DeskBloc extends Bloc<DeskEvent, DeskState> {
     on<DeskAppsWatched>(
       (event, _) => _feed.watchApps(watching: event.watching),
     );
+    on<DeskStreamCommanded>((event, _) => _feed.streamCommand(event.command));
   }
 
   /// A little more than the minute the graphs show, so that their left edge
@@ -101,6 +103,8 @@ class DeskBloc extends Bloc<DeskEvent, DeskState> {
         );
       case VolumeUpdate(:final volume):
         return desk.copyWith(volume: volume);
+      case StreamUpdate(:final stream):
+        return desk.copyWith(stream: stream);
       case AppsUpdate(:final apps):
         return desk.copyWith(apps: apps);
       case AppIconUpdate(:final app, :final icon):

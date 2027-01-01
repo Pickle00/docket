@@ -19,6 +19,9 @@ abstract final class AppMotion {
   /// How long a message over the whole screen stays.
   static const Duration toast = Duration(milliseconds: 1800);
 
+  /// How long the button that starts or ends the stream is held.
+  static const Duration hold = Duration(milliseconds: 1200);
+
   /// One outward pulse of the search drawing.
   static const Duration searchPulse = Duration(milliseconds: 2400);
 

@@ -2,12 +2,14 @@ import 'dart:async';
 
 import 'package:docket/core/network/desk_codec.dart';
 import 'package:docket/core/network/link_protocol.dart';
+import 'package:docket/core/network/stream_codec.dart';
 import 'package:docket/core/services/desk_feed.dart';
 import 'package:docket/core/utils/app_clock.dart';
 import 'package:docket/models/desk_model.dart';
 import 'package:docket/models/link_message_model.dart';
 import 'package:docket/models/link_status_model.dart';
 import 'package:docket/models/song_model.dart';
+import 'package:docket/models/stream_model.dart';
 import 'package:docket/repositories/phone_link_repo/phone_link_repo.dart';
 
 /// The phone's display content, as the connected PC sends it.
@@ -80,6 +82,14 @@ class DeskFeedRepo implements DeskFeed {
     'channel': channel,
     'muted': muted,
   });
+
+  /// Shares the queue of the volume changes, which keeps them from coming
+  /// faster than the PC takes them.
+  @override
+  void streamCommand(StreamCommand command) {
+    final data = encodeStreamCommand(command);
+    _change(data['id'] as int? ?? 0, data);
+  }
 
   @override
   void watchApps({required bool watching}) {

@@ -1,11 +1,14 @@
-import 'package:docket/core/theme/app_motion.dart';
+import 'package:docket/blocs/desk_bloc/desk_bloc.dart';
 import 'package:docket/core/theme/desk_colors.dart';
 import 'package:docket/core/theme/desk_sizes.dart';
 import 'package:docket/models/app_model.dart';
 import 'package:docket/models/volume_model.dart';
 import 'package:docket/widgets/desk/desk_icon.dart';
+import 'package:docket/widgets/desk/volume/side_drawer.dart';
 import 'package:docket/widgets/desk/volume/volume_drawer.dart';
+import 'package:docket/widgets/desk/volume/volume_row.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 /// The volume button in the corner of every page, and the drawer it opens.
 /// Both are gone while [volume] is null.
@@ -37,73 +40,61 @@ class _VolumeOverlayState extends State<VolumeOverlay> {
   Widget build(BuildContext context) {
     final colors = DeskColors.of(context);
     final volume = widget.volume;
-    final open = _open && volume != null;
-    final duration = MediaQuery.disableAnimationsOf(context)
-        ? Duration.zero
-        : AppMotion.medium;
-    // The phone's back button closes the drawer before anything else.
-    return PopScope(
-      canPop: !open,
-      onPopInvokedWithResult: (didPop, _) {
-        if (!didPop) _show(open: false);
-      },
-      child: Stack(
-        fit: StackFit.expand,
-        children: [
-          if (volume != null)
-            Positioned(
-              right: DeskSizes.volumeButtonRight,
-              bottom: DeskSizes.volumeButtonBottom,
-              child: _button(colors),
-            ),
-          AnimatedSwitcher(
-            duration: duration,
-            child: open ? _scrim(colors) : const SizedBox.shrink(),
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        if (volume != null)
+          Positioned(
+            right: DeskSizes.volumeButtonRight,
+            bottom: DeskSizes.volumeButtonBottom,
+            child: _button(colors),
           ),
-          Align(
-            alignment: Alignment.centerRight,
-            child: AnimatedSwitcher(
-              duration: duration,
-              switchInCurve: AppMotion.enter,
-              switchOutCurve: AppMotion.exit,
-              transitionBuilder: (child, animation) => SlideTransition(
-                position: Tween(
-                  begin: const Offset(1, 0),
-                  end: Offset.zero,
-                ).animate(animation),
-                child: child,
-              ),
-              child: open
-                  ? VolumeDrawer(
-                      volume: volume,
-                      icons: widget.icons,
-                      onClose: () => _show(open: false),
-                    )
-                  : const SizedBox.shrink(),
-            ),
-          ),
-        ],
-      ),
+        SideDrawer(
+          open: _open && volume != null,
+          closeLabel: 'Close volume',
+          onClose: () => _show(open: false),
+          builder: (context) => _drawer(context, volume!),
+        ),
+      ],
     );
   }
 
-  /// Dims the page and closes the drawer when tapped. A screen reader no
-  /// longer finds what is behind it.
-  Widget _scrim(DeskColors colors) => BlockSemantics(
-    child: Semantics(
-      label: 'Close volume',
-      button: true,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: () => _show(open: false),
-        child: SizedBox.expand(
-          child: ColoredBox(
-            color: colors.screen.withValues(alpha: DeskSizes.scrimOpacity),
-          ),
-        ),
-      ),
-    ),
-  );
+  Widget _drawer(BuildContext context, VolumeModel volume) {
+    void level(int channel, int level) => context.read<DeskBloc>().add(
+      DeskEvent.levelChanged(channel: channel, level: level),
+    );
+    void mute(int channel, bool muted) => context.read<DeskBloc>().add(
+      DeskEvent.muteChanged(channel: channel, muted: muted),
+    );
+    VolumeRow row(
+      VolumeChannelModel channel,
+      String label, {
+      bool master = false,
+      bool microphone = false,
+    }) => VolumeRow(
+      channel: channel,
+      label: label,
+      master: master,
+      microphone: microphone,
+      onLevel: (value) => level(channel.id, value),
+      onMuted: (muted) => mute(channel.id, muted),
+    );
+    return VolumeDrawer(
+      title: 'Volume',
+      pinned: [
+        row(volume.master, 'Master', master: true),
+        if (volume.microphone case final microphone?)
+          row(microphone, 'Microphone', microphone: true),
+      ],
+      sectionLabel: 'Apps',
+      emptyText: 'No app is using sound',
+      channels: volume.apps,
+      icons: widget.icons,
+      onLevel: level,
+      onMuted: mute,
+      onClose: () => _show(open: false),
+    );
+  }
 
   Widget _button(DeskColors colors) => IconButton(
     tooltip: 'Volume',

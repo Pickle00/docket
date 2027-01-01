@@ -20,6 +20,28 @@ enum DeskGlyph {
 
   /// A line across an app's icon while it is muted.
   slash,
+
+  // Scenes and sources of OBS, named as [SceneIcon] names them.
+  gamepad,
+  chat,
+  cup,
+  hourglass,
+  image,
+  music,
+  camera,
+  monitor,
+  star,
+  heart,
+  headphones,
+
+  // The stream page.
+  stop,
+  record,
+  clip,
+  broadcast,
+  check,
+  mixer,
+  musicOff,
 }
 
 /// One of the icons from the Figma file.

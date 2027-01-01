@@ -4,6 +4,7 @@ import 'package:docket/core/theme/app_colors.dart';
 import 'package:docket/core/theme/app_spacing.dart';
 import 'package:docket/models/link_status_model.dart';
 import 'package:docket/screens/desktop_link_screen/widgets/desk_preview.dart';
+import 'package:docket/screens/desktop_link_screen/widgets/live_chip.dart';
 import 'package:docket/screens/desktop_link_screen/widgets/now_cards.dart';
 import 'package:docket/widgets/status_line.dart';
 import 'package:flutter/material.dart';
@@ -54,6 +55,7 @@ class ConnectedView extends StatelessWidget {
         onPressed: () => context.push(AppRoutes.settings),
         icon: const Icon(Icons.tune_rounded),
       ),
+      const LiveChip(),
       FilledButton.tonal(
         onPressed: () => context.read<DesktopLinkBloc>().add(
           const DesktopLinkEvent.disconnected(),

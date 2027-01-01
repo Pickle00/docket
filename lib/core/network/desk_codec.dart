@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import 'package:docket/core/network/link_protocol.dart';
 import 'package:docket/core/utils/app_clock.dart';
+import 'package:docket/core/network/stream_codec.dart';
 import 'package:docket/models/app_model.dart';
 import 'package:docket/models/desk_model.dart';
 import 'package:docket/models/link_message_model.dart';
@@ -56,6 +57,11 @@ import 'package:image/image.dart';
   AppIconUpdate(:final app, :final icon) => (
     type: LinkMessageType.appIcon,
     data: {'app': app, 'color': icon.color, 'png': base64Encode(icon.png)},
+    image: null,
+  ),
+  StreamUpdate(:final stream) => (
+    type: LinkMessageType.stream,
+    data: {'stream': stream?.toJson()},
     image: null,
   ),
   ConnectionUpdate() => null,
@@ -166,6 +172,13 @@ class DeskDecoder {
         return DeskUpdate.apps(_apps(data['apps'] as List<dynamic>));
       case LinkMessageType.appIcon:
         return _icon(data);
+      case LinkMessageType.stream:
+        final json = data['stream'] as Map<String, dynamic>?;
+        return DeskUpdate.stream(
+          json == null
+              ? null
+              : decodeStream(json, clip: _clip, maxSounds: _maxVolumeApps),
+        );
       default:
         return null;
     }

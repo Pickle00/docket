@@ -392,12 +392,12 @@ return error(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  loading,TResult Function( MusicSettingsModel settings)?  success,TResult Function( String error)?  error,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  loading,TResult Function( MusicSettingsModel settings,  bool youtubeLinked)?  success,TResult Function( String error)?  error,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case MusicSettingsInitial() when initial != null:
 return initial();case MusicSettingsLoading() when loading != null:
 return loading();case MusicSettingsSuccess() when success != null:
-return success(_that.settings);case MusicSettingsError() when error != null:
+return success(_that.settings,_that.youtubeLinked);case MusicSettingsError() when error != null:
 return error(_that.error);case _:
   return orElse();
 
@@ -416,12 +416,12 @@ return error(_that.error);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  loading,required TResult Function( MusicSettingsModel settings)  success,required TResult Function( String error)  error,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  loading,required TResult Function( MusicSettingsModel settings,  bool youtubeLinked)  success,required TResult Function( String error)  error,}) {final _that = this;
 switch (_that) {
 case MusicSettingsInitial():
 return initial();case MusicSettingsLoading():
 return loading();case MusicSettingsSuccess():
-return success(_that.settings);case MusicSettingsError():
+return success(_that.settings,_that.youtubeLinked);case MusicSettingsError():
 return error(_that.error);case _:
   throw StateError('Unexpected subclass');
 
@@ -439,12 +439,12 @@ return error(_that.error);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  loading,TResult? Function( MusicSettingsModel settings)?  success,TResult? Function( String error)?  error,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  loading,TResult? Function( MusicSettingsModel settings,  bool youtubeLinked)?  success,TResult? Function( String error)?  error,}) {final _that = this;
 switch (_that) {
 case MusicSettingsInitial() when initial != null:
 return initial();case MusicSettingsLoading() when loading != null:
 return loading();case MusicSettingsSuccess() when success != null:
-return success(_that.settings);case MusicSettingsError() when error != null:
+return success(_that.settings,_that.youtubeLinked);case MusicSettingsError() when error != null:
 return error(_that.error);case _:
   return null;
 
@@ -521,10 +521,12 @@ String toString() {
 
 
 class MusicSettingsSuccess implements MusicSettingsState {
-  const MusicSettingsSuccess({required this.settings});
+  const MusicSettingsSuccess({required this.settings, this.youtubeLinked = false});
   
 
  final  MusicSettingsModel settings;
+/// Whether the browser extension is connected now.
+@JsonKey() final  bool youtubeLinked;
 
 /// Create a copy of MusicSettingsState
 /// with the given fields replaced by the non-null parameter values.
@@ -536,16 +538,16 @@ $MusicSettingsSuccessCopyWith<MusicSettingsSuccess> get copyWith => _$MusicSetti
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is MusicSettingsSuccess&&(identical(other.settings, settings) || other.settings == settings));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is MusicSettingsSuccess&&(identical(other.settings, settings) || other.settings == settings)&&(identical(other.youtubeLinked, youtubeLinked) || other.youtubeLinked == youtubeLinked));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,settings);
+int get hashCode => Object.hash(runtimeType,settings,youtubeLinked);
 
 @override
 String toString() {
-  return 'MusicSettingsState.success(settings: $settings)';
+  return 'MusicSettingsState.success(settings: $settings, youtubeLinked: $youtubeLinked)';
 }
 
 
@@ -556,7 +558,7 @@ abstract mixin class $MusicSettingsSuccessCopyWith<$Res> implements $MusicSettin
   factory $MusicSettingsSuccessCopyWith(MusicSettingsSuccess value, $Res Function(MusicSettingsSuccess) _then) = _$MusicSettingsSuccessCopyWithImpl;
 @useResult
 $Res call({
- MusicSettingsModel settings
+ MusicSettingsModel settings, bool youtubeLinked
 });
 
 
@@ -573,10 +575,11 @@ class _$MusicSettingsSuccessCopyWithImpl<$Res>
 
 /// Create a copy of MusicSettingsState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? settings = null,}) {
+@pragma('vm:prefer-inline') $Res call({Object? settings = null,Object? youtubeLinked = null,}) {
   return _then(MusicSettingsSuccess(
 settings: null == settings ? _self.settings : settings // ignore: cast_nullable_to_non_nullable
-as MusicSettingsModel,
+as MusicSettingsModel,youtubeLinked: null == youtubeLinked ? _self.youtubeLinked : youtubeLinked // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 

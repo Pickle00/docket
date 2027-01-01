@@ -113,6 +113,19 @@ abstract final class DeskTypography {
     height: 32 / 26,
     fontWeight: FontWeight.w500,
   );
+  static const TextStyle stat = TextStyle(
+    fontFamily: AppTypography.family,
+    fontSize: 24,
+    height: 30 / 24,
+    fontWeight: FontWeight.w600,
+    fontFeatures: _tabular,
+  );
+  static const TextStyle sceneLarge = TextStyle(
+    fontFamily: AppTypography.family,
+    fontSize: 22,
+    height: 28 / 22,
+    fontWeight: FontWeight.w500,
+  );
   static const TextStyle title = TextStyle(
     fontFamily: AppTypography.family,
     fontSize: 24,

@@ -1,4 +1,3 @@
-import 'package:docket/blocs/desk_bloc/desk_bloc.dart';
 import 'package:docket/core/theme/desk_colors.dart';
 import 'package:docket/core/theme/desk_sizes.dart';
 import 'package:docket/models/app_model.dart';
@@ -7,13 +6,14 @@ import 'package:docket/widgets/desk/app_icon.dart';
 import 'package:docket/widgets/desk/desk_icon.dart';
 import 'package:docket/widgets/desk/volume/volume_bar.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 
 /// A mute button and a bar for one channel of the mixer.
 class VolumeRow extends StatelessWidget {
   const VolumeRow({
     required this.channel,
     required this.label,
+    required this.onLevel,
+    required this.onMuted,
     this.master = false,
     this.microphone = false,
     this.icon,
@@ -22,6 +22,8 @@ class VolumeRow extends StatelessWidget {
 
   final VolumeChannelModel channel;
   final String label;
+  final ValueChanged<int> onLevel;
+  final ValueChanged<bool> onMuted;
   final bool master;
   final bool microphone;
 
@@ -36,9 +38,7 @@ class VolumeRow extends StatelessWidget {
       children: [
         IconButton(
           tooltip: muted ? 'Unmute $label' : 'Mute $label',
-          onPressed: () => context.read<DeskBloc>().add(
-            DeskEvent.muteChanged(channel: channel.id, muted: !muted),
-          ),
+          onPressed: () => onMuted(!muted),
           style: IconButton.styleFrom(
             fixedSize: const Size.square(DeskSizes.volumeBar),
             padding: EdgeInsets.zero,
@@ -56,9 +56,7 @@ class VolumeRow extends StatelessWidget {
             level: channel.level,
             muted: muted,
             master: master,
-            onChanged: (level) => context.read<DeskBloc>().add(
-              DeskEvent.levelChanged(channel: channel.id, level: level),
-            ),
+            onChanged: onLevel,
           ),
         ),
       ],

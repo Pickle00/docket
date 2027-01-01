@@ -25,6 +25,24 @@ abstract final class AppSizes {
   static const double connectedWidth = 612;
   static const double cardArt = 60;
 
+  static const double chipTint = 0.18;
+  static const double passwordField = 356;
+  static const double sceneRowHeight = 46;
+  static const double sceneRowBadge = 30;
+  static const double sceneRowBadgeRadius = 10;
+  static const double sceneFormWidth = 462;
+  static const double iconTileWidth = 68;
+  static const double iconTileHeight = 52;
+  static const double swatch = 30;
+  static const double swatchRing = 2;
+  static const double previewPanelWidth = 254;
+  static const double previewTileWidth = 218;
+  static const double previewTileHeight = 112;
+  static const double pickerArea = 130;
+  static const double hueBar = 14;
+  static const double pickerThumb = 16;
+  static const double hexField = 132;
+
   /// Below this width the two halves of a page are stacked.
   static const double compactBreakpoint = 600;
 }

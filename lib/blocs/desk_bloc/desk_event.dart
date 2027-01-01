@@ -15,4 +15,6 @@ abstract class DeskEvent with _$DeskEvent {
   }) = DeskMuteChanged;
   const factory DeskEvent.appsWatched({required bool watching}) =
       DeskAppsWatched;
+  const factory DeskEvent.streamCommanded({required StreamCommand command}) =
+      DeskStreamCommanded;
 }

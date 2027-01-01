@@ -7,6 +7,9 @@ abstract class YoutubeSetupState with _$YoutubeSetupState {
   const factory YoutubeSetupState.success({
     required ExtensionLink link,
     @Default(false) bool copied,
+
+    /// What the extension says is playing.
+    PlayerModel? player,
     String? problem,
   }) = YoutubeSetupSuccess;
   const factory YoutubeSetupState.error({required String error}) =

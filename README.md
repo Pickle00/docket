@@ -8,7 +8,7 @@ A spare phone as a small desk display. It shows what your PC is playing, the lyr
 
 ## Screens
 
-Swipe sideways for Home, Music, PC and Clock. Swipe up or down for more of each.
+Swipe sideways for Home, Music, PC and Clock, and Stream once OBS is set up. Swipe up or down for more of each.
 
 | | |
 |---|---|
@@ -38,6 +38,7 @@ The pictures are from the Figma design, so the app may differ slightly.
 - Windows 10 or 11
 - Android 7 or newer (the iOS app has not been tried)
 - Both on the same Wi-Fi
+- For streaming: OBS Studio 28 or newer
 - To build: [Flutter](https://docs.flutter.dev/get-started/install/windows) 3.41 or newer, and Visual Studio with "Desktop development with C++"
 
 ## Build
@@ -104,14 +105,29 @@ You do this once. To start Docket with your PC, turn on **Start with Windows** i
 
 Keep the folder where it is, because the browser loads the extension from there.
 
+## Stream with OBS
+
+The phone can switch scenes, start and end the stream, record, save clips, mute sounds and hide the camera. Needs [OBS Studio](https://obsproject.com) 28 or newer on the same PC.
+
+1. In OBS, open **Tools**, then **WebSocket Server Settings**, and tick **Enable WebSocket server**. Leave the port at 4455.
+2. Press **Show Connect Info** and copy the server password.
+3. In Docket on the PC, open **Settings**, then **Set up** next to OBS, paste the password and press **Connect**.
+
+There you can also put the scenes in order, give them your own names, pictures and colours, and choose the sounds and camera that get a button.
+
+- Hold the button to start or end the stream, so that a stray touch cannot.
+- **Save clip** works while OBS's replay buffer runs. Turn it on in OBS under **Settings**, **Output**, then start it, or have it start with the stream.
+- The button in the bottom left corner still mutes the PC's microphone. OBS's own levels are under **Mixer**.
+
 ## Privacy
 
 - The phone and PC talk directly and encrypted, only after pairing.
 - The extension talks only to your own PC (`127.0.0.1`, port 47801) and needs your key.
 - Only the lyrics lookup uses the internet: title, artist, album and length go to [LRCLIB](https://lrclib.net).
-- A paired phone can only control the song, change volumes, mute the microphone and see the busiest apps. It cannot run anything on the PC.
+- A paired phone can only control the song, change volumes, mute the microphone and see the busiest apps. Once you set up OBS, it can also control OBS, which includes starting your stream. It cannot run anything else on the PC.
 - App names and icons are sent to your paired phone. File paths never leave the PC.
-- Nothing is read or sent while no phone is connected.
+- Docket talks to OBS only on your own PC (`127.0.0.1`), and keeps its password in Windows' secure storage. The password is never sent to the phone.
+- Nothing is sent while no phone is connected. OBS is then only read while Docket's settings for it are open.
 
 ## Development
 

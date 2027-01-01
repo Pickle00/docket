@@ -4,10 +4,18 @@ import 'package:go_router/go_router.dart';
 
 /// A page opened from the main one, with a way back.
 class SubPage extends StatelessWidget {
-  const SubPage({required this.title, required this.child, super.key});
+  const SubPage({
+    required this.title,
+    required this.child,
+    this.trailing,
+    super.key,
+  });
 
   final String title;
   final Widget child;
+
+  /// Beside the title, or below it in a narrow window.
+  final Widget? trailing;
 
   @override
   Widget build(BuildContext context) => Scaffold(
@@ -22,25 +30,7 @@ class SubPage extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               spacing: AppSpacing.l,
               children: [
-                Row(
-                  spacing: AppSpacing.m,
-                  children: [
-                    IconButton(
-                      tooltip: 'Back',
-                      onPressed: context.pop,
-                      icon: const Icon(Icons.arrow_back_rounded),
-                    ),
-                    Expanded(
-                      child: Semantics(
-                        header: true,
-                        child: Text(
-                          title,
-                          style: Theme.of(context).textTheme.headlineMedium,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
+                LayoutBuilder(builder: _header),
                 child,
               ],
             ),
@@ -49,4 +39,34 @@ class SubPage extends StatelessWidget {
       ),
     ),
   );
+
+  Widget _header(BuildContext context, BoxConstraints constraints) {
+    final narrow = constraints.maxWidth < AppSizes.compactBreakpoint;
+    final row = Row(
+      spacing: AppSpacing.m,
+      children: [
+        IconButton(
+          tooltip: 'Back',
+          onPressed: context.pop,
+          icon: const Icon(Icons.arrow_back_rounded),
+        ),
+        Expanded(
+          child: Semantics(
+            header: true,
+            child: Text(
+              title,
+              style: Theme.of(context).textTheme.headlineMedium,
+            ),
+          ),
+        ),
+        if (!narrow) ?trailing,
+      ],
+    );
+    if (!narrow || trailing == null) return row;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.end,
+      spacing: AppSpacing.s,
+      children: [row, trailing!],
+    );
+  }
 }

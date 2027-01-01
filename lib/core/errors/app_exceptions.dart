@@ -39,3 +39,16 @@ class ExtensionSetupException implements Exception {
   @override
   String toString() => 'ExtensionSetupException: $message';
 }
+
+/// OBS did not accept the password.
+class ObsPasswordException implements Exception {
+  const ObsPasswordException();
+}
+
+/// OBS would not do what was asked.
+class ObsRequestException implements Exception {
+  const ObsRequestException(this.code);
+  final int code;
+  @override
+  String toString() => 'ObsRequestException: $code';
+}

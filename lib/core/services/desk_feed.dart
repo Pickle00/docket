@@ -1,5 +1,6 @@
 import 'package:docket/models/desk_model.dart';
 import 'package:docket/models/song_model.dart';
+import 'package:docket/models/stream_model.dart';
 
 /// Where the display gets its content. On the phone that is the connected PC.
 /// On the PC it is the same news before it is sent, for the preview.
@@ -16,4 +17,7 @@ abstract interface class DeskFeed {
 
   /// The apps that use the most are only read while [watching].
   void watchApps({required bool watching});
+
+  /// Asks OBS on the PC to do something.
+  void streamCommand(StreamCommand command);
 }

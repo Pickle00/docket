@@ -55,13 +55,14 @@ extension YoutubeSetupEventPatterns on YoutubeSetupEvent {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( YoutubeSetupStarted value)?  started,TResult Function( YoutubeKeyCopied value)?  keyCopied,TResult Function( YoutubeFolderOpened value)?  folderOpened,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( YoutubeSetupStarted value)?  started,TResult Function( YoutubeKeyCopied value)?  keyCopied,TResult Function( YoutubeFolderOpened value)?  folderOpened,TResult Function( YoutubeDisconnected value)?  disconnected,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case YoutubeSetupStarted() when started != null:
 return started(_that);case YoutubeKeyCopied() when keyCopied != null:
 return keyCopied(_that);case YoutubeFolderOpened() when folderOpened != null:
-return folderOpened(_that);case _:
+return folderOpened(_that);case YoutubeDisconnected() when disconnected != null:
+return disconnected(_that);case _:
   return orElse();
 
 }
@@ -79,13 +80,14 @@ return folderOpened(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( YoutubeSetupStarted value)  started,required TResult Function( YoutubeKeyCopied value)  keyCopied,required TResult Function( YoutubeFolderOpened value)  folderOpened,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( YoutubeSetupStarted value)  started,required TResult Function( YoutubeKeyCopied value)  keyCopied,required TResult Function( YoutubeFolderOpened value)  folderOpened,required TResult Function( YoutubeDisconnected value)  disconnected,}){
 final _that = this;
 switch (_that) {
 case YoutubeSetupStarted():
 return started(_that);case YoutubeKeyCopied():
 return keyCopied(_that);case YoutubeFolderOpened():
-return folderOpened(_that);case _:
+return folderOpened(_that);case YoutubeDisconnected():
+return disconnected(_that);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -102,13 +104,14 @@ return folderOpened(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( YoutubeSetupStarted value)?  started,TResult? Function( YoutubeKeyCopied value)?  keyCopied,TResult? Function( YoutubeFolderOpened value)?  folderOpened,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( YoutubeSetupStarted value)?  started,TResult? Function( YoutubeKeyCopied value)?  keyCopied,TResult? Function( YoutubeFolderOpened value)?  folderOpened,TResult? Function( YoutubeDisconnected value)?  disconnected,}){
 final _that = this;
 switch (_that) {
 case YoutubeSetupStarted() when started != null:
 return started(_that);case YoutubeKeyCopied() when keyCopied != null:
 return keyCopied(_that);case YoutubeFolderOpened() when folderOpened != null:
-return folderOpened(_that);case _:
+return folderOpened(_that);case YoutubeDisconnected() when disconnected != null:
+return disconnected(_that);case _:
   return null;
 
 }
@@ -125,12 +128,13 @@ return folderOpened(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  started,TResult Function()?  keyCopied,TResult Function()?  folderOpened,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  started,TResult Function()?  keyCopied,TResult Function()?  folderOpened,TResult Function()?  disconnected,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case YoutubeSetupStarted() when started != null:
 return started();case YoutubeKeyCopied() when keyCopied != null:
 return keyCopied();case YoutubeFolderOpened() when folderOpened != null:
-return folderOpened();case _:
+return folderOpened();case YoutubeDisconnected() when disconnected != null:
+return disconnected();case _:
   return orElse();
 
 }
@@ -148,12 +152,13 @@ return folderOpened();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  started,required TResult Function()  keyCopied,required TResult Function()  folderOpened,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  started,required TResult Function()  keyCopied,required TResult Function()  folderOpened,required TResult Function()  disconnected,}) {final _that = this;
 switch (_that) {
 case YoutubeSetupStarted():
 return started();case YoutubeKeyCopied():
 return keyCopied();case YoutubeFolderOpened():
-return folderOpened();case _:
+return folderOpened();case YoutubeDisconnected():
+return disconnected();case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -170,12 +175,13 @@ return folderOpened();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  started,TResult? Function()?  keyCopied,TResult? Function()?  folderOpened,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  started,TResult? Function()?  keyCopied,TResult? Function()?  folderOpened,TResult? Function()?  disconnected,}) {final _that = this;
 switch (_that) {
 case YoutubeSetupStarted() when started != null:
 return started();case YoutubeKeyCopied() when keyCopied != null:
 return keyCopied();case YoutubeFolderOpened() when folderOpened != null:
-return folderOpened();case _:
+return folderOpened();case YoutubeDisconnected() when disconnected != null:
+return disconnected();case _:
   return null;
 
 }
@@ -271,6 +277,38 @@ int get hashCode => runtimeType.hashCode;
 @override
 String toString() {
   return 'YoutubeSetupEvent.folderOpened()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class YoutubeDisconnected implements YoutubeSetupEvent {
+  const YoutubeDisconnected();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is YoutubeDisconnected);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'YoutubeSetupEvent.disconnected()';
 }
 
 
@@ -396,12 +434,12 @@ return error(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  loading,TResult Function( ExtensionLink link,  bool copied,  String? problem)?  success,TResult Function( String error)?  error,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  loading,TResult Function( ExtensionLink link,  bool copied,  PlayerModel? player,  String? problem)?  success,TResult Function( String error)?  error,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case YoutubeSetupInitial() when initial != null:
 return initial();case YoutubeSetupLoading() when loading != null:
 return loading();case YoutubeSetupSuccess() when success != null:
-return success(_that.link,_that.copied,_that.problem);case YoutubeSetupError() when error != null:
+return success(_that.link,_that.copied,_that.player,_that.problem);case YoutubeSetupError() when error != null:
 return error(_that.error);case _:
   return orElse();
 
@@ -420,12 +458,12 @@ return error(_that.error);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  loading,required TResult Function( ExtensionLink link,  bool copied,  String? problem)  success,required TResult Function( String error)  error,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  loading,required TResult Function( ExtensionLink link,  bool copied,  PlayerModel? player,  String? problem)  success,required TResult Function( String error)  error,}) {final _that = this;
 switch (_that) {
 case YoutubeSetupInitial():
 return initial();case YoutubeSetupLoading():
 return loading();case YoutubeSetupSuccess():
-return success(_that.link,_that.copied,_that.problem);case YoutubeSetupError():
+return success(_that.link,_that.copied,_that.player,_that.problem);case YoutubeSetupError():
 return error(_that.error);case _:
   throw StateError('Unexpected subclass');
 
@@ -443,12 +481,12 @@ return error(_that.error);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  loading,TResult? Function( ExtensionLink link,  bool copied,  String? problem)?  success,TResult? Function( String error)?  error,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  loading,TResult? Function( ExtensionLink link,  bool copied,  PlayerModel? player,  String? problem)?  success,TResult? Function( String error)?  error,}) {final _that = this;
 switch (_that) {
 case YoutubeSetupInitial() when initial != null:
 return initial();case YoutubeSetupLoading() when loading != null:
 return loading();case YoutubeSetupSuccess() when success != null:
-return success(_that.link,_that.copied,_that.problem);case YoutubeSetupError() when error != null:
+return success(_that.link,_that.copied,_that.player,_that.problem);case YoutubeSetupError() when error != null:
 return error(_that.error);case _:
   return null;
 
@@ -525,11 +563,13 @@ String toString() {
 
 
 class YoutubeSetupSuccess implements YoutubeSetupState {
-  const YoutubeSetupSuccess({required this.link, this.copied = false, this.problem});
+  const YoutubeSetupSuccess({required this.link, this.copied = false, this.player, this.problem});
   
 
  final  ExtensionLink link;
 @JsonKey() final  bool copied;
+/// What the extension says is playing.
+ final  PlayerModel? player;
  final  String? problem;
 
 /// Create a copy of YoutubeSetupState
@@ -542,16 +582,16 @@ $YoutubeSetupSuccessCopyWith<YoutubeSetupSuccess> get copyWith => _$YoutubeSetup
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is YoutubeSetupSuccess&&(identical(other.link, link) || other.link == link)&&(identical(other.copied, copied) || other.copied == copied)&&(identical(other.problem, problem) || other.problem == problem));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is YoutubeSetupSuccess&&(identical(other.link, link) || other.link == link)&&(identical(other.copied, copied) || other.copied == copied)&&(identical(other.player, player) || other.player == player)&&(identical(other.problem, problem) || other.problem == problem));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,link,copied,problem);
+int get hashCode => Object.hash(runtimeType,link,copied,player,problem);
 
 @override
 String toString() {
-  return 'YoutubeSetupState.success(link: $link, copied: $copied, problem: $problem)';
+  return 'YoutubeSetupState.success(link: $link, copied: $copied, player: $player, problem: $problem)';
 }
 
 
@@ -562,11 +602,11 @@ abstract mixin class $YoutubeSetupSuccessCopyWith<$Res> implements $YoutubeSetup
   factory $YoutubeSetupSuccessCopyWith(YoutubeSetupSuccess value, $Res Function(YoutubeSetupSuccess) _then) = _$YoutubeSetupSuccessCopyWithImpl;
 @useResult
 $Res call({
- ExtensionLink link, bool copied, String? problem
+ ExtensionLink link, bool copied, PlayerModel? player, String? problem
 });
 
 
-
+$PlayerModelCopyWith<$Res>? get player;
 
 }
 /// @nodoc
@@ -579,16 +619,29 @@ class _$YoutubeSetupSuccessCopyWithImpl<$Res>
 
 /// Create a copy of YoutubeSetupState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? link = null,Object? copied = null,Object? problem = freezed,}) {
+@pragma('vm:prefer-inline') $Res call({Object? link = null,Object? copied = null,Object? player = freezed,Object? problem = freezed,}) {
   return _then(YoutubeSetupSuccess(
 link: null == link ? _self.link : link // ignore: cast_nullable_to_non_nullable
 as ExtensionLink,copied: null == copied ? _self.copied : copied // ignore: cast_nullable_to_non_nullable
-as bool,problem: freezed == problem ? _self.problem : problem // ignore: cast_nullable_to_non_nullable
+as bool,player: freezed == player ? _self.player : player // ignore: cast_nullable_to_non_nullable
+as PlayerModel?,problem: freezed == problem ? _self.problem : problem // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }
 
+/// Create a copy of YoutubeSetupState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$PlayerModelCopyWith<$Res>? get player {
+    if (_self.player == null) {
+    return null;
+  }
 
+  return $PlayerModelCopyWith<$Res>(_self.player!, (value) {
+    return _then(_self.copyWith(player: value));
+  });
+}
 }
 
 /// @nodoc

@@ -29,4 +29,5 @@ const _$DeskPanelEnumMap = {
   DeskPanel.home: 'home',
   DeskPanel.music: 'music',
   DeskPanel.pc: 'pc',
+  DeskPanel.stream: 'stream',
 };

@@ -37,6 +37,7 @@ abstract final class LinkMessageType {
   static const String volume = 'volume';
   static const String apps = 'apps';
   static const String appIcon = 'app_icon';
+  static const String stream = 'stream';
 
   /// A binary message: the picture that the last `cover` announced.
   static const String image = 'image';
@@ -46,7 +47,7 @@ abstract final class LinkMessageType {
 
   static const Set<String> display = {
     song, cover, image, lyrics, position, resources, volume, //
-    apps, appIcon,
+    apps, appIcon, stream,
   };
 
   static const Set<String> known = {
@@ -63,6 +64,15 @@ abstract final class LinkAction {
 
   /// Starts or stops the list of the apps that use the most.
   static const String watchApps = 'watchApps';
+
+  // What OBS can be asked.
+  static const String streamScene = 'streamScene';
+  static const String streaming = 'streaming';
+  static const String recording = 'recording';
+  static const String saveClip = 'saveClip';
+  static const String streamSource = 'streamSource';
+  static const String streamLevel = 'streamLevel';
+  static const String streamMuted = 'streamMuted';
 }
 
 /// Waiting times. Replaceable so that slow paths can be exercised quickly.

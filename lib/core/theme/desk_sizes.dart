@@ -162,6 +162,73 @@ abstract final class DeskSizes {
   // Clock.
   static const double clockTop = 34;
 
+  // Stream.
+  static const double streamInset = 28;
+  static const double streamPillInset = 24;
+  static const double streamGap = 11;
+  static const double streamGlowReach = 0.9;
+  static const double streamGlowOpacity = 0.4;
+  static const double streamButton = 72;
+  static const double streamButtonRadius = 20;
+  static const double streamButtonIcon = 22;
+  static const double streamButtonGap = 6;
+  static const double streamButtonGapAbove = 3;
+  static const double streamMessageIcon = 56;
+  static const double disabledOpacity = 0.45;
+  static const double pillHeight = 34;
+  static const double pillPadding = 13;
+  static const double pillGap = 7;
+  static const double pillDot = 8;
+  static const double pillTint = 0.08;
+  static const double recordingMark = 2;
+  static const double recordingHeight = 28;
+  static const double recordingBottom = 4;
+  static const double mixerIcon = 18;
+  static const double mixerTop = 7;
+  static const double scenesTop = 5;
+  static const double sceneHeight = 88;
+  static const double sceneGap = 12;
+  static const double sceneRadius = 24;
+  static const double sceneRadiusLarge = 28;
+  static const double sceneInset = 12;
+  static const double sceneBadge = 34;
+  static const double sceneBadgeRadius = 12;
+  static const double sceneBadgeLarge = 40;
+  static const double sceneBadgeRadiusLarge = 14;
+  static const double sceneCheck = 24;
+  static const double sceneCheckIcon = 16;
+  static const double sceneNameLeft = 14;
+  static const double sceneNameBottom = 8;
+  static const double sceneNameOpacity = 0.92;
+  static const double sceneMark = 84;
+  static const double sceneMarkLarge = 72;
+  static const double sceneMarkOut = 14;
+  static const double sceneMarkOpacity = 0.14;
+  static const double sceneMarkOpacityActive = 0.24;
+  static const double sceneTintStart = 0.22;
+  static const double sceneTintEnd = 0.05;
+  static const double sceneGlow = 20;
+  static const double sceneGlowDrop = 6;
+  static const double sceneGlowOpacity = 0.6;
+  static const double sourceRadius = 22;
+  static const double sourceBadge = 32;
+  static const double sourceIcon = 18;
+  static const double sourceGap = 4;
+  static const double sourceOffEdge = 1.5;
+  static const double sourceOffEdgeOpacity = 0.55;
+  static const double allScenesHeaderTop = 16;
+  static const double allScenesHeader = 54;
+  static const double allScenesHeaderGap = 6;
+  static const double allScenesBottom = 36;
+  static const double allScenesTimeGap = 14;
+  static const double allScenesReadingGap = 24;
+  static const double allScenesMixerGap = 28;
+  static const double stackDotsRight = 14;
+  static const double onAirTop = 7;
+  static const double onAirWidth = 200;
+  static const double onAirHeight = 6;
+  static const double liveTabRadius = 10;
+
   /// How far the display moves to protect an OLED screen.
   static const double shift = 3;
 

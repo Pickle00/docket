@@ -7,7 +7,8 @@ import 'package:docket/widgets/desk/desk_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-/// A small copy of the phone's Home page, to see that it is working.
+/// A small copy of the phone, to see that it is working: its Home page, or the
+/// stream while live.
 class DeskPreview extends StatelessWidget {
   const DeskPreview({super.key});
 
@@ -58,8 +59,9 @@ class _Pages extends StatelessWidget {
               child: BlocSelector<DeskBloc, DeskState, DeskModel>(
                 selector: (state) =>
                     state is DeskSuccess ? state.desk : const DeskModel(),
-                builder: (_, desk) =>
-                    RepaintBoundary(child: DeskPages(desk: desk)),
+                builder: (_, desk) => RepaintBoundary(
+                  child: DeskPages(desk: desk, followStream: true),
+                ),
               ),
             ),
           ),

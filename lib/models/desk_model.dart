@@ -2,6 +2,7 @@ import 'package:docket/models/app_model.dart';
 import 'package:docket/models/lyrics_model.dart';
 import 'package:docket/models/resources_model.dart';
 import 'package:docket/models/song_model.dart';
+import 'package:docket/models/stream_model.dart';
 import 'package:docket/models/volume_model.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
@@ -22,6 +23,9 @@ abstract class DeskModel with _$DeskModel {
 
     /// Null without a connection, or when the PC has no sound output.
     VolumeModel? volume,
+
+    /// Null while streaming with OBS is not set up on the PC.
+    StreamModel? stream,
 
     /// The apps using the most, while the display asks for them.
     @Default(<AppUsageModel>[]) List<AppUsageModel> apps,
@@ -57,6 +61,7 @@ sealed class DeskUpdate with _$DeskUpdate {
   const factory DeskUpdate.volume(VolumeModel? volume) = VolumeUpdate;
   const factory DeskUpdate.apps(List<AppUsageModel> apps) = AppsUpdate;
   const factory DeskUpdate.appIcon(int app, AppIconModel icon) = AppIconUpdate;
+  const factory DeskUpdate.stream(StreamModel? stream) = StreamUpdate;
 
   const factory DeskUpdate.connection({required bool connected}) =
       ConnectionUpdate;
