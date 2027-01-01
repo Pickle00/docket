@@ -109,11 +109,23 @@ Keep the folder where it is, because the browser loads the extension from there.
 
 The phone can switch scenes, start and end the stream, record, save clips, mute sounds and hide the camera. Needs [OBS Studio](https://obsproject.com) 28 or newer on the same PC.
 
+| | |
+|---|---|
+| ![Live, with the stream time, the scenes and the sound and camera buttons](docs/screenshots/stream-live.png) | ![Offline and ready to start](docs/screenshots/stream-ready.png) |
+| Live | Before going live |
+| ![Every scene on one screen](docs/screenshots/stream-scenes.png) | ![OBS volume for the microphone and each source](docs/screenshots/stream-mixer.png) |
+| All scenes (swipe up) | OBS mixer |
+
 1. In OBS, open **Tools**, then **WebSocket Server Settings**, and tick **Enable WebSocket server**. Leave the port at 4455.
 2. Press **Show Connect Info** and copy the server password.
 3. In Docket on the PC, open **Settings**, then **Set up** next to OBS, paste the password and press **Connect**.
 
 There you can also put the scenes in order, give them your own names, pictures and colours, and choose the sounds and camera that get a button.
+
+| | |
+|---|---|
+| ![Choosing and ordering scenes, sounds and the camera on the PC](docs/screenshots/desktop-streaming.png) | ![Changing a scene's name, icon and colour](docs/screenshots/desktop-scene.png) |
+| Scenes and sounds | Edit a scene |
 
 - Hold the button to start or end the stream, so that a stray touch cannot.
 - **Save clip** works while OBS's replay buffer runs. Turn it on in OBS under **Settings**, **Output**, then start it, or have it start with the stream.
