@@ -13,4 +13,6 @@ abstract class DeskEvent with _$DeskEvent {
     required int channel,
     required bool muted,
   }) = DeskMuteChanged;
+  const factory DeskEvent.appsWatched({required bool watching}) =
+      DeskAppsWatched;
 }

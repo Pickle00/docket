@@ -17,10 +17,10 @@ class HomePage extends StatelessWidget {
 
   /// Where the Figma file puts the cards inside the PC's half.
   static const EdgeInsets _overview = EdgeInsets.fromLTRB(
-    DeskSizes.tilePadding,
-    24,
-    DeskSizes.marginBesideDots,
-    DeskSizes.cardGap,
+    DeskSizes.graphCardPadding,
+    DeskSizes.graphCardPadding,
+    DeskSizes.graphCardPaddingDots,
+    DeskSizes.graphCardPadding,
   );
   static const EdgeInsets _single = EdgeInsets.fromLTRB(
     DeskSizes.tilePadding,
@@ -57,7 +57,7 @@ class HomePage extends StatelessWidget {
                 pages: [
                   Padding(
                     padding: _overview,
-                    child: PcOverview(pc: pc),
+                    child: PcOverview(history: desk.history),
                   ),
                   for (final resource in PcResource.values)
                     Padding(

@@ -1,6 +1,7 @@
 import 'package:docket/core/theme/app_motion.dart';
 import 'package:docket/core/theme/desk_colors.dart';
 import 'package:docket/core/theme/desk_sizes.dart';
+import 'package:docket/models/app_model.dart';
 import 'package:docket/models/volume_model.dart';
 import 'package:docket/widgets/desk/desk_icon.dart';
 import 'package:docket/widgets/desk/volume/volume_drawer.dart';
@@ -9,9 +10,12 @@ import 'package:flutter/material.dart';
 /// The volume button in the corner of every page, and the drawer it opens.
 /// Both are gone while [volume] is null.
 class VolumeOverlay extends StatefulWidget {
-  const VolumeOverlay({required this.volume, super.key});
+  const VolumeOverlay({required this.volume, required this.icons, super.key});
 
   final VolumeModel? volume;
+
+  /// By the number of the app.
+  final Map<int, AppIconModel> icons;
 
   @override
   State<VolumeOverlay> createState() => _VolumeOverlayState();
@@ -72,6 +76,7 @@ class _VolumeOverlayState extends State<VolumeOverlay> {
               child: open
                   ? VolumeDrawer(
                       volume: volume,
+                      icons: widget.icons,
                       onClose: () => _show(open: false),
                     )
                   : const SizedBox.shrink(),

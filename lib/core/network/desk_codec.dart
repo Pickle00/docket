@@ -1,7 +1,9 @@
+import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:docket/core/network/link_protocol.dart';
 import 'package:docket/core/utils/app_clock.dart';
+import 'package:docket/models/app_model.dart';
 import 'package:docket/models/desk_model.dart';
 import 'package:docket/models/link_message_model.dart';
 import 'package:docket/models/lyrics_model.dart';
@@ -44,6 +46,18 @@ import 'package:image/image.dart';
     data: {'volume': volume?.toJson()},
     image: null,
   ),
+  AppsUpdate(:final apps) => (
+    type: LinkMessageType.apps,
+    data: {
+      'apps': [for (final app in apps) app.toJson()],
+    },
+    image: null,
+  ),
+  AppIconUpdate(:final app, :final icon) => (
+    type: LinkMessageType.appIcon,
+    data: {'app': app, 'color': icon.color, 'png': base64Encode(icon.png)},
+    image: null,
+  ),
   ConnectionUpdate() => null,
 };
 
@@ -68,6 +82,13 @@ import 'package:image/image.dart';
   _ => null,
 };
 
+/// Whether a `command` starts or stops the list of apps, or null when it asks
+/// for neither.
+bool? decodeWatchApps(Map<String, dynamic> data) => switch (data) {
+  {'action': LinkAction.watchApps, 'on': final bool on} => on,
+  _ => null,
+};
+
 /// The mixer's ids are small numbers, as Windows counts them.
 bool _isChannel(int channel) => channel >= 0 && channel <= 0x7FFFFFFF;
 
@@ -77,6 +98,9 @@ class DeskDecoder {
   static const int _maxLines = 1000;
   static const int _maxListed = 8;
   static const int _maxVolumeApps = 32;
+  static const int _maxUsageApps = 10;
+  static const int _maxIconBytes = 128 * 1024;
+  static const int _maxIconSide = 256;
   static const int _maxSongMs = 24 * 60 * 60 * 1000;
   static const int maxCoverSide = 600;
 
@@ -138,6 +162,10 @@ class DeskDecoder {
       case LinkMessageType.volume:
         final json = data['volume'] as Map<String, dynamic>?;
         return DeskUpdate.volume(json == null ? null : _volume(json));
+      case LinkMessageType.apps:
+        return DeskUpdate.apps(_apps(data['apps'] as List<dynamic>));
+      case LinkMessageType.appIcon:
+        return _icon(data);
       default:
         return null;
     }
@@ -187,9 +215,41 @@ class DeskDecoder {
       name: _clip(channel.name),
       level: channel.level.clamp(0, 100),
     );
+    final microphone = volume.microphone;
     return VolumeModel(
       master: checked(volume.master),
+      microphone: microphone == null ? null : checked(microphone),
       apps: [for (final app in volume.apps.take(_maxVolumeApps)) checked(app)],
+    );
+  }
+
+  List<AppUsageModel> _apps(List<dynamic> json) => [
+    for (final entry in json.take(_maxUsageApps))
+      _app(AppUsageModel.fromJson(entry as Map<String, dynamic>)),
+  ];
+
+  AppUsageModel _app(AppUsageModel app) => app.copyWith(
+    name: _clip(app.name),
+    cpu: app.cpu.clamp(0, 100).toDouble(),
+    memoryGb: app.memoryGb < 0 ? 0 : app.memoryGb,
+  );
+
+  DeskUpdate? _icon(Map<String, dynamic> data) {
+    final app = data['app'] as int;
+    final color = data['color'] as int;
+    final text = data['png'] as String;
+    // Base64 is a third longer than what it holds.
+    if (!_isChannel(app) || text.length > _maxIconBytes * 4 ~/ 3) return null;
+    final png = base64Decode(text);
+    final info = PngDecoder().startDecode(png);
+    if (info == null ||
+        info.width > _maxIconSide ||
+        info.height > _maxIconSide) {
+      return null;
+    }
+    return DeskUpdate.appIcon(
+      app,
+      AppIconModel(png: png, color: color & 0xFFFFFF),
     );
   }
 

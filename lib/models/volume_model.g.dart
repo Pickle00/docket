@@ -8,6 +8,9 @@ part of 'volume_model.dart';
 
 _VolumeModel _$VolumeModelFromJson(Map<String, dynamic> json) => _VolumeModel(
   master: VolumeChannelModel.fromJson(json['master'] as Map<String, dynamic>),
+  microphone: json['microphone'] == null
+      ? null
+      : VolumeChannelModel.fromJson(json['microphone'] as Map<String, dynamic>),
   apps:
       (json['apps'] as List<dynamic>?)
           ?.map((e) => VolumeChannelModel.fromJson(e as Map<String, dynamic>))
@@ -16,7 +19,11 @@ _VolumeModel _$VolumeModelFromJson(Map<String, dynamic> json) => _VolumeModel(
 );
 
 Map<String, dynamic> _$VolumeModelToJson(_VolumeModel instance) =>
-    <String, dynamic>{'master': instance.master, 'apps': instance.apps};
+    <String, dynamic>{
+      'master': instance.master,
+      'microphone': instance.microphone,
+      'apps': instance.apps,
+    };
 
 _VolumeChannelModel _$VolumeChannelModelFromJson(Map<String, dynamic> json) =>
     _VolumeChannelModel(

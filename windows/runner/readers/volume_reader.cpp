@@ -2,14 +2,12 @@
 
 #include <audiopolicy.h>
 #include <endpointvolume.h>
-#include <wrl/client.h>
 
 #include <algorithm>
 #include <chrono>
 #include <cmath>
 #include <cstring>
-
-#include "readers/text.h"
+#include <map>
 
 namespace {
 
@@ -20,8 +18,6 @@ constexpr std::chrono::milliseconds kInterval{1000};
 // A bar being dragged must not flood the phone with readings.
 constexpr std::chrono::milliseconds kMinGap{250};
 constexpr size_t kMaxApps = 32;
-// Not a possible file path, so no program can be taken for it.
-constexpr wchar_t kSystemSounds[] = L"*system";
 
 int Percent(float scalar) {
   return std::clamp(static_cast<int>(std::lround(scalar * 100)), 0, 100);
@@ -35,36 +31,6 @@ ComPtr<T> Activate(IMMDevice* device) {
                      reinterpret_cast<void**>(result.GetAddressOf()));
   }
   return result;
-}
-
-// The path of a program, or nothing when Windows will not say.
-std::wstring ProgramPath(DWORD process) {
-  std::wstring path;
-  if (HANDLE handle = ::OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, FALSE,
-                                    process)) {
-    wchar_t buffer[MAX_PATH];
-    DWORD length = ARRAYSIZE(buffer);
-    if (::QueryFullProcessImageName(handle, 0, buffer, &length)) {
-      path.assign(buffer, length);
-    }
-    ::CloseHandle(handle);
-  }
-  return path;
-}
-
-std::string AppName(const std::wstring& app) {
-  if (app == kSystemSounds) {
-    return "System sounds";
-  }
-  const std::wstring description = ProductDescription(app.c_str());
-  if (!description.empty()) {
-    return Utf8FromWide(description);
-  }
-  // The file name without its folder and ending.
-  const size_t start = app.find_last_of(L'\\') + 1;
-  const size_t end = app.find_last_of(L'.');
-  return Utf8FromWide(std::wstring_view(app).substr(
-      start, end == std::wstring::npos || end < start ? end : end - start));
 }
 
 // Calls |use| with every sound an app can make and the app it belongs to.
@@ -91,7 +57,7 @@ void ForEachSound(IMMDevice* device, Use use) {
     std::wstring app;
     DWORD process = 0;
     if (details->IsSystemSoundsSession() == S_OK) {
-      app = kSystemSounds;
+      app = AppRegistry::kSystemSounds;
     } else if (SUCCEEDED(details->GetProcessId(&process))) {
       app = ProgramPath(process);
     }
@@ -147,12 +113,8 @@ std::optional<VolumeReading> VolumeReader::Take() {
   return reading;
 }
 
-int VolumeReader::IdFor(const std::wstring& app) {
-  return ids_.try_emplace(app, static_cast<int>(ids_.size()) + 1)
-      .first->second;
-}
-
-VolumeReading VolumeReader::Read(IMMDevice* device) {
+VolumeReading VolumeReader::Read(IMMDevice* device,
+                                 const Devices& microphones) {
   VolumeReading reading;
   const auto master = Activate<IAudioEndpointVolume>(device);
   float level = 0;
@@ -164,9 +126,26 @@ VolumeReading VolumeReader::Read(IMMDevice* device) {
   reading.available = true;
   reading.master = {kMaster, {}, Percent(level), muted != FALSE};
 
+  // Muted only when every microphone is, so it never claims too much.
+  for (const auto& microphone : microphones) {
+    const auto input = Activate<IAudioEndpointVolume>(microphone.Get());
+    float input_level = 0;
+    BOOL input_muted = FALSE;
+    if (!input || FAILED(input->GetMasterVolumeLevelScalar(&input_level)) ||
+        FAILED(input->GetMute(&input_muted))) {
+      continue;
+    }
+    if (!reading.microphone) {
+      reading.microphone = {kMicrophone, {}, Percent(input_level), true};
+    }
+    reading.microphone->muted =
+        reading.microphone->muted && input_muted != FALSE;
+  }
+
+  int system = -1;
   std::map<std::wstring, VolumeChannel> apps;
-  ForEachSound(device, [this, &apps](const std::wstring& app,
-                                     ISimpleAudioVolume* sound) {
+  ForEachSound(device, [this, &apps, &system](const std::wstring& app,
+                                              ISimpleAudioVolume* sound) {
     float sound_level = 0;
     BOOL sound_muted = FALSE;
     if (FAILED(sound->GetMasterVolume(&sound_level)) ||
@@ -176,11 +155,12 @@ VolumeReading VolumeReader::Read(IMMDevice* device) {
     const auto [entry, added] = apps.try_emplace(app);
     VolumeChannel& channel = entry->second;
     if (added) {
-      auto name = names_.find(app);
-      if (name == names_.end()) {
-        name = names_.emplace(app, AppName(app)).first;
+      const int id = apps_.Register(app);
+      apps_.LoadIcon(id);
+      channel = {id, apps_.Name(id), 0, true};
+      if (app == AppRegistry::kSystemSounds) {
+        system = id;
       }
-      channel = {IdFor(app), name->second, 0, true};
     }
     // An app with several sounds shows the loudest, and is muted when all are.
     channel.level = std::max(channel.level, Percent(sound_level));
@@ -190,12 +170,10 @@ VolumeReading VolumeReader::Read(IMMDevice* device) {
     reading.apps.push_back(std::move(channel));
   }
   // By name, so the bars stay where they are. System sounds come last.
-  const auto system = ids_.find(kSystemSounds);
-  const int last = system == ids_.end() ? -1 : system->second;
   std::sort(reading.apps.begin(), reading.apps.end(),
-            [last](const VolumeChannel& a, const VolumeChannel& b) {
-              if ((a.id == last) != (b.id == last)) {
-                return b.id == last;
+            [system](const VolumeChannel& a, const VolumeChannel& b) {
+              if ((a.id == system) != (b.id == system)) {
+                return b.id == system;
               }
               const int order = ::_stricmp(a.name.c_str(), b.name.c_str());
               return order != 0 ? order < 0 : a.id < b.id;
@@ -206,26 +184,35 @@ VolumeReading VolumeReader::Read(IMMDevice* device) {
   return reading;
 }
 
-void VolumeReader::Apply(IMMDevice* device, const VolumeChange& change) {
+void VolumeReader::Apply(IMMDevice* device, const Devices& microphones,
+                         const VolumeChange& change) {
   const float level = std::clamp(change.level.value_or(0), 0, 100) / 100.0f;
-  if (change.channel == kMaster) {
-    const auto master = Activate<IAudioEndpointVolume>(device);
-    if (!master) {
+  const auto set = [&change, level](IMMDevice* target) {
+    const auto volume = Activate<IAudioEndpointVolume>(target);
+    if (!volume) {
       return;
     }
     if (change.level) {
-      master->SetMasterVolumeLevelScalar(level, nullptr);
-      master->SetMute(FALSE, nullptr);
+      volume->SetMasterVolumeLevelScalar(level, nullptr);
+      volume->SetMute(FALSE, nullptr);
     }
     if (change.muted) {
-      master->SetMute(*change.muted, nullptr);
+      volume->SetMute(*change.muted, nullptr);
+    }
+  };
+  if (change.channel == kMaster) {
+    set(device);
+    return;
+  }
+  if (change.channel == kMicrophone) {
+    for (const auto& microphone : microphones) {
+      set(microphone.Get());
     }
     return;
   }
   ForEachSound(device, [this, &change, level](const std::wstring& app,
                                               ISimpleAudioVolume* sound) {
-    const auto id = ids_.find(app);
-    if (id == ids_.end() || id->second != change.channel) {
+    if (apps_.Register(app) != change.channel) {
       return;
     }
     if (change.level) {
@@ -261,8 +248,26 @@ void VolumeReader::Run(HWND window, UINT message) {
     // Asked for each time, because the user can switch to other speakers.
     ComPtr<IMMDevice> device;
     devices->GetDefaultAudioEndpoint(eRender, eMultimedia, &device);
+    // Calls may use another microphone than everything else. Both are muted,
+    // or the one in use could stay open.
+    Devices microphones;
+    std::wstring first;
+    for (const ERole role : {eCommunications, eConsole}) {
+      ComPtr<IMMDevice> microphone;
+      LPWSTR id = nullptr;
+      if (FAILED(devices->GetDefaultAudioEndpoint(eCapture, role,
+                                                  &microphone)) ||
+          FAILED(microphone->GetId(&id))) {
+        continue;
+      }
+      if (first != id) {
+        first = id;
+        microphones.push_back(microphone);
+      }
+      ::CoTaskMemFree(id);
+    }
     for (const VolumeChange& change : changes) {
-      Apply(device.Get(), change);
+      Apply(device.Get(), microphones, change);
     }
     const auto now = Clock::now();
     if (now < read_at + kMinGap) {
@@ -271,7 +276,7 @@ void VolumeReader::Run(HWND window, UINT message) {
     }
     read_at = now;
     due = now + kInterval;
-    VolumeReading reading = Read(device.Get());
+    VolumeReading reading = Read(device.Get(), microphones);
     if (published == reading) {
       continue;
     }

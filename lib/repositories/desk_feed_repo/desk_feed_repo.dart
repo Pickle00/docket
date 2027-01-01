@@ -24,6 +24,7 @@ class DeskFeedRepo implements DeskFeed {
   StreamSubscription<bool>? _connections;
   DeskDecoder _decoder = DeskDecoder();
   Duration? _lastCommand;
+  bool _watchingApps = false;
 
   /// Volume changes waiting their turn, only the newest of each kind.
   final Map<(int, String), Map<String, dynamic>> _changes = {};
@@ -43,6 +44,8 @@ class DeskFeedRepo implements DeskFeed {
           // What was asked of the last connection is out of date.
           _changes.clear();
           _updates.add(DeskUpdate.connection(connected: connected));
+          // A new connection does not know what is on screen.
+          if (connected && _watchingApps) _sendWatch();
         });
   }
 
@@ -76,6 +79,18 @@ class DeskFeedRepo implements DeskFeed {
     'action': LinkAction.setMuted,
     'channel': channel,
     'muted': muted,
+  });
+
+  @override
+  void watchApps({required bool watching}) {
+    if (watching == _watchingApps) return;
+    _watchingApps = watching;
+    _sendWatch();
+  }
+
+  void _sendWatch() => _link.send(LinkMessageType.command, {
+    'action': LinkAction.watchApps,
+    'on': _watchingApps,
   });
 
   /// A dragged bar changes far more often than may be sent. The first change

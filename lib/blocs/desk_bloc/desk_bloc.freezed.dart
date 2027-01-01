@@ -55,14 +55,15 @@ extension DeskEventPatterns on DeskEvent {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( DeskStarted value)?  started,TResult Function( DeskControlPressed value)?  controlPressed,TResult Function( DeskLevelChanged value)?  levelChanged,TResult Function( DeskMuteChanged value)?  muteChanged,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( DeskStarted value)?  started,TResult Function( DeskControlPressed value)?  controlPressed,TResult Function( DeskLevelChanged value)?  levelChanged,TResult Function( DeskMuteChanged value)?  muteChanged,TResult Function( DeskAppsWatched value)?  appsWatched,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case DeskStarted() when started != null:
 return started(_that);case DeskControlPressed() when controlPressed != null:
 return controlPressed(_that);case DeskLevelChanged() when levelChanged != null:
 return levelChanged(_that);case DeskMuteChanged() when muteChanged != null:
-return muteChanged(_that);case _:
+return muteChanged(_that);case DeskAppsWatched() when appsWatched != null:
+return appsWatched(_that);case _:
   return orElse();
 
 }
@@ -80,14 +81,15 @@ return muteChanged(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( DeskStarted value)  started,required TResult Function( DeskControlPressed value)  controlPressed,required TResult Function( DeskLevelChanged value)  levelChanged,required TResult Function( DeskMuteChanged value)  muteChanged,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( DeskStarted value)  started,required TResult Function( DeskControlPressed value)  controlPressed,required TResult Function( DeskLevelChanged value)  levelChanged,required TResult Function( DeskMuteChanged value)  muteChanged,required TResult Function( DeskAppsWatched value)  appsWatched,}){
 final _that = this;
 switch (_that) {
 case DeskStarted():
 return started(_that);case DeskControlPressed():
 return controlPressed(_that);case DeskLevelChanged():
 return levelChanged(_that);case DeskMuteChanged():
-return muteChanged(_that);case _:
+return muteChanged(_that);case DeskAppsWatched():
+return appsWatched(_that);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -104,14 +106,15 @@ return muteChanged(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( DeskStarted value)?  started,TResult? Function( DeskControlPressed value)?  controlPressed,TResult? Function( DeskLevelChanged value)?  levelChanged,TResult? Function( DeskMuteChanged value)?  muteChanged,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( DeskStarted value)?  started,TResult? Function( DeskControlPressed value)?  controlPressed,TResult? Function( DeskLevelChanged value)?  levelChanged,TResult? Function( DeskMuteChanged value)?  muteChanged,TResult? Function( DeskAppsWatched value)?  appsWatched,}){
 final _that = this;
 switch (_that) {
 case DeskStarted() when started != null:
 return started(_that);case DeskControlPressed() when controlPressed != null:
 return controlPressed(_that);case DeskLevelChanged() when levelChanged != null:
 return levelChanged(_that);case DeskMuteChanged() when muteChanged != null:
-return muteChanged(_that);case _:
+return muteChanged(_that);case DeskAppsWatched() when appsWatched != null:
+return appsWatched(_that);case _:
   return null;
 
 }
@@ -128,13 +131,14 @@ return muteChanged(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  started,TResult Function( MusicCommand command)?  controlPressed,TResult Function( int channel,  int level)?  levelChanged,TResult Function( int channel,  bool muted)?  muteChanged,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  started,TResult Function( MusicCommand command)?  controlPressed,TResult Function( int channel,  int level)?  levelChanged,TResult Function( int channel,  bool muted)?  muteChanged,TResult Function( bool watching)?  appsWatched,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case DeskStarted() when started != null:
 return started();case DeskControlPressed() when controlPressed != null:
 return controlPressed(_that.command);case DeskLevelChanged() when levelChanged != null:
 return levelChanged(_that.channel,_that.level);case DeskMuteChanged() when muteChanged != null:
-return muteChanged(_that.channel,_that.muted);case _:
+return muteChanged(_that.channel,_that.muted);case DeskAppsWatched() when appsWatched != null:
+return appsWatched(_that.watching);case _:
   return orElse();
 
 }
@@ -152,13 +156,14 @@ return muteChanged(_that.channel,_that.muted);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  started,required TResult Function( MusicCommand command)  controlPressed,required TResult Function( int channel,  int level)  levelChanged,required TResult Function( int channel,  bool muted)  muteChanged,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  started,required TResult Function( MusicCommand command)  controlPressed,required TResult Function( int channel,  int level)  levelChanged,required TResult Function( int channel,  bool muted)  muteChanged,required TResult Function( bool watching)  appsWatched,}) {final _that = this;
 switch (_that) {
 case DeskStarted():
 return started();case DeskControlPressed():
 return controlPressed(_that.command);case DeskLevelChanged():
 return levelChanged(_that.channel,_that.level);case DeskMuteChanged():
-return muteChanged(_that.channel,_that.muted);case _:
+return muteChanged(_that.channel,_that.muted);case DeskAppsWatched():
+return appsWatched(_that.watching);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -175,13 +180,14 @@ return muteChanged(_that.channel,_that.muted);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  started,TResult? Function( MusicCommand command)?  controlPressed,TResult? Function( int channel,  int level)?  levelChanged,TResult? Function( int channel,  bool muted)?  muteChanged,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  started,TResult? Function( MusicCommand command)?  controlPressed,TResult? Function( int channel,  int level)?  levelChanged,TResult? Function( int channel,  bool muted)?  muteChanged,TResult? Function( bool watching)?  appsWatched,}) {final _that = this;
 switch (_that) {
 case DeskStarted() when started != null:
 return started();case DeskControlPressed() when controlPressed != null:
 return controlPressed(_that.command);case DeskLevelChanged() when levelChanged != null:
 return levelChanged(_that.channel,_that.level);case DeskMuteChanged() when muteChanged != null:
-return muteChanged(_that.channel,_that.muted);case _:
+return muteChanged(_that.channel,_that.muted);case DeskAppsWatched() when appsWatched != null:
+return appsWatched(_that.watching);case _:
   return null;
 
 }
@@ -416,6 +422,72 @@ class _$DeskMuteChangedCopyWithImpl<$Res>
   return _then(DeskMuteChanged(
 channel: null == channel ? _self.channel : channel // ignore: cast_nullable_to_non_nullable
 as int,muted: null == muted ? _self.muted : muted // ignore: cast_nullable_to_non_nullable
+as bool,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class DeskAppsWatched implements DeskEvent {
+  const DeskAppsWatched({required this.watching});
+  
+
+ final  bool watching;
+
+/// Create a copy of DeskEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$DeskAppsWatchedCopyWith<DeskAppsWatched> get copyWith => _$DeskAppsWatchedCopyWithImpl<DeskAppsWatched>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is DeskAppsWatched&&(identical(other.watching, watching) || other.watching == watching));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,watching);
+
+@override
+String toString() {
+  return 'DeskEvent.appsWatched(watching: $watching)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $DeskAppsWatchedCopyWith<$Res> implements $DeskEventCopyWith<$Res> {
+  factory $DeskAppsWatchedCopyWith(DeskAppsWatched value, $Res Function(DeskAppsWatched) _then) = _$DeskAppsWatchedCopyWithImpl;
+@useResult
+$Res call({
+ bool watching
+});
+
+
+
+
+}
+/// @nodoc
+class _$DeskAppsWatchedCopyWithImpl<$Res>
+    implements $DeskAppsWatchedCopyWith<$Res> {
+  _$DeskAppsWatchedCopyWithImpl(this._self, this._then);
+
+  final DeskAppsWatched _self;
+  final $Res Function(DeskAppsWatched) _then;
+
+/// Create a copy of DeskEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? watching = null,}) {
+  return _then(DeskAppsWatched(
+watching: null == watching ? _self.watching : watching // ignore: cast_nullable_to_non_nullable
 as bool,
   ));
 }

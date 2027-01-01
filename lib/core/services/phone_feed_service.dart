@@ -4,6 +4,8 @@ import 'dart:convert';
 import 'package:docket/core/errors/app_exceptions.dart';
 import 'package:docket/core/network/desk_codec.dart';
 import 'package:docket/core/network/link_protocol.dart';
+import 'package:docket/core/services/app_icon_sender.dart';
+import 'package:docket/core/services/app_usage_service.dart';
 import 'package:docket/core/services/desk_feed.dart';
 import 'package:docket/core/services/now_playing_service.dart';
 import 'package:docket/core/services/pc_monitor_service.dart';
@@ -11,6 +13,7 @@ import 'package:docket/core/services/volume_service.dart';
 import 'package:docket/core/utils/app_clock.dart';
 import 'package:docket/core/utils/cover_utils.dart';
 import 'package:docket/core/utils/playback_utils.dart';
+import 'package:docket/models/app_model.dart';
 import 'package:docket/models/desk_model.dart';
 import 'package:docket/models/link_message_model.dart';
 import 'package:docket/models/link_status_model.dart';
@@ -21,8 +24,8 @@ import 'package:docket/models/volume_model.dart';
 import 'package:docket/repositories/desktop_link_repo/desktop_link_repo.dart';
 import 'package:docket/repositories/lyrics_repo/lyrics_repo.dart';
 
-/// Sends the song, its lyrics, the PC's usage, and its volume mixer to the
-/// connected phone.
+/// Sends the song, its lyrics, the PC's usage, its apps, and its volume mixer
+/// to the connected phone.
 /// Without a connected phone it reads nothing and sends nothing.
 class PhoneFeedService implements DeskFeed {
   PhoneFeedService({
@@ -31,11 +34,13 @@ class PhoneFeedService implements DeskFeed {
     required NowPlayingService music,
     required LyricsRepo lyrics,
     required VolumeService volume,
+    required AppUsageService appUsage,
   }) : _link = link,
        _monitor = monitor,
        _music = music,
        _lyrics = lyrics,
-       _volume = volume;
+       _volume = volume,
+       _appUsage = appUsage;
 
   static const Duration _positionEvery = Duration(seconds: 5);
 
@@ -53,6 +58,11 @@ class PhoneFeedService implements DeskFeed {
   final NowPlayingService _music;
   final LyricsRepo _lyrics;
   final VolumeService _volume;
+  final AppUsageService _appUsage;
+  late final AppIconSender _icons = AppIconSender(
+    apps: _appUsage,
+    send: (app, icon) => _emit(DeskUpdate.appIcon(app, icon)),
+  );
 
   final StreamController<DeskUpdate> _updates = StreamController.broadcast();
   StreamSubscription<bool>? _connections;
@@ -60,6 +70,8 @@ class PhoneFeedService implements DeskFeed {
   StreamSubscription<ResourcesModel>? _resources;
   StreamSubscription<PlayerModel?>? _player;
   StreamSubscription<VolumeModel?>? _mixer;
+  StreamSubscription<List<AppUsageModel>>? _apps;
+  bool _wantsApps = false;
   Timer? _positionTimer;
   Timer? _lyricsTimer;
   Timer? _silenceTimer;
@@ -102,9 +114,30 @@ class PhoneFeedService implements DeskFeed {
   void setMuted(int channel, {required bool muted}) =>
       unawaited(_volume.setMuted(channel, muted: muted));
 
+  @override
+  void watchApps({required bool watching}) {
+    _wantsApps = watching;
+    _followApps();
+  }
+
+  /// Only while a phone is connected and shows them.
+  void _followApps() {
+    if (_wantsApps && _player != null) {
+      _apps ??= _appUsage.watch().listen((apps) {
+        _icons.add(apps.map((app) => app.id));
+        _emit(DeskUpdate.apps(apps));
+      });
+    } else {
+      unawaited(_apps?.cancel());
+      _apps = null;
+    }
+  }
+
   void _onCommand(LinkMessageModel message) {
     final command = MusicCommand.values.asNameMap()[message.data['action']];
     if (command != null) return control(command);
+    final watching = decodeWatchApps(message.data);
+    if (watching != null) return watchApps(watching: watching);
     switch (decodeVolumeCommand(message.data)) {
       case (:final channel, :final level?, muted: _):
         setLevel(channel, level);
@@ -127,9 +160,11 @@ class PhoneFeedService implements DeskFeed {
       (reading) => _emit(DeskUpdate.resources(reading)),
     );
     _player ??= _music.song.listen(_onPlayer);
-    _mixer ??= _volume.watch().listen(
-      (volume) => _emit(DeskUpdate.volume(volume)),
-    );
+    _mixer ??= _volume.watch().listen((volume) {
+      _icons.add(volume?.apps.map((app) => app.id) ?? const []);
+      _emit(DeskUpdate.volume(volume));
+    });
+    _followApps();
   }
 
   Future<void> _end() async {
@@ -143,6 +178,9 @@ class PhoneFeedService implements DeskFeed {
     _resources = null;
     _player = null;
     _mixer = null;
+    _wantsApps = false;
+    _followApps();
+    _icons.reset();
     await resources?.cancel();
     await player?.cancel();
     await mixer?.cancel();

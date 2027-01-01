@@ -15,6 +15,11 @@ enum DeskGlyph {
   volume,
   muted,
   close,
+  mic,
+  micOff,
+
+  /// A line across an app's icon while it is muted.
+  slash,
 }
 
 /// One of the icons from the Figma file.

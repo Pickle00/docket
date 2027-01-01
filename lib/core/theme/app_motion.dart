@@ -16,6 +16,9 @@ abstract final class AppMotion {
   /// How long a bar stays where it was dragged to while the PC catches up.
   static const Duration settle = Duration(milliseconds: 1500);
 
+  /// How long a message over the whole screen stays.
+  static const Duration toast = Duration(milliseconds: 1800);
+
   /// One outward pulse of the search drawing.
   static const Duration searchPulse = Duration(milliseconds: 2400);
 

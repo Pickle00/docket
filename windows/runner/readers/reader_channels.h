@@ -10,6 +10,8 @@
 #include <memory>
 #include <vector>
 
+#include "readers/app_registry.h"
+#include "readers/apps_reader.h"
 #include "readers/pc_monitor.h"
 #include "readers/spotify_reader.h"
 #include "readers/volume_reader.h"
@@ -41,10 +43,18 @@ class ReaderChannels {
   std::unique_ptr<Sink> resources_sink_;
   std::unique_ptr<Sink> spotify_sink_;
   std::unique_ptr<Sink> volume_sink_;
+  std::unique_ptr<Channel> apps_channel_;
+  std::unique_ptr<flutter::MethodChannel<flutter::EncodableValue>>
+      icon_channel_;
+  std::unique_ptr<Sink> apps_sink_;
+
+  // Before the readers that number and draw the apps.
+  AppRegistry registry_;
 
   PcMonitor monitor_;
   SpotifyReader spotify_;
-  VolumeReader volume_;
+  VolumeReader volume_{registry_};
+  AppsReader apps_{registry_};
 
   // A cover is large, so it is only passed on when it is a new one.
   std::vector<uint8_t> sent_cover_;

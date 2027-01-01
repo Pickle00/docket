@@ -17,6 +17,7 @@ using flutter::EncodableValue;
 constexpr UINT kResourcesReady = WM_APP + 40;
 constexpr UINT kSongReady = WM_APP + 41;
 constexpr UINT kVolumeReady = WM_APP + 42;
+constexpr UINT kAppsReady = WM_APP + 43;
 
 EncodableValue Number(const std::optional<double>& value) {
   return value ? EncodableValue(*value) : EncodableValue();
@@ -82,7 +83,23 @@ EncodableValue Encode(const VolumeReading& volume) {
   for (const auto& app : volume.apps) {
     apps.push_back(Encode(app));
   }
-  return EncodableMap{{"master", Encode(volume.master)}, {"apps", apps}};
+  EncodableMap mixer{{"master", Encode(volume.master)}, {"apps", apps}};
+  if (volume.microphone) {
+    mixer[EncodableValue("microphone")] = Encode(*volume.microphone);
+  }
+  return mixer;
+}
+
+// The names match lib/models/app_model.dart.
+EncodableValue Encode(const std::vector<AppUse>& apps) {
+  EncodableList list;
+  for (const auto& app : apps) {
+    list.push_back(EncodableMap{{"id", app.id},
+                                {"name", app.name},
+                                {"cpu", app.cpu},
+                                {"memoryGb", app.memory_gb}});
+  }
+  return list;
 }
 
 // The channel and new level or mute in the arguments of a volume call.
@@ -200,12 +217,35 @@ ReaderChannels::ReaderChannels(flutter::BinaryMessenger* messenger,
         volume_.Send(*change);
         result->Success();
       });
+
+  apps_channel_ = std::make_unique<Channel>(messenger, "docket/apps", codec);
+  apps_channel_->SetStreamHandler(MakeHandler(
+      apps_sink_, [this, window] { apps_.Start(window, kAppsReady); },
+      [this] { apps_.Stop(); }));
+
+  icon_channel_ = std::make_unique<flutter::MethodChannel<EncodableValue>>(
+      messenger, "docket/app_icon", codec);
+  icon_channel_->SetMethodCallHandler(
+      [this](const flutter::MethodCall<EncodableValue>& call,
+             std::unique_ptr<flutter::MethodResult<EncodableValue>> result) {
+        const auto* id = call.arguments()
+                             ? std::get_if<int32_t>(call.arguments())
+                             : nullptr;
+        if (call.method_name() != "read" || !id) {
+          result->NotImplemented();
+          return;
+        }
+        std::vector<uint8_t> png = registry_.Icon(*id);
+        result->Success(png.empty() ? EncodableValue()
+                                    : EncodableValue(std::move(png)));
+      });
 }
 
 ReaderChannels::~ReaderChannels() {
   monitor_.Stop();
   spotify_.Stop();
   volume_.Stop();
+  apps_.Stop();
 }
 
 bool ReaderChannels::HandleMessage(UINT message) {
@@ -218,6 +258,12 @@ bool ReaderChannels::HandleMessage(UINT message) {
   if (message == kVolumeReady) {
     if (const auto volume = volume_.Take(); volume && volume_sink_) {
       volume_sink_->Success(Encode(*volume));
+    }
+    return true;
+  }
+  if (message == kAppsReady) {
+    if (const auto apps = apps_.Take(); apps && apps_sink_) {
+      apps_sink_->Success(Encode(*apps));
     }
     return true;
   }

@@ -4,12 +4,14 @@ import 'package:docket/models/desk_model.dart';
 import 'package:docket/widgets/desk/clock/clock_page.dart';
 import 'package:docket/widgets/desk/desk_pager.dart';
 import 'package:docket/widgets/desk/home/home_page.dart';
+import 'package:docket/widgets/desk/mic/mic_overlay.dart';
 import 'package:docket/widgets/desk/music/music_page.dart';
 import 'package:docket/widgets/desk/pc/pc_page.dart';
 import 'package:docket/widgets/desk/volume/volume_overlay.dart';
 import 'package:flutter/material.dart';
 
-/// Home, Music, PC, and Clock, side by side, with the volume mixer over them.
+/// Home, Music, PC, and Clock, side by side, with the microphone button and
+/// the volume mixer over them.
 class DeskPages extends StatelessWidget {
   const DeskPages({required this.desk, this.onSettings, super.key});
 
@@ -32,7 +34,10 @@ class DeskPages extends StatelessWidget {
             ClockPage(onSettings: onSettings),
           ],
         ),
-        VolumeOverlay(volume: desk.volume),
+        MicOverlay(
+          microphone: desk.volume?.microphone,
+          child: VolumeOverlay(volume: desk.volume, icons: desk.icons),
+        ),
       ],
     ),
   );

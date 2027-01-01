@@ -166,7 +166,12 @@ class _VolumeBarState extends State<VolumeBar> {
               style: style,
             ),
           ),
-          Text('${_held ?? widget.level}%', style: style),
+          Text(
+            widget.muted && _held == null
+                ? 'Muted'
+                : '${_held ?? widget.level}%',
+            style: style,
+          ),
         ],
       ),
     );

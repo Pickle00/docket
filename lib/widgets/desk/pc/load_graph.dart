@@ -13,6 +13,7 @@ class LoadGraph extends StatelessWidget {
     required this.color,
     this.stroke = DeskSizes.lineStroke,
     this.filled = false,
+    this.fading = false,
     this.marker = false,
     super.key,
   });
@@ -24,6 +25,9 @@ class LoadGraph extends StatelessWidget {
   final Color color;
   final double stroke;
   final bool filled;
+
+  /// The filled part fades out toward the bottom.
+  final bool fading;
 
   /// A dot on the newest reading.
   final bool marker;
@@ -88,10 +92,21 @@ class _GraphPainter extends CustomPainter {
         ..lineTo(previous.dx, size.height)
         ..lineTo(places.first.dx, size.height)
         ..close();
-      canvas.drawPath(
-        area,
-        Paint()..color = graph.color.withValues(alpha: DeskSizes.areaOpacity),
-      );
+      final fill = Paint()
+        ..color = graph.color.withValues(alpha: DeskSizes.areaOpacity);
+      if (graph.fading) {
+        fill.shader = LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            graph.color.withValues(alpha: DeskSizes.areaFadeOpacity),
+            graph.color.withValues(alpha: 0),
+          ],
+        ).createShader(Offset.zero & size);
+        // A shader takes its strength from the paint's own color.
+        fill.color = graph.color;
+      }
+      canvas.drawPath(area, fill);
     }
     canvas.drawPath(
       line,

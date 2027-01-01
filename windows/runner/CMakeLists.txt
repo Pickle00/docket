@@ -9,6 +9,8 @@ project(runner LANGUAGES CXX)
 add_executable(${BINARY_NAME} WIN32
   "flutter_window.cpp"
   "tray_icon.cpp"
+  "readers/app_registry.cpp"
+  "readers/apps_reader.cpp"
   "readers/counter_query.cpp"
   "readers/gpu_reader.cpp"
   "readers/pc_monitor.cpp"
@@ -48,7 +50,7 @@ target_link_libraries(${BINARY_NAME} PRIVATE "dwmapi.lib")
 # For reading PC usage and the current song.
 target_link_libraries(${BINARY_NAME} PRIVATE
   "dxgi.lib" "gdi32.lib" "iphlpapi.lib" "ntdll.lib" "pdh.lib" "powrprof.lib"
-  "version.lib" "windowsapp.lib" "ws2_32.lib")
+  "version.lib" "windowsapp.lib" "windowscodecs.lib" "ws2_32.lib")
 target_include_directories(${BINARY_NAME} PRIVATE "${CMAKE_SOURCE_DIR}")
 target_include_directories(${BINARY_NAME} PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
 

@@ -2,16 +2,26 @@ import 'package:docket/core/theme/app_spacing.dart';
 import 'package:docket/core/theme/desk_colors.dart';
 import 'package:docket/core/theme/desk_sizes.dart';
 import 'package:docket/core/theme/desk_typography.dart';
+import 'package:docket/models/app_model.dart';
 import 'package:docket/models/volume_model.dart';
 import 'package:docket/widgets/desk/desk_icon.dart';
 import 'package:docket/widgets/desk/volume/volume_row.dart';
 import 'package:flutter/material.dart';
 
-/// The PC's volume mixer: the whole PC on top, then one bar per app.
+/// The PC's volume mixer: the whole PC and its microphone on top, then one bar
+/// per app.
 class VolumeDrawer extends StatefulWidget {
-  const VolumeDrawer({required this.volume, required this.onClose, super.key});
+  const VolumeDrawer({
+    required this.volume,
+    required this.icons,
+    required this.onClose,
+    super.key,
+  });
 
   final VolumeModel volume;
+
+  /// By the number of the app.
+  final Map<int, AppIconModel> icons;
   final VoidCallback onClose;
 
   @override
@@ -60,6 +70,17 @@ class _VolumeDrawerState extends State<VolumeDrawer> {
                   master: true,
                 ),
               ),
+              if (widget.volume.microphone case final microphone?) ...[
+                const SizedBox(height: AppSpacing.s),
+                Padding(
+                  padding: _sides,
+                  child: VolumeRow(
+                    channel: microphone,
+                    label: 'Microphone',
+                    microphone: true,
+                  ),
+                ),
+              ],
               const SizedBox(height: DeskSizes.drawerSectionGap),
               Padding(
                 padding: _sides,
@@ -142,6 +163,7 @@ class _VolumeDrawerState extends State<VolumeDrawer> {
             key: ValueKey(apps[index].id),
             channel: apps[index],
             label: apps[index].name,
+            icon: widget.icons[apps[index].id],
           ),
           findItemIndexCallback: (key) {
             final index = apps.indexWhere((app) => ValueKey(app.id) == key);

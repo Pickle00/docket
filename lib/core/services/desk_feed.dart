@@ -13,4 +13,7 @@ abstract interface class DeskFeed {
   /// [channel] is one of the mixer's ids, and [level] runs from 0 to 100.
   void setLevel(int channel, int level);
   void setMuted(int channel, {required bool muted});
+
+  /// The apps that use the most are only read while [watching].
+  void watchApps({required bool watching});
 }

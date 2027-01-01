@@ -13,6 +13,7 @@
 
 #include <algorithm>
 
+#include "readers/processes.h"
 #include "readers/text.h"
 
 namespace {
@@ -39,23 +40,6 @@ struct ProcessorPower {
   ULONG mhz_limit;
   ULONG max_idle_state;
   ULONG current_idle_state;
-};
-
-// The start of SYSTEM_PROCESS_INFORMATION, with the names that the public
-// header leaves out.
-struct ProcessInfo {
-  ULONG next;
-  ULONG threads;
-  LARGE_INTEGER private_working_set;
-  ULONG hard_faults;
-  ULONG threads_peak;
-  ULONGLONG cycles;
-  LARGE_INTEGER created;
-  LARGE_INTEGER user;
-  LARGE_INTEGER kernel;
-  UNICODE_STRING name;
-  LONG priority;
-  HANDLE id;
 };
 
 constexpr auto kCoreInfoClass = static_cast<SYSTEM_INFORMATION_CLASS>(8);
@@ -198,37 +182,18 @@ void SystemReader::ReadNetwork(PcReadings& readings) {
 }
 
 void SystemReader::ReadApps() {
-  std::vector<BYTE> buffer(512 * 1024);
-  ULONG size = 0;
-  NTSTATUS status;
-  while ((status = ::NtQuerySystemInformation(
-              SystemProcessInformation, buffer.data(),
-              static_cast<ULONG>(buffer.size()), &size)) ==
-         static_cast<NTSTATUS>(0xC0000004L)) {
-    buffer.resize(size + 64 * 1024);
-  }
-  if (status < 0) {
-    return;
-  }
   struct Total {
     long long bytes = 0;
     DWORD process = 0;
   };
   std::map<std::wstring, Total> totals;
-  const BYTE* at = buffer.data();
-  while (true) {
-    const auto* info = reinterpret_cast<const ProcessInfo*>(at);
-    if (info->name.Buffer) {
-      Total& total = totals[std::wstring(info->name.Buffer,
-                                         info->name.Length / sizeof(wchar_t))];
-      total.bytes += info->private_working_set.QuadPart;
-      total.process = static_cast<DWORD>(
-          reinterpret_cast<uintptr_t>(info->id));
-    }
-    if (info->next == 0) {
-      break;
-    }
-    at += info->next;
+  if (!ForEachProcess([&totals](const ProcessInfo& info, DWORD id,
+                                const std::wstring& name) {
+        Total& total = totals[name];
+        total.bytes += info.private_working_set.QuadPart;
+        total.process = id;
+      })) {
+    return;
   }
   std::vector<std::pair<std::wstring, Total>> sorted(totals.begin(),
                                                      totals.end());

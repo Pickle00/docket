@@ -15,7 +15,8 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$VolumeModel {
 
- VolumeChannelModel get master; List<VolumeChannelModel> get apps;
+ VolumeChannelModel get master;/// Null when the PC has no microphone.
+ VolumeChannelModel? get microphone; List<VolumeChannelModel> get apps;
 /// Create a copy of VolumeModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +29,16 @@ $VolumeModelCopyWith<VolumeModel> get copyWith => _$VolumeModelCopyWithImpl<Volu
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is VolumeModel&&(identical(other.master, master) || other.master == master)&&const DeepCollectionEquality().equals(other.apps, apps));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is VolumeModel&&(identical(other.master, master) || other.master == master)&&(identical(other.microphone, microphone) || other.microphone == microphone)&&const DeepCollectionEquality().equals(other.apps, apps));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,master,const DeepCollectionEquality().hash(apps));
+int get hashCode => Object.hash(runtimeType,master,microphone,const DeepCollectionEquality().hash(apps));
 
 @override
 String toString() {
-  return 'VolumeModel(master: $master, apps: $apps)';
+  return 'VolumeModel(master: $master, microphone: $microphone, apps: $apps)';
 }
 
 
@@ -48,11 +49,11 @@ abstract mixin class $VolumeModelCopyWith<$Res>  {
   factory $VolumeModelCopyWith(VolumeModel value, $Res Function(VolumeModel) _then) = _$VolumeModelCopyWithImpl;
 @useResult
 $Res call({
- VolumeChannelModel master, List<VolumeChannelModel> apps
+ VolumeChannelModel master, VolumeChannelModel? microphone, List<VolumeChannelModel> apps
 });
 
 
-$VolumeChannelModelCopyWith<$Res> get master;
+$VolumeChannelModelCopyWith<$Res> get master;$VolumeChannelModelCopyWith<$Res>? get microphone;
 
 }
 /// @nodoc
@@ -65,10 +66,11 @@ class _$VolumeModelCopyWithImpl<$Res>
 
 /// Create a copy of VolumeModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? master = null,Object? apps = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? master = null,Object? microphone = freezed,Object? apps = null,}) {
   return _then(_self.copyWith(
 master: null == master ? _self.master : master // ignore: cast_nullable_to_non_nullable
-as VolumeChannelModel,apps: null == apps ? _self.apps : apps // ignore: cast_nullable_to_non_nullable
+as VolumeChannelModel,microphone: freezed == microphone ? _self.microphone : microphone // ignore: cast_nullable_to_non_nullable
+as VolumeChannelModel?,apps: null == apps ? _self.apps : apps // ignore: cast_nullable_to_non_nullable
 as List<VolumeChannelModel>,
   ));
 }
@@ -80,6 +82,18 @@ $VolumeChannelModelCopyWith<$Res> get master {
   
   return $VolumeChannelModelCopyWith<$Res>(_self.master, (value) {
     return _then(_self.copyWith(master: value));
+  });
+}/// Create a copy of VolumeModel
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$VolumeChannelModelCopyWith<$Res>? get microphone {
+    if (_self.microphone == null) {
+    return null;
+  }
+
+  return $VolumeChannelModelCopyWith<$Res>(_self.microphone!, (value) {
+    return _then(_self.copyWith(microphone: value));
   });
 }
 }
@@ -163,10 +177,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( VolumeChannelModel master,  List<VolumeChannelModel> apps)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( VolumeChannelModel master,  VolumeChannelModel? microphone,  List<VolumeChannelModel> apps)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _VolumeModel() when $default != null:
-return $default(_that.master,_that.apps);case _:
+return $default(_that.master,_that.microphone,_that.apps);case _:
   return orElse();
 
 }
@@ -184,10 +198,10 @@ return $default(_that.master,_that.apps);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( VolumeChannelModel master,  List<VolumeChannelModel> apps)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( VolumeChannelModel master,  VolumeChannelModel? microphone,  List<VolumeChannelModel> apps)  $default,) {final _that = this;
 switch (_that) {
 case _VolumeModel():
-return $default(_that.master,_that.apps);case _:
+return $default(_that.master,_that.microphone,_that.apps);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -204,10 +218,10 @@ return $default(_that.master,_that.apps);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( VolumeChannelModel master,  List<VolumeChannelModel> apps)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( VolumeChannelModel master,  VolumeChannelModel? microphone,  List<VolumeChannelModel> apps)?  $default,) {final _that = this;
 switch (_that) {
 case _VolumeModel() when $default != null:
-return $default(_that.master,_that.apps);case _:
+return $default(_that.master,_that.microphone,_that.apps);case _:
   return null;
 
 }
@@ -219,10 +233,12 @@ return $default(_that.master,_that.apps);case _:
 @JsonSerializable()
 
 class _VolumeModel implements VolumeModel {
-  const _VolumeModel({required this.master, final  List<VolumeChannelModel> apps = const <VolumeChannelModel>[]}): _apps = apps;
+  const _VolumeModel({required this.master, this.microphone, final  List<VolumeChannelModel> apps = const <VolumeChannelModel>[]}): _apps = apps;
   factory _VolumeModel.fromJson(Map<String, dynamic> json) => _$VolumeModelFromJson(json);
 
 @override final  VolumeChannelModel master;
+/// Null when the PC has no microphone.
+@override final  VolumeChannelModel? microphone;
  final  List<VolumeChannelModel> _apps;
 @override@JsonKey() List<VolumeChannelModel> get apps {
   if (_apps is EqualUnmodifiableListView) return _apps;
@@ -244,16 +260,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _VolumeModel&&(identical(other.master, master) || other.master == master)&&const DeepCollectionEquality().equals(other._apps, _apps));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _VolumeModel&&(identical(other.master, master) || other.master == master)&&(identical(other.microphone, microphone) || other.microphone == microphone)&&const DeepCollectionEquality().equals(other._apps, _apps));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,master,const DeepCollectionEquality().hash(_apps));
+int get hashCode => Object.hash(runtimeType,master,microphone,const DeepCollectionEquality().hash(_apps));
 
 @override
 String toString() {
-  return 'VolumeModel(master: $master, apps: $apps)';
+  return 'VolumeModel(master: $master, microphone: $microphone, apps: $apps)';
 }
 
 
@@ -264,11 +280,11 @@ abstract mixin class _$VolumeModelCopyWith<$Res> implements $VolumeModelCopyWith
   factory _$VolumeModelCopyWith(_VolumeModel value, $Res Function(_VolumeModel) _then) = __$VolumeModelCopyWithImpl;
 @override @useResult
 $Res call({
- VolumeChannelModel master, List<VolumeChannelModel> apps
+ VolumeChannelModel master, VolumeChannelModel? microphone, List<VolumeChannelModel> apps
 });
 
 
-@override $VolumeChannelModelCopyWith<$Res> get master;
+@override $VolumeChannelModelCopyWith<$Res> get master;@override $VolumeChannelModelCopyWith<$Res>? get microphone;
 
 }
 /// @nodoc
@@ -281,10 +297,11 @@ class __$VolumeModelCopyWithImpl<$Res>
 
 /// Create a copy of VolumeModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? master = null,Object? apps = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? master = null,Object? microphone = freezed,Object? apps = null,}) {
   return _then(_VolumeModel(
 master: null == master ? _self.master : master // ignore: cast_nullable_to_non_nullable
-as VolumeChannelModel,apps: null == apps ? _self._apps : apps // ignore: cast_nullable_to_non_nullable
+as VolumeChannelModel,microphone: freezed == microphone ? _self.microphone : microphone // ignore: cast_nullable_to_non_nullable
+as VolumeChannelModel?,apps: null == apps ? _self._apps : apps // ignore: cast_nullable_to_non_nullable
 as List<VolumeChannelModel>,
   ));
 }
@@ -298,6 +315,18 @@ $VolumeChannelModelCopyWith<$Res> get master {
   return $VolumeChannelModelCopyWith<$Res>(_self.master, (value) {
     return _then(_self.copyWith(master: value));
   });
+}/// Create a copy of VolumeModel
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$VolumeChannelModelCopyWith<$Res>? get microphone {
+    if (_self.microphone == null) {
+    return null;
+  }
+
+  return $VolumeChannelModelCopyWith<$Res>(_self.microphone!, (value) {
+    return _then(_self.copyWith(microphone: value));
+  });
 }
 }
 
@@ -305,7 +334,7 @@ $VolumeChannelModelCopyWith<$Res> get master {
 /// @nodoc
 mixin _$VolumeChannelModel {
 
- int get id;/// Empty for the whole PC.
+ int get id;/// Empty for the whole PC and the microphone.
  String get name;/// From 0 to 100.
  int get level; bool get muted;
 /// Create a copy of VolumeChannelModel
@@ -508,7 +537,7 @@ class _VolumeChannelModel implements VolumeChannelModel {
   factory _VolumeChannelModel.fromJson(Map<String, dynamic> json) => _$VolumeChannelModelFromJson(json);
 
 @override final  int id;
-/// Empty for the whole PC.
+/// Empty for the whole PC and the microphone.
 @override final  String name;
 /// From 0 to 100.
 @override final  int level;

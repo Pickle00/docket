@@ -1,3 +1,4 @@
+import 'package:docket/models/app_model.dart';
 import 'package:docket/models/lyrics_model.dart';
 import 'package:docket/models/resources_model.dart';
 import 'package:docket/models/song_model.dart';
@@ -21,6 +22,12 @@ abstract class DeskModel with _$DeskModel {
 
     /// Null without a connection, or when the PC has no sound output.
     VolumeModel? volume,
+
+    /// The apps using the most, while the display asks for them.
+    @Default(<AppUsageModel>[]) List<AppUsageModel> apps,
+
+    /// By the number of the app.
+    @Default(<int, AppIconModel>{}) Map<int, AppIconModel> icons,
 
     /// The last minute of readings, newest last.
     @Default(<ReadingModel>[]) List<ReadingModel> history,
@@ -48,6 +55,8 @@ sealed class DeskUpdate with _$DeskUpdate {
       ResourcesUpdate;
 
   const factory DeskUpdate.volume(VolumeModel? volume) = VolumeUpdate;
+  const factory DeskUpdate.apps(List<AppUsageModel> apps) = AppsUpdate;
+  const factory DeskUpdate.appIcon(int app, AppIconModel icon) = AppIconUpdate;
 
   const factory DeskUpdate.connection({required bool connected}) =
       ConnectionUpdate;

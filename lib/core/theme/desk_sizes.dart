@@ -25,8 +25,6 @@ abstract final class DeskSizes {
   static const double dotOpacity = 0.55;
 
   // Rings and graphs.
-  static const double ringSmall = 112;
-  static const double ringSmallStroke = 13;
   static const double ringMedium = 168;
   static const double ringMediumStroke = 18;
   static const double ringLarge = 304;
@@ -49,6 +47,17 @@ abstract final class DeskSizes {
   static const double splitBar = 20;
   static const double driveBar = 14;
   static const double keyDot = 11;
+
+  // Graph tiles on Home.
+  static const double graphCardPadding = 16;
+  static const double graphCardPaddingDots = 36;
+  static const double graphTileGap = 12;
+  static const double graphTileRadius = 28;
+  static const double graphTilePadding = 16;
+  static const double graphTilePaddingTop = 14;
+  static const double graphTileHistory = 46;
+  static const double graphTileTint = 0.14;
+  static const double areaFadeOpacity = 0.5;
 
   // Song.
   static const double coverSmall = 60;
@@ -108,6 +117,47 @@ abstract final class DeskSizes {
   static const double drawerScrollbar = 4;
   static const double drawerScrollbarRight = 7;
   static const double scrimOpacity = 0.66;
+
+  // Volume mixer apps.
+  static const double volumeAppIcon = 28;
+  static const double volumeAppIconMuted = 24;
+  static const double mutedIconOpacity = 0.35;
+  static const double volumeSlash = 48;
+
+  // Top apps.
+  static const double appCardWidth = 330;
+  static const double appColumnGap = 22;
+  static const double appHeaderHeight = 64;
+  static const double appHeaderGap = 8;
+  static const double appHeroIcon = 104;
+  static const double appHeroPadding = 30;
+  static const double appHeroPaddingTop = 32;
+  static const double appHeroGlow = 220;
+  static const double appHeroGlowOut = 30;
+  static const double appHeroGlowOpacity = 0.45;
+  static const double appHeroTint = 0.28;
+  static const double appHeroTintEnd = 0.75;
+  static const double appRowHeight = 64;
+  static const double appRowGap = 10;
+  static const double appRowRadius = 22;
+  static const double appRowIcon = 40;
+  static const double appRowInset = 14;
+  static const double appRowEnd = 22;
+  static const double appShareStart = 0.08;
+  static const double appShareEnd = 0.38;
+  static const double appSwitchWidth = 168;
+  static const double appSwitchHeight = 40;
+  static const double appSwitchInset = 3;
+
+  // Microphone.
+  static const double micEdge = 4;
+  static const double micHalo = 188;
+  static const double micDisc = 140;
+  static const double micToastIcon = 72;
+  static const double micToastGap = 26;
+  static const double micToastOpacity = 0.92;
+  static const double micHaloOpacity = 0.22;
+  static const double micHintOpacity = 0.7;
 
   // Clock.
   static const double clockTop = 34;

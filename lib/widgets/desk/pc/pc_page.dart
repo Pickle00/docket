@@ -7,9 +7,10 @@ import 'package:docket/widgets/desk/pc/disk_view.dart';
 import 'package:docket/widgets/desk/pc/memory_view.dart';
 import 'package:docket/widgets/desk/pc/network_view.dart';
 import 'package:docket/widgets/desk/pc/processor_view.dart';
+import 'package:docket/widgets/desk/pc/top_apps_view.dart';
 import 'package:flutter/material.dart';
 
-/// All, CPU, GPU, Memory, Disk, and Network, one above the other.
+/// All, CPU, GPU, Memory, Disk, Network, and Top apps, one above the other.
 class PcPage extends StatelessWidget {
   const PcPage({required this.desk, super.key});
 
@@ -30,6 +31,11 @@ class PcPage extends StatelessWidget {
         MemoryView(pc: pc),
         DiskView(pc: pc),
         NetworkView(history: history),
+        TopAppsView(
+          apps: desk.apps,
+          icons: desk.icons,
+          memoryTotalGb: pc?.memory.totalGb,
+        ),
       ],
     );
   }

@@ -35,6 +35,8 @@ abstract final class LinkMessageType {
   static const String position = 'position';
   static const String resources = 'resources';
   static const String volume = 'volume';
+  static const String apps = 'apps';
+  static const String appIcon = 'app_icon';
 
   /// A binary message: the picture that the last `cover` announced.
   static const String image = 'image';
@@ -44,6 +46,7 @@ abstract final class LinkMessageType {
 
   static const Set<String> display = {
     song, cover, image, lyrics, position, resources, volume, //
+    apps, appIcon,
   };
 
   static const Set<String> known = {
@@ -57,6 +60,9 @@ abstract final class LinkMessageType {
 abstract final class LinkAction {
   static const String setLevel = 'setLevel';
   static const String setMuted = 'setMuted';
+
+  /// Starts or stops the list of the apps that use the most.
+  static const String watchApps = 'watchApps';
 }
 
 /// Waiting times. Replaceable so that slow paths can be exercised quickly.

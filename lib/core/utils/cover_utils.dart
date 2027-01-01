@@ -82,7 +82,8 @@ Image _square(Image image) {
 }
 
 /// The color that covers the most of the picture, where strong colors count
-/// for more than gray, black, and white.
+/// for more than gray, black, and white. See-through parts do not count, and
+/// black stands for a picture with nothing else.
 int mainColor(Image image) {
   final small = copyResize(
     image,
@@ -92,6 +93,7 @@ int mainColor(Image image) {
   );
   final groups = <int, ({double score, int r, int g, int b, int count})>{};
   for (final pixel in small) {
+    if (pixel.a < pixel.maxChannelValue / 2) continue;
     final r = pixel.r.toInt();
     final g = pixel.g.toInt();
     final b = pixel.b.toInt();
@@ -107,6 +109,7 @@ int mainColor(Image image) {
       count: old.count + 1,
     );
   }
+  if (groups.isEmpty) return 0;
   final best = groups.values.reduce((a, b) => a.score >= b.score ? a : b);
   return (best.r ~/ best.count) << 16 |
       (best.g ~/ best.count) << 8 |

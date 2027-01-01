@@ -19,12 +19,65 @@ abstract final class DeskTypography {
     letterSpacing: -3,
     fontWeight: FontWeight.w600,
   );
+  static const TextStyle appPercent = TextStyle(
+    fontFamily: AppTypography.family,
+    fontSize: 96,
+    height: 1.15,
+    letterSpacing: -2.88,
+    fontWeight: FontWeight.w700,
+    fontFeatures: _tabular,
+  );
+  static const TextStyle pageTitle = TextStyle(
+    fontFamily: AppTypography.family,
+    fontSize: 34,
+    height: 42 / 34,
+    fontWeight: FontWeight.w600,
+  );
+  static const TextStyle appName = TextStyle(
+    fontFamily: AppTypography.family,
+    fontSize: 32,
+    height: 40 / 32,
+    fontWeight: FontWeight.w600,
+  );
+  static const TextStyle toast = TextStyle(
+    fontFamily: AppTypography.family,
+    fontSize: 48,
+    height: 1.25,
+    fontWeight: FontWeight.w700,
+  );
   static const TextStyle lyricLarge = TextStyle(
     fontFamily: AppTypography.family,
     fontSize: 56,
     height: 62 / 56,
     letterSpacing: -0.84,
     fontWeight: FontWeight.w600,
+  );
+  static const TextStyle tileName = TextStyle(
+    fontFamily: AppTypography.family,
+    fontSize: 16,
+    height: 22 / 16,
+    fontWeight: FontWeight.w600,
+  );
+  static const TextStyle tileUnit = TextStyle(
+    fontFamily: AppTypography.family,
+    fontSize: 24,
+    height: 30 / 24,
+    fontWeight: FontWeight.w700,
+  );
+  static const TextStyle appShare = TextStyle(
+    fontFamily: AppTypography.family,
+    fontSize: 26,
+    height: 32 / 26,
+    fontWeight: FontWeight.w700,
+    fontFeatures: _tabular,
+  );
+  static const TextStyle tileValue = TextStyle(
+    fontFamily: AppTypography.family,
+    fontSize: 54,
+    height: 62 / 54,
+    letterSpacing: -1.08,
+    fontWeight: FontWeight.w700,
+    fontFeatures: _tabular,
   );
   static const TextStyle value = TextStyle(
     fontFamily: AppTypography.family,

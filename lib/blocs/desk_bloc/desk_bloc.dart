@@ -24,11 +24,17 @@ class DeskBloc extends Bloc<DeskEvent, DeskState> {
     on<DeskMuteChanged>(
       (event, _) => _feed.setMuted(event.channel, muted: event.muted),
     );
+    on<DeskAppsWatched>(
+      (event, _) => _feed.watchApps(watching: event.watching),
+    );
   }
 
   /// A little more than the minute the graphs show, so that their left edge
   /// stays covered while they slide.
   static const Duration _historyLength = Duration(seconds: 66);
+
+  /// A PC that keeps sending new apps must not fill the phone's memory.
+  static const int _maxIcons = 200;
 
   final DeskFeed _feed;
 
@@ -70,11 +76,11 @@ class DeskBloc extends Bloc<DeskEvent, DeskState> {
             song.title == desk.song?.title;
         return sameSong
             ? desk.copyWith(song: song)
-            : DeskModel(
-                connected: desk.connected,
-                history: desk.history,
-                volume: desk.volume,
+            : desk.copyWith(
                 song: song,
+                cover: null,
+                playback: null,
+                lyrics: null,
               );
       case CoverUpdate(:final songId, :final cover):
         return songId == desk.song?.id ? desk.copyWith(cover: cover) : desk;
@@ -95,8 +101,21 @@ class DeskBloc extends Bloc<DeskEvent, DeskState> {
         );
       case VolumeUpdate(:final volume):
         return desk.copyWith(volume: volume);
+      case AppsUpdate(:final apps):
+        return desk.copyWith(apps: apps);
+      case AppIconUpdate(:final app, :final icon):
+        if (desk.icons.length >= _maxIcons && !desk.icons.containsKey(app)) {
+          return desk;
+        }
+        return desk.copyWith(icons: {...desk.icons, app: icon});
       case ConnectionUpdate(connected: true):
-        return desk.copyWith(connected: true, history: const []);
+        // A PC that restarted numbers its apps from the start again.
+        return desk.copyWith(
+          connected: true,
+          history: const [],
+          apps: const [],
+          icons: const {},
+        );
       case ConnectionUpdate():
         // The song may go on over there, but nobody here can know.
         final playback = desk.playback;

@@ -8,6 +8,7 @@ import 'package:docket/blocs/youtube_setup_bloc/youtube_setup_bloc.dart';
 import 'package:docket/core/di/device_role.dart';
 import 'package:docket/core/network/lrclib_client.dart';
 import 'package:docket/core/network/phone_discovery.dart';
+import 'package:docket/core/services/app_usage_service.dart';
 import 'package:docket/core/services/browser_extension_service.dart';
 import 'package:docket/core/services/desk_feed.dart';
 import 'package:docket/core/services/device_name_service.dart';
@@ -73,6 +74,7 @@ void _configureDeskFeed() {
     ..registerFactory(() => MusicSettingsBloc(repo: sl()))
     ..registerLazySingleton(PcMonitorService.new)
     ..registerLazySingleton(VolumeService.new)
+    ..registerLazySingleton(AppUsageService.new)
     ..registerLazySingleton(SpotifyService.new)
     ..registerLazySingleton(
       () => YoutubeMusicService(
@@ -108,6 +110,7 @@ void _configureDeskFeed() {
         music: sl(),
         lyrics: sl(),
         volume: sl(),
+        appUsage: sl(),
       ),
     )
     ..registerFactory(() => DeskBloc(feed: sl()));
