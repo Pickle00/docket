@@ -16,16 +16,20 @@ Swipe sideways for Home, Music, PC and Clock. Swipe up or down for more of each.
 | Player | Lyrics |
 | ![CPU, GPU, memory, disk and network](docs/screenshots/pc.png) | ![CPU detail with a one minute graph](docs/screenshots/cpu.png) |
 | PC | CPU |
+| ![The apps using the most CPU, with their icons](docs/screenshots/top-apps.png) | ![Home with a red edge and a muted microphone button](docs/screenshots/mic.png) |
+| Top apps | Microphone muted |
 | ![A large clock](docs/screenshots/clock.png) | ![Home in dim red](docs/screenshots/night.png) |
 | Clock | Night mode |
 
 On the PC:
 
-<img src="docs/screenshots/desktop.png" width="520" alt="The desktop app connected to a phone">
+<img src="docs/screenshots/desktop.png" width="420" alt="The desktop app connected to a phone">
 
-**Volume:** the speaker button in the corner of every screen opens your PC's mixer. Drag a bar to set the level of the whole PC or of one app, or tap the speaker beside it to mute.
+**Microphone:** the button in the bottom left corner mutes and unmutes your PC's microphone. The screen gets a red edge while it is muted.
 
-<img src="docs/screenshots/volume.png" width="520" alt="The volume mixer with a master slider and one slider per app">
+**Volume:** the speaker button in the bottom right corner opens your PC's mixer, with the whole PC, the microphone and each app with its icon. Drag a bar to set a level, or tap the icon beside it to mute.
+
+<img src="docs/screenshots/volume.png" width="520" alt="The volume mixer with sliders for the whole PC, the microphone and each app">
 
 The pictures are from the Figma design, so the app may differ slightly.
 
@@ -87,7 +91,8 @@ Keep the folder where it is, because the browser loads the extension from there.
 - The phone and PC talk directly and encrypted, only after pairing.
 - The extension talks only to your own PC (`127.0.0.1`, port 47801) and needs your key.
 - Only the lyrics lookup uses the internet: title, artist, album and length go to [LRCLIB](https://lrclib.net).
-- A paired phone can only control the song and change volumes. It cannot run anything on the PC.
+- A paired phone can only control the song, change volumes, mute the microphone and see the busiest apps. It cannot run anything on the PC.
+- App names and icons are sent to your paired phone. File paths never leave the PC.
 - Nothing is read or sent while no phone is connected.
 
 ## Development
