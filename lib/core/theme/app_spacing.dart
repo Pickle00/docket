@@ -13,6 +13,10 @@ abstract final class AppSizes {
   static const double icon = 24;
   static const double iconLarge = 32;
   static const double dot = 8;
+
+  /// The loading mark's width. The large one matches the Android splash screen.
+  static const double mark = 156;
+  static const double markSmall = 56;
   static const double badge = 32;
   static const double control = 48;
   static const double contentWidth = 424;

@@ -12,6 +12,13 @@ abstract final class AppColors {
   static const Color ok = Color(0xFF3DDC84);
   static const Color waiting = Color(0xFFFF8A3D);
   static const Color alert = Color(0xFFFF453A);
+  // The gradient of the Docket mark, from its top left to its bottom right.
+  static const List<Color> mark = [
+    Color(0xFFFF8A3D),
+    Color(0xFFFF4F8B),
+    Color(0xFF8B6BFF),
+    Color(0xFF36C8F4),
+  ];
   // Deep enough to read as colours, and at least 3:1 against both the panel
   // and the empty part of a ring.
   static const Color cpu = Color(0xFF1E88FF);

@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Docket mark draws itself, then the dot drops into the gap. The shapes are
+     on the same 1152 grid as splash_icon.png, and lib/widgets/docket_mark.dart
+     picks up from the last frame. -->
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+    <aapt:attr name="android:drawable">
+        <vector
+            android:width="288dp"
+            android:height="288dp"
+            android:viewportWidth="1152"
+            android:viewportHeight="1152">
+            <path
+                android:name="loop"
+                android:pathData="M650,779.5 L500.5,779.5 A186,186 0 0 1 314.5,593.5 L314.5,557 A186,186 0 0 1 500.5,371 L651.5,371 A186,186 0 0 1 837.5,557 L837.5,592"
+                android:strokeLineCap="round"
+                android:strokeWidth="101"
+                android:trimPathEnd="0">
+                <aapt:attr name="android:strokeColor">
+                    <gradient
+                        android:startX="397"
+                        android:startY="397"
+                        android:endX="757"
+                        android:endY="757"
+                        android:type="linear">
+                        <item android:color="#FFFF8A3D" android:offset="0" />
+                        <item android:color="#FFFF4F8B" android:offset="0.333" />
+                        <item android:color="#FF8B6BFF" android:offset="0.667" />
+                        <item android:color="#FF36C8F4" android:offset="1" />
+                    </gradient>
+                </aapt:attr>
+            </path>
+            <group
+                android:name="dot"
+                android:pivotX="782.5"
+                android:pivotY="724.5"
+                android:scaleX="0"
+                android:scaleY="0">
+                <path
+                    android:fillColor="#FFFFFFFF"
+                    android:pathData="M782.5,671 a53.5,53.5 0 1 1 0,107 a53.5,53.5 0 1 1 0,-107 Z" />
+            </group>
+        </vector>
+    </aapt:attr>
+    <!-- Both end within windowSplashScreenAnimationDuration. -->
+    <target android:name="loop">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="650"
+                android:interpolator="@android:interpolator/fast_out_slow_in"
+                android:propertyName="trimPathEnd"
+                android:valueFrom="0"
+                android:valueTo="1"
+                android:valueType="floatType" />
+        </aapt:attr>
+    </target>
+    <target android:name="dot">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator
+                    android:duration="300"
+                    android:interpolator="@android:interpolator/overshoot"
+                    android:propertyName="scaleX"
+                    android:startOffset="550"
+                    android:valueFrom="0"
+                    android:valueTo="1"
+                    android:valueType="floatType" />
+                <objectAnimator
+                    android:duration="300"
+                    android:interpolator="@android:interpolator/overshoot"
+                    android:propertyName="scaleY"
+                    android:startOffset="550"
+                    android:valueFrom="0"
+                    android:valueTo="1"
+                    android:valueType="floatType" />
+            </set>
+        </aapt:attr>
+    </target>
+</animated-vector>

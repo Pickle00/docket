@@ -33,7 +33,15 @@ abstract final class AppMotion {
   /// One outward pulse of the search drawing.
   static const Duration searchPulse = Duration(milliseconds: 2400);
 
+  /// One lap of the loading mark's dot, with the rest before it.
+  static const Duration lap = Duration(milliseconds: 1600);
+
+  /// How long starting can take before it is put into words.
+  static const Duration slowStart = Duration(milliseconds: 1500);
+
   static const Curve standard = Curves.easeInOutCubic;
+  static const Curve lapCurve = Interval(0.15, 1, curve: standard);
+  static const Curve slowStartCurve = Interval(0.7, 1);
   static const Curve enter = Curves.easeOut;
   static const Curve exit = Curves.easeIn;
 }

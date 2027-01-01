@@ -18,26 +18,28 @@ class DesktopLinkScreen extends StatelessWidget {
     body: SafeArea(
       child: BlocBuilder<DesktopLinkBloc, DesktopLinkState>(
         builder: (context, state) {
-          if (state is DesktopLinkSuccess) {
-            return AnimatedSwitcher(
-              duration: AppMotion.medium,
-              switchInCurve: AppMotion.enter,
-              switchOutCurve: AppMotion.exit,
-              child: KeyedSubtree(
-                key: ValueKey(state.status.phase),
-                child: _view(state.status),
+          final (name, view) = switch (state) {
+            DesktopLinkSuccess(:final status) => (
+              status.phase.name,
+              _view(status),
+            ),
+            DesktopLinkError(:final error) => (
+              'error',
+              AppErrorView(
+                message: error,
+                onRetry: () => context.read<DesktopLinkBloc>().add(
+                  const DesktopLinkEvent.started(),
+                ),
               ),
-            );
-          }
-          if (state is DesktopLinkError) {
-            return AppErrorView(
-              message: state.error,
-              onRetry: () => context.read<DesktopLinkBloc>().add(
-                const DesktopLinkEvent.started(),
-              ),
-            );
-          }
-          return const AppLoadingIndicator();
+            ),
+            _ => ('starting', const AppLoadingIndicator.startup()),
+          };
+          return AnimatedSwitcher(
+            duration: AppMotion.medium,
+            switchInCurve: AppMotion.enter,
+            switchOutCurve: AppMotion.exit,
+            child: KeyedSubtree(key: ValueKey(name), child: view),
+          );
         },
       ),
     ),

@@ -47,24 +47,25 @@ class _PhoneLinkScreenState extends State<PhoneLinkScreen> {
       body: SafeArea(
         child: BlocBuilder<PhoneLinkBloc, PhoneLinkState>(
           builder: (context, state) {
-            if (state is PhoneLinkSuccess) {
-              final (name, view) = _view(state.status, hasNews);
-              return AnimatedSwitcher(
-                duration: AppMotion.medium,
-                switchInCurve: AppMotion.enter,
-                switchOutCurve: AppMotion.exit,
-                child: KeyedSubtree(key: ValueKey(name), child: view),
-              );
-            }
-            if (state is PhoneLinkError) {
-              return AppErrorView(
-                message: state.error,
-                onRetry: () => context.read<PhoneLinkBloc>().add(
-                  const PhoneLinkEvent.started(),
+            final (name, view) = switch (state) {
+              PhoneLinkSuccess(:final status) => _view(status, hasNews),
+              PhoneLinkError(:final error) => (
+                'error',
+                AppErrorView(
+                  message: error,
+                  onRetry: () => context.read<PhoneLinkBloc>().add(
+                    const PhoneLinkEvent.started(),
+                  ),
                 ),
-              );
-            }
-            return const AppLoadingIndicator();
+              ),
+              _ => ('starting', const AppLoadingIndicator.startup()),
+            };
+            return AnimatedSwitcher(
+              duration: AppMotion.medium,
+              switchInCurve: AppMotion.enter,
+              switchOutCurve: AppMotion.exit,
+              child: KeyedSubtree(key: ValueKey(name), child: view),
+            );
           },
         ),
       ),
