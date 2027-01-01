@@ -1,5 +1,5 @@
-import 'package:docket/models/device_model.dart';
-import 'package:docket/models/link_status_model.dart';
+import 'package:docket/models/device_model/device_model.dart';
+import 'package:docket/models/link_status_model/link_status_model.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/link_harness.dart';

@@ -1,4 +1,4 @@
-import 'package:docket/models/device_model.dart';
+import 'package:docket/models/device_model/device_model.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'link_status_model.freezed.dart';

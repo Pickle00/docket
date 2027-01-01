@@ -1,5 +1,5 @@
 import 'package:docket/core/theme/desk_colors.dart';
-import 'package:docket/models/song_model.dart';
+import 'package:docket/models/song_model/song_model.dart';
 import 'package:flutter/painting.dart';
 
 /// Three tones of a cover's main color: a dark one to write on, a middle one

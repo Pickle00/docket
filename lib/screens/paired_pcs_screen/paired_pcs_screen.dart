@@ -1,8 +1,8 @@
 import 'package:docket/blocs/phone_link_bloc/phone_link_bloc.dart';
 import 'package:docket/core/theme/app_colors.dart';
 import 'package:docket/core/theme/app_spacing.dart';
-import 'package:docket/models/device_model.dart';
-import 'package:docket/models/link_status_model.dart';
+import 'package:docket/models/device_model/device_model.dart';
+import 'package:docket/models/link_status_model/link_status_model.dart';
 import 'package:docket/widgets/app_empty_state.dart';
 import 'package:docket/widgets/confirm_forget_dialog.dart';
 import 'package:docket/widgets/device_row.dart';

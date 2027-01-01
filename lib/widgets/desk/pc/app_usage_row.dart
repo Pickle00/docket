@@ -3,7 +3,7 @@ import 'package:docket/core/theme/desk_sizes.dart';
 import 'package:docket/core/theme/desk_typography.dart';
 import 'package:docket/core/utils/app_usage_utils.dart';
 import 'package:docket/core/utils/resource_utils.dart';
-import 'package:docket/models/app_model.dart';
+import 'package:docket/models/app_model/app_model.dart';
 import 'package:docket/widgets/desk/app_icon.dart';
 import 'package:docket/widgets/desk/glide.dart';
 import 'package:flutter/material.dart';

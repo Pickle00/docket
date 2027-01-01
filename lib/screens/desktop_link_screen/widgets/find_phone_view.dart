@@ -3,7 +3,7 @@ import 'package:docket/core/router/app_routes.dart';
 import 'package:docket/core/theme/app_colors.dart';
 import 'package:docket/core/theme/app_spacing.dart';
 import 'package:docket/core/utils/link_status_utils.dart';
-import 'package:docket/models/link_status_model.dart';
+import 'package:docket/models/link_status_model/link_status_model.dart';
 import 'package:docket/screens/desktop_link_screen/widgets/search_drawing.dart';
 import 'package:docket/widgets/device_row.dart';
 import 'package:docket/widgets/page_intro.dart';

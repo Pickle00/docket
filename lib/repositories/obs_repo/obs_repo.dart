@@ -3,7 +3,7 @@ import 'dart:math';
 
 import 'package:docket/core/errors/app_exceptions.dart';
 import 'package:docket/core/network/obs_client.dart';
-import 'package:docket/models/obs_model.dart';
+import 'package:docket/models/obs_model/obs_model.dart';
 import 'package:docket/repositories/obs_repo/obs_reader.dart';
 
 /// Follows and controls OBS on this PC. It only connects while somebody

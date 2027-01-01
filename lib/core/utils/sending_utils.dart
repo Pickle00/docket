@@ -1,7 +1,7 @@
-import 'package:docket/models/desk_model.dart';
-import 'package:docket/models/lyrics_model.dart';
-import 'package:docket/models/resources_model.dart';
-import 'package:docket/models/song_model.dart';
+import 'package:docket/models/desk_model/desk_model.dart';
+import 'package:docket/models/lyrics_model/lyrics_model.dart';
+import 'package:docket/models/resources_model/resources_model.dart';
+import 'package:docket/models/song_model/song_model.dart';
 
 /// Readings further apart than this come from a PC on battery.
 const Duration _slowGap = Duration(seconds: 3);

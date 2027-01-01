@@ -1,4 +1,4 @@
-import 'package:docket/models/volume_model.dart';
+import 'package:docket/models/volume_model/volume_model.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'stream_model.freezed.dart';

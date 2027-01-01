@@ -1,6 +1,6 @@
 import 'package:docket/core/theme/desk_colors.dart';
 import 'package:docket/core/utils/song_palette.dart';
-import 'package:docket/models/app_model.dart';
+import 'package:docket/models/app_model/app_model.dart';
 import 'package:flutter/material.dart';
 
 /// An app's icon from the PC, or a plain window while there is none. The app's

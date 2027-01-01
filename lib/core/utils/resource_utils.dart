@@ -1,8 +1,8 @@
 import 'dart:math';
 
 import 'package:docket/core/theme/desk_colors.dart';
-import 'package:docket/models/desk_model.dart';
-import 'package:docket/models/resources_model.dart';
+import 'package:docket/models/desk_model/desk_model.dart';
+import 'package:docket/models/resources_model/resources_model.dart';
 import 'package:flutter/painting.dart';
 
 /// Shown for a reading that the PC cannot provide.

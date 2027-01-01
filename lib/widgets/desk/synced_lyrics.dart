@@ -3,7 +3,7 @@ import 'dart:ui';
 
 import 'package:docket/core/utils/lyric_layout_utils.dart';
 import 'package:docket/core/utils/lyrics_utils.dart';
-import 'package:docket/models/desk_model.dart';
+import 'package:docket/models/desk_model/desk_model.dart';
 import 'package:docket/widgets/desk/lyric_line.dart';
 import 'package:docket/widgets/desk/lyric_scroll.dart';
 import 'package:docket/widgets/desk/song_position.dart';

@@ -3,7 +3,7 @@ import 'dart:typed_data';
 
 import 'package:docket/core/network/link_channel.dart';
 import 'package:docket/core/security/link_security.dart';
-import 'package:docket/models/link_message_model.dart';
+import 'package:docket/models/link_message_model/link_message_model.dart';
 
 enum PcSessionStage { greeting, committed, comparing, connected, ended }
 

@@ -23,7 +23,7 @@ EncodableValue Number(const std::optional<double>& value) {
   return value ? EncodableValue(*value) : EncodableValue();
 }
 
-// The names match lib/models/resources_model.dart.
+// The names match lib/models/resources_model/resources_model.dart.
 EncodableValue Encode(const PcReadings& pc) {
   EncodableList apps;
   for (const auto& app : pc.apps) {
@@ -66,7 +66,7 @@ EncodableValue Encode(const PcReadings& pc) {
   return readings;
 }
 
-// The names match lib/models/volume_model.dart.
+// The names match lib/models/volume_model/volume_model.dart.
 EncodableValue Encode(const VolumeChannel& channel) {
   return EncodableMap{{"id", channel.id},
                       {"name", channel.name},
@@ -90,7 +90,7 @@ EncodableValue Encode(const VolumeReading& volume) {
   return mixer;
 }
 
-// The names match lib/models/app_model.dart.
+// The names match lib/models/app_model/app_model.dart.
 EncodableValue Encode(const std::vector<AppUse>& apps) {
   EncodableList list;
   for (const auto& app : apps) {

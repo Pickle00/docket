@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:docket/core/services/music_player.dart';
-import 'package:docket/models/song_model.dart';
+import 'package:docket/models/song_model/song_model.dart';
 
 /// A player that is only read while the user wants it to be.
 class SwitchedPlayer implements MusicPlayer {

@@ -1,6 +1,6 @@
 import 'package:docket/core/services/music_player.dart';
 import 'package:docket/core/utils/app_clock.dart';
-import 'package:docket/models/song_model.dart';
+import 'package:docket/models/song_model/song_model.dart';
 import 'package:flutter/services.dart';
 
 /// The Spotify desktop app, through the media controls of Windows. Read in

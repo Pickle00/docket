@@ -4,7 +4,7 @@ import 'dart:typed_data';
 
 import 'package:docket/core/network/extension_protocol.dart';
 import 'package:docket/core/utils/app_clock.dart';
-import 'package:docket/models/song_model.dart';
+import 'package:docket/models/song_model/song_model.dart';
 
 const int _maxText = 300;
 const int _maxSongMs = 24 * 60 * 60 * 1000;

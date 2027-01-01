@@ -1,7 +1,7 @@
 import 'package:docket/blocs/display_settings_bloc/display_settings_bloc.dart';
 import 'package:docket/core/theme/app_spacing.dart';
 import 'package:docket/core/utils/date_utils.dart';
-import 'package:docket/models/display_settings_model.dart';
+import 'package:docket/models/display_settings_model/display_settings_model.dart';
 import 'package:docket/widgets/app_panel.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';

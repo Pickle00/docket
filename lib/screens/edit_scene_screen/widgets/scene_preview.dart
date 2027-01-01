@@ -1,5 +1,5 @@
 import 'package:docket/core/theme/app_spacing.dart';
-import 'package:docket/models/stream_model.dart';
+import 'package:docket/models/stream_model/stream_model.dart';
 import 'package:docket/widgets/app_panel.dart';
 import 'package:docket/widgets/desk/stream/scene_tile.dart';
 import 'package:flutter/material.dart';

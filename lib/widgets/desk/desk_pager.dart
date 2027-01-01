@@ -1,4 +1,4 @@
-import 'package:docket/models/desk_place_model.dart';
+import 'package:docket/models/desk_place_model/desk_place_model.dart';
 import 'package:docket/widgets/desk/desk_page_memory.dart';
 import 'package:docket/widgets/desk/page_dots.dart';
 import 'package:flutter/gestures.dart';

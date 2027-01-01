@@ -3,7 +3,7 @@ import 'package:docket/core/theme/desk_colors.dart';
 import 'package:docket/core/theme/desk_sizes.dart';
 import 'package:docket/core/theme/desk_typography.dart';
 import 'package:docket/core/utils/stream_utils.dart';
-import 'package:docket/models/stream_model.dart';
+import 'package:docket/models/stream_model/stream_model.dart';
 import 'package:docket/widgets/desk/stream/scene_tile.dart';
 import 'package:docket/widgets/desk/stream/source_button.dart';
 import 'package:docket/widgets/desk/stream/stream_pills.dart';

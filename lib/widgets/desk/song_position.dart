@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:docket/core/theme/app_motion.dart';
 import 'package:docket/core/utils/playback_utils.dart';
-import 'package:docket/models/song_model.dart';
+import 'package:docket/models/song_model/song_model.dart';
 import 'package:flutter/material.dart';
 
 /// Rebuilds its child as the song moves on, each time [wait] says there is

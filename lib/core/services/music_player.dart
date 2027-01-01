@@ -1,4 +1,4 @@
-import 'package:docket/models/song_model.dart';
+import 'package:docket/models/song_model/song_model.dart';
 
 /// A music app on the PC that Docket can follow and control.
 abstract interface class MusicPlayer {

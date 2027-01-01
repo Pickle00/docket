@@ -4,13 +4,13 @@ import 'dart:typed_data';
 import 'package:docket/core/network/link_protocol.dart';
 import 'package:docket/core/utils/app_clock.dart';
 import 'package:docket/core/network/stream_codec.dart';
-import 'package:docket/models/app_model.dart';
-import 'package:docket/models/desk_model.dart';
-import 'package:docket/models/link_message_model.dart';
-import 'package:docket/models/lyrics_model.dart';
-import 'package:docket/models/resources_model.dart';
-import 'package:docket/models/song_model.dart';
-import 'package:docket/models/volume_model.dart';
+import 'package:docket/models/app_model/app_model.dart';
+import 'package:docket/models/desk_model/desk_model.dart';
+import 'package:docket/models/link_message_model/link_message_model.dart';
+import 'package:docket/models/lyrics_model/lyrics_model.dart';
+import 'package:docket/models/resources_model/resources_model.dart';
+import 'package:docket/models/song_model/song_model.dart';
+import 'package:docket/models/volume_model/volume_model.dart';
 import 'package:image/image.dart';
 
 /// Turns news for the display into messages on the link.

@@ -2,7 +2,7 @@ import 'package:docket/blocs/desktop_link_bloc/desktop_link_bloc.dart';
 import 'package:docket/core/router/app_routes.dart';
 import 'package:docket/core/theme/app_colors.dart';
 import 'package:docket/core/theme/app_spacing.dart';
-import 'package:docket/models/link_status_model.dart';
+import 'package:docket/models/link_status_model/link_status_model.dart';
 import 'package:docket/screens/desktop_link_screen/widgets/desk_preview.dart';
 import 'package:docket/screens/desktop_link_screen/widgets/live_chip.dart';
 import 'package:docket/screens/desktop_link_screen/widgets/now_cards.dart';

@@ -1,5 +1,5 @@
 import 'package:docket/core/theme/desk_sizes.dart';
-import 'package:docket/models/song_model.dart';
+import 'package:docket/models/song_model/song_model.dart';
 import 'package:docket/widgets/desk/song_button.dart';
 import 'package:flutter/material.dart';
 

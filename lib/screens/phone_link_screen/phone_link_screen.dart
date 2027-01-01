@@ -2,7 +2,7 @@ import 'package:docket/blocs/desk_bloc/desk_bloc.dart';
 import 'package:docket/blocs/phone_link_bloc/phone_link_bloc.dart';
 import 'package:docket/core/theme/app_motion.dart';
 import 'package:docket/core/theme/desk_colors.dart';
-import 'package:docket/models/link_status_model.dart';
+import 'package:docket/models/link_status_model/link_status_model.dart';
 import 'package:docket/screens/desk_screen/widgets/desk_display.dart';
 import 'package:docket/screens/phone_link_screen/widgets/link_views.dart';
 import 'package:docket/screens/phone_link_screen/widgets/waiting_view.dart';

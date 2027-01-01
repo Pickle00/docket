@@ -1,6 +1,6 @@
 import 'package:docket/core/theme/desk_sizes.dart';
 import 'package:docket/core/utils/resource_utils.dart';
-import 'package:docket/models/desk_model.dart';
+import 'package:docket/models/desk_model/desk_model.dart';
 import 'package:docket/widgets/desk/home/pc_graph_tile.dart';
 import 'package:flutter/material.dart';
 

@@ -10,9 +10,9 @@ import 'package:docket/core/network/phone_discovery.dart';
 import 'package:docket/core/security/link_security.dart';
 import 'package:docket/core/security/phone_certificate.dart';
 import 'package:docket/core/utils/link_utils.dart';
-import 'package:docket/models/device_model.dart';
-import 'package:docket/models/link_message_model.dart';
-import 'package:docket/models/link_status_model.dart';
+import 'package:docket/models/device_model/device_model.dart';
+import 'package:docket/models/link_message_model/link_message_model.dart';
+import 'package:docket/models/link_status_model/link_status_model.dart';
 import 'package:docket/repositories/device_repo/device_repo.dart';
 import 'package:docket/repositories/phone_link_repo/pc_session.dart';
 

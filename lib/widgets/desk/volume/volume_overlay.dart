@@ -1,8 +1,8 @@
 import 'package:docket/blocs/desk_bloc/desk_bloc.dart';
 import 'package:docket/core/theme/desk_colors.dart';
 import 'package:docket/core/theme/desk_sizes.dart';
-import 'package:docket/models/app_model.dart';
-import 'package:docket/models/volume_model.dart';
+import 'package:docket/models/app_model/app_model.dart';
+import 'package:docket/models/volume_model/volume_model.dart';
 import 'package:docket/widgets/desk/desk_icon.dart';
 import 'package:docket/widgets/desk/volume/side_drawer.dart';
 import 'package:docket/widgets/desk/volume/volume_drawer.dart';

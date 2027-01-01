@@ -1,8 +1,8 @@
 import 'package:docket/core/theme/scene_colors.dart';
-import 'package:docket/models/obs_model.dart';
-import 'package:docket/models/obs_settings_model.dart';
-import 'package:docket/models/stream_model.dart';
-import 'package:docket/models/volume_model.dart';
+import 'package:docket/models/obs_model/obs_model.dart';
+import 'package:docket/models/obs_settings_model/obs_settings_model.dart';
+import 'package:docket/models/stream_model/stream_model.dart';
+import 'package:docket/models/volume_model/volume_model.dart';
 
 /// What the phone has room for.
 const int maxScenes = 12;

@@ -4,7 +4,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:docket/core/network/link_protocol.dart';
-import 'package:docket/models/link_message_model.dart';
+import 'package:docket/models/link_message_model/link_message_model.dart';
 
 /// One encrypted connection, carrying checked messages in both directions.
 class LinkChannel {

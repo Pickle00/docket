@@ -2,7 +2,7 @@ import 'dart:math';
 
 import 'package:docket/core/errors/app_exceptions.dart';
 import 'package:docket/core/network/obs_client.dart';
-import 'package:docket/models/obs_model.dart';
+import 'package:docket/models/obs_model/obs_model.dart';
 
 /// Reads one connection to OBS into an [ObsModel].
 class ObsReader {

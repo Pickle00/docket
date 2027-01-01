@@ -2,9 +2,9 @@ import 'dart:async';
 
 import 'package:docket/core/errors/app_exceptions.dart';
 import 'package:docket/core/utils/stream_utils.dart';
-import 'package:docket/models/obs_model.dart';
-import 'package:docket/models/obs_settings_model.dart';
-import 'package:docket/models/stream_model.dart';
+import 'package:docket/models/obs_model/obs_model.dart';
+import 'package:docket/models/obs_settings_model/obs_settings_model.dart';
+import 'package:docket/models/stream_model/stream_model.dart';
 import 'package:docket/repositories/obs_repo/obs_repo.dart';
 import 'package:docket/repositories/obs_settings_repo/obs_settings_repo.dart';
 

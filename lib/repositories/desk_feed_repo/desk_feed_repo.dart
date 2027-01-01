@@ -5,11 +5,11 @@ import 'package:docket/core/network/link_protocol.dart';
 import 'package:docket/core/network/stream_codec.dart';
 import 'package:docket/core/services/desk_feed.dart';
 import 'package:docket/core/utils/app_clock.dart';
-import 'package:docket/models/desk_model.dart';
-import 'package:docket/models/link_message_model.dart';
-import 'package:docket/models/link_status_model.dart';
-import 'package:docket/models/song_model.dart';
-import 'package:docket/models/stream_model.dart';
+import 'package:docket/models/desk_model/desk_model.dart';
+import 'package:docket/models/link_message_model/link_message_model.dart';
+import 'package:docket/models/link_status_model/link_status_model.dart';
+import 'package:docket/models/song_model/song_model.dart';
+import 'package:docket/models/stream_model/stream_model.dart';
 import 'package:docket/repositories/phone_link_repo/phone_link_repo.dart';
 
 /// The phone's display content, as the connected PC sends it.

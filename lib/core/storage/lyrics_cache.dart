@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:crypto/crypto.dart';
-import 'package:docket/models/lyrics_model.dart';
+import 'package:docket/models/lyrics_model/lyrics_model.dart';
 import 'package:path_provider/path_provider.dart';
 
 /// Lyrics that were looked up before, one small file per song.

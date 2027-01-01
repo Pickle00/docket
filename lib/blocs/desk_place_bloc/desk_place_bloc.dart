@@ -1,6 +1,6 @@
 import 'package:docket/core/errors/app_exceptions.dart';
 import 'package:docket/core/errors/error_handler.dart';
-import 'package:docket/models/desk_place_model.dart';
+import 'package:docket/models/desk_place_model/desk_place_model.dart';
 import 'package:docket/repositories/desk_place_repo/desk_place_repo.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';

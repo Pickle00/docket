@@ -1,7 +1,7 @@
 import 'package:docket/blocs/stream_settings_bloc/stream_settings_bloc.dart';
 import 'package:docket/core/theme/app_spacing.dart';
 import 'package:docket/core/utils/stream_utils.dart';
-import 'package:docket/models/stream_model.dart';
+import 'package:docket/models/stream_model/stream_model.dart';
 import 'package:docket/screens/edit_scene_screen/widgets/color_picker_panel.dart';
 import 'package:docket/screens/edit_scene_screen/widgets/color_swatches.dart';
 import 'package:docket/screens/edit_scene_screen/widgets/icon_grid.dart';

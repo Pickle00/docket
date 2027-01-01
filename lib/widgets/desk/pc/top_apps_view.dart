@@ -3,7 +3,7 @@ import 'package:docket/core/theme/desk_colors.dart';
 import 'package:docket/core/theme/desk_sizes.dart';
 import 'package:docket/core/theme/desk_typography.dart';
 import 'package:docket/core/utils/app_usage_utils.dart';
-import 'package:docket/models/app_model.dart';
+import 'package:docket/models/app_model/app_model.dart';
 import 'package:docket/widgets/desk/pc/app_sort_switch.dart';
 import 'package:docket/widgets/desk/pc/app_usage_row.dart';
 import 'package:docket/widgets/desk/pc/busiest_app_card.dart';

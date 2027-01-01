@@ -1,6 +1,6 @@
 import 'package:docket/core/errors/app_exceptions.dart';
 import 'package:docket/core/errors/error_handler.dart';
-import 'package:docket/models/display_settings_model.dart';
+import 'package:docket/models/display_settings_model/display_settings_model.dart';
 import 'package:docket/repositories/display_settings_repo/display_settings_repo.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';

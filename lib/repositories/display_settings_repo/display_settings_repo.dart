@@ -1,7 +1,7 @@
 import 'dart:convert';
 
 import 'package:docket/core/services/secure_store_service.dart';
-import 'package:docket/models/display_settings_model.dart';
+import 'package:docket/models/display_settings_model/display_settings_model.dart';
 
 /// Remembers how the phone shows the display.
 class DisplaySettingsRepo {

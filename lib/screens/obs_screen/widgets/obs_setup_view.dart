@@ -1,7 +1,7 @@
 import 'package:docket/blocs/stream_settings_bloc/stream_settings_bloc.dart';
 import 'package:docket/core/theme/app_colors.dart';
 import 'package:docket/core/theme/app_spacing.dart';
-import 'package:docket/models/obs_model.dart';
+import 'package:docket/models/obs_model/obs_model.dart';
 import 'package:docket/screens/youtube_setup_screen/widgets/setup_step.dart';
 import 'package:docket/widgets/status_line.dart';
 import 'package:flutter/material.dart';

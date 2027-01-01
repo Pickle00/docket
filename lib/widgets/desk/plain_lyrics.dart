@@ -1,4 +1,4 @@
-import 'package:docket/models/lyrics_model.dart';
+import 'package:docket/models/lyrics_model/lyrics_model.dart';
 import 'package:flutter/material.dart';
 
 /// Lyrics without timing: ordinary text to scroll through.

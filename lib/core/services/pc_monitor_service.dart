@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:docket/models/resources_model.dart';
+import 'package:docket/models/resources_model/resources_model.dart';
 import 'package:flutter/services.dart';
 
 /// The PC's usage once a second, or every five seconds on battery. Read in

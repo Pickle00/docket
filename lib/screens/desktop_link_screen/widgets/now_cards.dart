@@ -2,7 +2,7 @@ import 'package:docket/blocs/desk_bloc/desk_bloc.dart';
 import 'package:docket/core/theme/app_radii.dart';
 import 'package:docket/core/theme/app_spacing.dart';
 import 'package:docket/core/utils/sending_utils.dart';
-import 'package:docket/models/desk_model.dart';
+import 'package:docket/models/desk_model/desk_model.dart';
 import 'package:docket/widgets/app_panel.dart';
 import 'package:docket/widgets/desk/pc/nested_rings.dart';
 import 'package:docket/widgets/desk/song_cover.dart';

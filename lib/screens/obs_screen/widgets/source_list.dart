@@ -1,7 +1,7 @@
 import 'package:docket/blocs/stream_settings_bloc/stream_settings_bloc.dart';
 import 'package:docket/core/theme/app_spacing.dart';
 import 'package:docket/core/utils/stream_utils.dart';
-import 'package:docket/models/obs_model.dart';
+import 'package:docket/models/obs_model/obs_model.dart';
 import 'package:docket/widgets/app_panel.dart';
 import 'package:docket/widgets/desk/stream/scene_badge.dart';
 import 'package:docket/widgets/switch_row.dart';

@@ -6,7 +6,7 @@ import 'package:docket/core/security/phone_certificate.dart';
 import 'package:docket/core/services/device_name_service.dart';
 import 'package:docket/core/services/secure_store_service.dart';
 import 'package:docket/core/utils/link_utils.dart';
-import 'package:docket/models/device_model.dart';
+import 'package:docket/models/device_model/device_model.dart';
 
 /// Keeps this device's own keys and the devices it has paired with.
 class DeviceRepo {

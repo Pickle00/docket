@@ -1,6 +1,6 @@
 import 'package:docket/blocs/desktop_link_bloc/desktop_link_bloc.dart';
 import 'package:docket/core/utils/link_utils.dart';
-import 'package:docket/models/link_status_model.dart';
+import 'package:docket/models/link_status_model/link_status_model.dart';
 import 'package:docket/screens/desktop_link_screen/widgets/phone_drawing.dart';
 import 'package:docket/widgets/action_row.dart';
 import 'package:docket/widgets/page_intro.dart';

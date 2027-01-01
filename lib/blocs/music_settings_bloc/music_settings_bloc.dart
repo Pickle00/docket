@@ -1,8 +1,8 @@
 import 'package:docket/core/errors/app_exceptions.dart';
 import 'package:docket/core/errors/error_handler.dart';
 import 'package:docket/core/services/youtube_music_service.dart';
-import 'package:docket/models/extension_link_model.dart';
-import 'package:docket/models/music_settings_model.dart';
+import 'package:docket/models/extension_link_model/extension_link_model.dart';
+import 'package:docket/models/music_settings_model/music_settings_model.dart';
 import 'package:docket/repositories/music_settings_repo/music_settings_repo.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';

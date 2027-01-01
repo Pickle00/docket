@@ -1,9 +1,9 @@
-import 'package:docket/models/app_model.dart';
-import 'package:docket/models/lyrics_model.dart';
-import 'package:docket/models/resources_model.dart';
-import 'package:docket/models/song_model.dart';
-import 'package:docket/models/stream_model.dart';
-import 'package:docket/models/volume_model.dart';
+import 'package:docket/models/app_model/app_model.dart';
+import 'package:docket/models/lyrics_model/lyrics_model.dart';
+import 'package:docket/models/resources_model/resources_model.dart';
+import 'package:docket/models/song_model/song_model.dart';
+import 'package:docket/models/stream_model/stream_model.dart';
+import 'package:docket/models/volume_model/volume_model.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'desk_model.freezed.dart';

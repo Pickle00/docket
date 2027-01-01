@@ -1,5 +1,5 @@
 import 'package:docket/blocs/desk_bloc/desk_bloc.dart';
-import 'package:docket/models/stream_model.dart';
+import 'package:docket/models/stream_model/stream_model.dart';
 import 'package:docket/widgets/desk/volume/side_drawer.dart';
 import 'package:docket/widgets/desk/volume/volume_drawer.dart';
 import 'package:docket/widgets/desk/volume/volume_row.dart';

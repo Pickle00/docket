@@ -2,7 +2,7 @@ import 'package:docket/blocs/phone_link_bloc/phone_link_bloc.dart';
 import 'package:docket/core/router/app_routes.dart';
 import 'package:docket/core/theme/app_radii.dart';
 import 'package:docket/core/theme/app_spacing.dart';
-import 'package:docket/models/link_status_model.dart';
+import 'package:docket/models/link_status_model/link_status_model.dart';
 import 'package:docket/screens/phone_link_screen/widgets/rename_dialog.dart';
 import 'package:docket/widgets/app_panel.dart';
 import 'package:docket/widgets/page_intro.dart';

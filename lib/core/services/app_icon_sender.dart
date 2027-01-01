@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:docket/core/services/app_usage_service.dart';
 import 'package:docket/core/utils/app_icon_utils.dart';
-import 'package:docket/models/app_model.dart';
+import 'package:docket/models/app_model/app_model.dart';
 
 /// Passes on each app's icon once per connection, one at a time, because the
 /// phone closes a connection that sends too much at once.

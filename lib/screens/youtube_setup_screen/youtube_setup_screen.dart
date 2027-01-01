@@ -1,7 +1,7 @@
 import 'package:docket/blocs/youtube_setup_bloc/youtube_setup_bloc.dart';
 import 'package:docket/core/theme/app_colors.dart';
 import 'package:docket/core/theme/app_spacing.dart';
-import 'package:docket/models/extension_link_model.dart';
+import 'package:docket/models/extension_link_model/extension_link_model.dart';
 import 'package:docket/screens/youtube_setup_screen/widgets/setup_step.dart';
 import 'package:docket/screens/youtube_setup_screen/widgets/youtube_connected_view.dart';
 import 'package:docket/widgets/app_error_view.dart';

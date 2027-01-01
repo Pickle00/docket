@@ -4,7 +4,7 @@ import 'package:docket/blocs/desk_bloc/desk_bloc.dart';
 import 'package:docket/core/theme/app_motion.dart';
 import 'package:docket/core/theme/desk_colors.dart';
 import 'package:docket/core/theme/desk_sizes.dart';
-import 'package:docket/models/volume_model.dart';
+import 'package:docket/models/volume_model/volume_model.dart';
 import 'package:docket/widgets/desk/desk_icon.dart';
 import 'package:docket/widgets/desk/mic/mic_toast.dart';
 import 'package:flutter/material.dart';

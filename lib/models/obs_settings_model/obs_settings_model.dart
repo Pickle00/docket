@@ -1,4 +1,4 @@
-import 'package:docket/models/stream_model.dart';
+import 'package:docket/models/stream_model/stream_model.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'obs_settings_model.freezed.dart';

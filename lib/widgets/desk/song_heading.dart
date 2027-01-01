@@ -1,6 +1,6 @@
 import 'package:docket/core/theme/desk_colors.dart';
 import 'package:docket/core/utils/song_palette.dart';
-import 'package:docket/models/desk_model.dart';
+import 'package:docket/models/desk_model/desk_model.dart';
 import 'package:flutter/material.dart';
 
 /// The title with the artist below it, each on one line.

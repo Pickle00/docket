@@ -5,7 +5,7 @@ import 'package:docket/core/theme/desk_sizes.dart';
 import 'package:docket/core/theme/desk_typography.dart';
 import 'package:docket/core/utils/playback_utils.dart';
 import 'package:docket/core/utils/song_palette.dart';
-import 'package:docket/models/desk_model.dart';
+import 'package:docket/models/desk_model/desk_model.dart';
 import 'package:docket/widgets/desk/song_position.dart';
 import 'package:flutter/material.dart';
 

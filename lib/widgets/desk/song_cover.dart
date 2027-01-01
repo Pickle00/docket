@@ -1,7 +1,7 @@
 import 'package:docket/core/theme/app_motion.dart';
 import 'package:docket/core/theme/desk_colors.dart';
 import 'package:docket/core/utils/song_palette.dart';
-import 'package:docket/models/song_model.dart';
+import 'package:docket/models/song_model/song_model.dart';
 import 'package:flutter/material.dart';
 
 /// The cover, or an empty square while there is none.

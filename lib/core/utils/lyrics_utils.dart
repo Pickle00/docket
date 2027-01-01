@@ -1,4 +1,4 @@
-import 'package:docket/models/lyrics_model.dart';
+import 'package:docket/models/lyrics_model/lyrics_model.dart';
 
 const int _maxLines = 1000;
 const int _maxLineLength = 300;

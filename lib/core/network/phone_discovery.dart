@@ -6,7 +6,7 @@ import 'dart:typed_data';
 import 'package:docket/core/errors/app_exceptions.dart';
 import 'package:docket/core/network/link_protocol.dart';
 import 'package:docket/core/security/link_security.dart';
-import 'package:docket/models/device_model.dart';
+import 'package:docket/models/device_model/device_model.dart';
 import 'package:nsd/nsd.dart' as nsd;
 
 /// Lets the phone announce itself on the local network.

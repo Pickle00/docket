@@ -6,7 +6,7 @@ import 'package:docket/core/theme/app_colors.dart';
 import 'package:docket/core/theme/app_radii.dart';
 import 'package:docket/core/theme/app_spacing.dart';
 import 'package:docket/core/utils/sending_utils.dart';
-import 'package:docket/models/song_model.dart';
+import 'package:docket/models/song_model/song_model.dart';
 import 'package:docket/widgets/app_panel.dart';
 import 'package:docket/widgets/status_line.dart';
 import 'package:flutter/material.dart';

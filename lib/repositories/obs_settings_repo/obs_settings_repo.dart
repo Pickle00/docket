@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:docket/core/services/secure_store_service.dart';
-import 'package:docket/models/obs_settings_model.dart';
+import 'package:docket/models/obs_settings_model/obs_settings_model.dart';
 
 /// Keeps the OBS password and the looks of its scenes, and tells when they
 /// change.

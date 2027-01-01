@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:docket/models/volume_model.dart';
+import 'package:docket/models/volume_model/volume_model.dart';
 import 'package:flutter/services.dart';
 
 /// The volume mixer of Windows. Read in

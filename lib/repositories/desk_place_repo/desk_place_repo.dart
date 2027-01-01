@@ -1,7 +1,7 @@
 import 'dart:convert';
 
 import 'package:docket/core/services/secure_store_service.dart';
-import 'package:docket/models/desk_place_model.dart';
+import 'package:docket/models/desk_place_model/desk_place_model.dart';
 
 /// Remembers where on the display the phone was left.
 class DeskPlaceRepo {

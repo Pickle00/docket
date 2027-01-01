@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:docket/core/network/link_channel.dart';
-import 'package:docket/models/link_message_model.dart';
+import 'package:docket/models/link_message_model/link_message_model.dart';
 
 enum PhoneSessionStage {
   greeting,

@@ -2,8 +2,8 @@ import 'package:docket/core/errors/app_exceptions.dart';
 import 'package:docket/core/network/lrclib_client.dart';
 import 'package:docket/core/storage/lyrics_cache.dart';
 import 'package:docket/core/utils/lyrics_utils.dart';
-import 'package:docket/models/lyrics_model.dart';
-import 'package:docket/models/song_model.dart';
+import 'package:docket/models/lyrics_model/lyrics_model.dart';
+import 'package:docket/models/song_model/song_model.dart';
 
 /// Finds the lyrics of a song and remembers them.
 class LyricsRepo {

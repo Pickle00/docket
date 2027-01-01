@@ -2,7 +2,7 @@ import 'package:docket/blocs/desk_bloc/desk_bloc.dart';
 import 'package:docket/core/theme/app_radii.dart';
 import 'package:docket/core/theme/app_spacing.dart';
 import 'package:docket/core/theme/desk_sizes.dart';
-import 'package:docket/models/desk_model.dart';
+import 'package:docket/models/desk_model/desk_model.dart';
 import 'package:docket/widgets/desk/desk_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';

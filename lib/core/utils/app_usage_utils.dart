@@ -1,6 +1,6 @@
 import 'package:docket/core/theme/desk_colors.dart';
 import 'package:docket/core/utils/resource_utils.dart';
-import 'package:docket/models/app_model.dart';
+import 'package:docket/models/app_model/app_model.dart';
 import 'package:flutter/painting.dart';
 
 /// What the apps are ranked by.

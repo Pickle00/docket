@@ -1,6 +1,6 @@
 import 'package:docket/core/utils/app_clock.dart';
-import 'package:docket/models/desk_model.dart';
-import 'package:docket/models/song_model.dart';
+import 'package:docket/models/desk_model/desk_model.dart';
+import 'package:docket/models/song_model/song_model.dart';
 
 /// Where the song is now. Between two messages it moves on by itself.
 int positionAt(PlaybackModel playback, {int? durationMs}) {

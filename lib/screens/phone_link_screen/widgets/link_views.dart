@@ -1,7 +1,7 @@
 import 'package:docket/blocs/phone_link_bloc/phone_link_bloc.dart';
 import 'package:docket/core/theme/app_spacing.dart';
 import 'package:docket/core/utils/link_utils.dart';
-import 'package:docket/models/link_status_model.dart';
+import 'package:docket/models/link_status_model/link_status_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 

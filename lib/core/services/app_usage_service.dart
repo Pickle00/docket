@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:docket/models/app_model.dart';
+import 'package:docket/models/app_model/app_model.dart';
 import 'package:flutter/services.dart';
 
 /// The apps that use the PC the most, and the icons of apps. Read in

@@ -1,7 +1,7 @@
 import 'package:docket/core/theme/desk_sizes.dart';
 import 'package:docket/core/utils/resource_utils.dart';
-import 'package:docket/models/desk_model.dart';
-import 'package:docket/models/desk_place_model.dart';
+import 'package:docket/models/desk_model/desk_model.dart';
+import 'package:docket/models/desk_place_model/desk_place_model.dart';
 import 'package:docket/widgets/desk/desk_pager.dart';
 import 'package:docket/widgets/desk/pc/all_view.dart';
 import 'package:docket/widgets/desk/pc/disk_view.dart';

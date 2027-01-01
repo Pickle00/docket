@@ -6,8 +6,8 @@ import 'package:docket/core/network/link_channel.dart';
 import 'package:docket/core/network/link_protocol.dart';
 import 'package:docket/core/network/link_transport.dart';
 import 'package:docket/core/security/link_security.dart';
-import 'package:docket/models/link_message_model.dart';
-import 'package:docket/models/link_status_model.dart';
+import 'package:docket/models/link_message_model/link_message_model.dart';
+import 'package:docket/models/link_status_model/link_status_model.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/link_harness.dart';

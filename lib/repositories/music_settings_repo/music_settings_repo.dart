@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:docket/core/services/secure_store_service.dart';
-import 'package:docket/models/music_settings_model.dart';
+import 'package:docket/models/music_settings_model/music_settings_model.dart';
 
 /// Remembers which music apps the PC follows, and tells when that changes.
 class MusicSettingsRepo {

@@ -1,8 +1,8 @@
 import 'package:docket/core/theme/desk_colors.dart';
 import 'package:docket/core/theme/desk_typography.dart';
 import 'package:docket/core/utils/resource_utils.dart';
-import 'package:docket/models/resources_model.dart';
-import 'package:docket/models/stream_model.dart';
+import 'package:docket/models/resources_model/resources_model.dart';
+import 'package:docket/models/stream_model/stream_model.dart';
 import 'package:flutter/material.dart';
 
 /// A small name above its number.

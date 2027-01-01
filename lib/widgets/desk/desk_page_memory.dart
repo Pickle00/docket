@@ -1,4 +1,4 @@
-import 'package:docket/models/desk_place_model.dart';
+import 'package:docket/models/desk_place_model/desk_place_model.dart';
 import 'package:flutter/widgets.dart';
 
 /// Where the pagers below it remember the page they are on. A pager with none

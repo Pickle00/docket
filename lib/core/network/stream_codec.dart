@@ -1,7 +1,7 @@
 import 'package:docket/core/network/link_protocol.dart';
 import 'package:docket/core/utils/stream_utils.dart';
-import 'package:docket/models/stream_model.dart';
-import 'package:docket/models/volume_model.dart';
+import 'package:docket/models/stream_model/stream_model.dart';
+import 'package:docket/models/volume_model/volume_model.dart';
 
 Map<String, dynamic> encodeStreamCommand(StreamCommand command) =>
     switch (command) {

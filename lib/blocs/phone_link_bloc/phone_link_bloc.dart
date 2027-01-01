@@ -1,6 +1,6 @@
 import 'package:docket/core/errors/app_exceptions.dart';
 import 'package:docket/core/errors/error_handler.dart';
-import 'package:docket/models/link_status_model.dart';
+import 'package:docket/models/link_status_model/link_status_model.dart';
 import 'package:docket/repositories/phone_link_repo/phone_link_repo.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';

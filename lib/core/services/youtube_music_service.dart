@@ -7,8 +7,8 @@ import 'package:docket/core/network/extension_protocol.dart';
 import 'package:docket/core/security/link_security.dart';
 import 'package:docket/core/services/music_player.dart';
 import 'package:docket/core/utils/youtube_utils.dart';
-import 'package:docket/models/extension_link_model.dart';
-import 'package:docket/models/song_model.dart';
+import 'package:docket/models/extension_link_model/extension_link_model.dart';
+import 'package:docket/models/song_model/song_model.dart';
 
 /// YouTube Music, as the Docket browser extension reports it. It only listens
 /// on this PC, only once a key exists, and only lets in the extension that
