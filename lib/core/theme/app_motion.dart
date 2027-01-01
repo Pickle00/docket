@@ -9,6 +9,14 @@ abstract final class AppMotion {
   /// when the next one arrives.
   static const Duration reading = Duration(seconds: 1);
 
+  /// How often a moving indicator is redrawn: fifteen times a second. A graph
+  /// slides about a pixel in that time.
+  static const Duration glideStep = Duration(milliseconds: 66);
+
+  /// The least time between two redraws that follow a song, so that a song
+  /// which stands at its end cannot redraw without a pause.
+  static const Duration shortest = Duration(milliseconds: 50);
+
   /// How often a song's progress is redrawn. The bar moves so slowly that
   /// drawing it on every frame shows no difference.
   static const Duration progressStep = Duration(milliseconds: 250);

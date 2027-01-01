@@ -116,7 +116,7 @@ class _DeskPagerState extends State<DeskPager> {
   Widget _still(int index, Widget page) => ListenableBuilder(
     listenable: _controller,
     child: page,
-    builder: (_, child) => TickerMode(enabled: _shows(index), child: child!),
+    builder: (_, child) => _Resting(shown: _shows(index), page: child!),
   );
 
   @override
@@ -167,6 +167,29 @@ class _DeskPagerState extends State<DeskPager> {
       ),
     ],
   );
+}
+
+/// Rests a page that cannot be seen, which is kept alive: its animations and
+/// timers stop, and news does not build it again until it comes back into view.
+class _Resting extends StatefulWidget {
+  const _Resting({required this.shown, required this.page});
+
+  final bool shown;
+  final Widget page;
+
+  @override
+  State<_Resting> createState() => _RestingState();
+}
+
+class _RestingState extends State<_Resting> {
+  late Widget _page = widget.page;
+
+  @override
+  Widget build(BuildContext context) {
+    // The same widget as before is not built again.
+    if (widget.shown) _page = widget.page;
+    return TickerMode(enabled: widget.shown, child: _page);
+  }
 }
 
 /// Keeps an inner pager on its page while another outer page is shown.

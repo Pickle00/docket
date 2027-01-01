@@ -28,8 +28,6 @@ class SyncedLyrics extends StatelessWidget {
   final double gap;
   final bool showPrevious;
 
-  static const Duration _check = Duration(milliseconds: 100);
-
   /// Shown during an introduction or a break.
   static const String _rest = '♪';
 
@@ -46,7 +44,8 @@ class SyncedLyrics extends StatelessWidget {
       return SongPosition(
         playback: desk.playback,
         durationMs: desk.song?.durationMs ?? 0,
-        every: _check,
+        wait: (position) =>
+            timeToNextLine(desk.lyrics?.lines ?? const [], position),
         builder: (context, position) => LyricScroll(
           // Another song starts over, without scrolling.
           key: ValueKey(desk.song?.id),

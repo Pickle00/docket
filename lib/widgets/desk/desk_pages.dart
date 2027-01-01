@@ -1,5 +1,6 @@
 import 'package:docket/core/theme/desk_colors.dart';
 import 'package:docket/core/theme/desk_sizes.dart';
+import 'package:docket/core/utils/playback_utils.dart';
 import 'package:docket/core/utils/stream_utils.dart';
 import 'package:docket/models/desk_model.dart';
 import 'package:docket/models/desk_place_model.dart';
@@ -10,6 +11,7 @@ import 'package:docket/widgets/desk/home/home_page.dart';
 import 'package:docket/widgets/desk/mic/mic_overlay.dart';
 import 'package:docket/widgets/desk/music/music_page.dart';
 import 'package:docket/widgets/desk/pc/pc_page.dart';
+import 'package:docket/widgets/desk/rebuild_on.dart';
 import 'package:docket/widgets/desk/stream/obs_drawer.dart';
 import 'package:docket/widgets/desk/stream/on_air.dart';
 import 'package:docket/widgets/desk/stream/stream_page.dart';
@@ -92,12 +94,16 @@ class _DeskPagesState extends State<DeskPages> {
             dotsAlignment: Alignment.bottomCenter,
             dotsPadding: const EdgeInsets.only(bottom: DeskSizes.dotsBottom),
             pages: [
-              _fade(HomePage(desk: desk)),
-              _fade(MusicPage(desk: desk)),
-              _fade(PcPage(desk: desk)),
-              ClockPage(onSettings: widget.onSettings),
+              _fade((songParts(desk), desk.history), HomePage(desk: desk)),
+              _fade(songParts(desk), MusicPage(desk: desk)),
+              _fade((desk.history, desk.apps, desk.icons), PcPage(desk: desk)),
+              RebuildOn(
+                shows: widget.onSettings == null,
+                child: ClockPage(onSettings: widget.onSettings),
+              ),
               if (stream != null)
                 _fade(
+                  (stream, desk.history, desk.connected),
                   StreamPage(
                     desk: desk,
                     onMixer: () => _showMixer(open: true),
@@ -127,9 +133,10 @@ class _DeskPagesState extends State<DeskPages> {
     );
   }
 
-  /// What came from the PC is dimmed while there is no connection to it.
-  Widget _fade(Widget page) => Opacity(
+  /// What came from the PC is dimmed while there is no connection to it. The
+  /// page is built again when [shows] changes.
+  Widget _fade(Object shows, Widget page) => Opacity(
     opacity: widget.desk.connected ? 1 : DeskSizes.staleOpacity,
-    child: page,
+    child: RebuildOn(shows: shows, child: page),
   );
 }

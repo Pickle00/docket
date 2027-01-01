@@ -1,4 +1,5 @@
 import 'package:docket/core/utils/app_clock.dart';
+import 'package:docket/models/desk_model.dart';
 import 'package:docket/models/song_model.dart';
 
 /// Where the song is now. Between two messages it moves on by itself.
@@ -20,3 +21,7 @@ String formatSongTime(int milliseconds) {
       ? '${time.inHours}:${'$minutes'.padLeft(2, '0')}:$seconds'
       : '$minutes:$seconds';
 }
+
+/// Everything the song's cards and pages read.
+Object songParts(DeskModel desk) =>
+    (desk.song, desk.cover, desk.playback, desk.lyrics);

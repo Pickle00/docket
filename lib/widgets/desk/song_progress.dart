@@ -25,7 +25,7 @@ class SongProgress extends StatelessWidget {
       child: SongPosition(
         playback: desk.playback,
         durationMs: length,
-        every: AppMotion.progressStep,
+        wait: (_) => AppMotion.progressStep,
         builder: (context, position) => Semantics(
           label:
               'Song position ${formatSongTime(position)} '

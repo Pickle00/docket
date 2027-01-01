@@ -1,23 +1,27 @@
 import 'dart:async';
 
+import 'package:docket/core/theme/app_motion.dart';
 import 'package:docket/core/utils/playback_utils.dart';
 import 'package:docket/models/song_model.dart';
 import 'package:flutter/material.dart';
 
-/// Rebuilds its child as the song moves on, [every] so often. A paused song
-/// rebuilds nothing.
+/// Rebuilds its child as the song moves on, each time [wait] says there is
+/// something new to draw. A paused song rebuilds nothing.
 class SongPosition extends StatefulWidget {
   const SongPosition({
     required this.playback,
     required this.durationMs,
     required this.builder,
-    required this.every,
+    required this.wait,
     super.key,
   });
 
   final PlaybackModel? playback;
   final int durationMs;
-  final Duration every;
+
+  /// How long after a position in the song the child looks different, or null
+  /// when it stays as it is.
+  final Duration? Function(int positionMs) wait;
   final Widget Function(BuildContext context, int positionMs) builder;
 
   @override
@@ -38,17 +42,25 @@ class _SongPositionState extends State<SongPosition> {
   @override
   void didUpdateWidget(SongPosition old) {
     super.didUpdateWidget(old);
-    if (old.playback?.playing != widget.playback?.playing ||
-        old.every != widget.every) {
-      _follow();
-    }
+    // The position may have moved, or there may be other lines now.
+    _follow();
   }
+
+  int get _position => switch (widget.playback) {
+    final playback? => positionAt(playback, durationMs: widget.durationMs),
+    null => 0,
+  };
 
   void _follow() {
     _timer?.cancel();
     // A hidden page or window must not be redrawn.
     if (!_visible || !(widget.playback?.playing ?? false)) return;
-    _timer = Timer.periodic(widget.every, (_) => setState(() {}));
+    final wait = widget.wait(_position);
+    if (wait == null) return;
+    _timer = Timer(wait < AppMotion.shortest ? AppMotion.shortest : wait, () {
+      setState(() {});
+      _follow();
+    });
   }
 
   @override
@@ -58,13 +70,5 @@ class _SongPositionState extends State<SongPosition> {
   }
 
   @override
-  Widget build(BuildContext context) {
-    final playback = widget.playback;
-    return widget.builder(
-      context,
-      playback == null
-          ? 0
-          : positionAt(playback, durationMs: widget.durationMs),
-    );
-  }
+  Widget build(BuildContext context) => widget.builder(context, _position);
 }

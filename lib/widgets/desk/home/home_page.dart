@@ -1,5 +1,6 @@
 import 'package:docket/core/theme/desk_colors.dart';
 import 'package:docket/core/theme/desk_sizes.dart';
+import 'package:docket/core/utils/playback_utils.dart';
 import 'package:docket/core/utils/resource_utils.dart';
 import 'package:docket/models/desk_model.dart';
 import 'package:docket/models/desk_place_model.dart';
@@ -8,6 +9,7 @@ import 'package:docket/widgets/desk/home/music_tile.dart';
 import 'package:docket/widgets/desk/home/pc_network_tile.dart';
 import 'package:docket/widgets/desk/home/pc_overview.dart';
 import 'package:docket/widgets/desk/home/pc_single.dart';
+import 'package:docket/widgets/desk/rebuild_on.dart';
 import 'package:flutter/material.dart';
 
 /// The song on the left and the PC on the right.
@@ -43,7 +45,13 @@ class HomePage extends StatelessWidget {
       child: Row(
         spacing: DeskSizes.tileGap,
         children: [
-          Expanded(child: MusicTile(desk: desk)),
+          // The PC's readings do not rebuild the song.
+          Expanded(
+            child: RebuildOn(
+              shows: songParts(desk),
+              child: MusicTile(desk: desk),
+            ),
+          ),
           Expanded(
             child: Material(
               color: DeskColors.of(context).panel,

@@ -111,6 +111,13 @@ int currentLine(List<LyricLineModel> lines, int positionMs) {
   return low - 1;
 }
 
+/// How long after [positionMs] the next line starts, or null after the last one.
+Duration? timeToNextLine(List<LyricLineModel> lines, int positionMs) {
+  final next = currentLine(lines, positionMs) + 1;
+  if (next >= lines.length) return null;
+  return Duration(milliseconds: (lines[next].timeMs ?? 0) - positionMs);
+}
+
 String _clip(String line) {
   final text = line.trim();
   return text.runes.length <= _maxLineLength
