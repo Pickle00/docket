@@ -1,4 +1,5 @@
 import 'package:docket/blocs/desk_bloc/desk_bloc.dart';
+import 'package:docket/blocs/desk_place_bloc/desk_place_bloc.dart';
 import 'package:docket/blocs/display_settings_bloc/display_settings_bloc.dart';
 import 'package:docket/core/router/app_routes.dart';
 import 'package:docket/core/theme/app_spacing.dart';
@@ -9,6 +10,7 @@ import 'package:docket/core/utils/display_utils.dart';
 import 'package:docket/models/desk_model.dart';
 import 'package:docket/models/display_settings_model.dart';
 import 'package:docket/widgets/desk/desk_canvas.dart';
+import 'package:docket/widgets/desk/desk_page_memory.dart';
 import 'package:docket/widgets/desk/desk_pages.dart';
 import 'package:docket/widgets/desk/every_minute.dart';
 import 'package:flutter/material.dart';
@@ -29,33 +31,47 @@ class DeskDisplay extends StatelessWidget {
         _ => const DisplaySettingsModel(),
       },
     );
-    return DeskCanvas(
-      child: EveryMinute(
-        builder: (context, now) {
-          final night = isNightAt(settings, now);
-          return Theme(
-            data: Theme.of(
-              context,
-            ).copyWith(extensions: [night ? DeskColors.dark : DeskColors.day]),
-            child: Transform.translate(
-              offset: pixelShiftAt(now),
-              child: BlocSelector<DeskBloc, DeskState, DeskModel>(
-                selector: (state) =>
-                    state is DeskSuccess ? state.desk : const DeskModel(),
-                builder: (context, desk) => Stack(
-                  fit: StackFit.expand,
-                  children: [
-                    DeskPages(
-                      desk: desk,
-                      onSettings: () => context.push(AppRoutes.phoneSettings),
-                    ),
-                    if (!desk.connected) _Disconnected(pcName: pcName),
-                  ],
+    // The pagers ask where they were once, so wait until that is known.
+    final placeRead = context.select<DeskPlaceBloc, bool>(
+      (bloc) => bloc.state is DeskPlaceSuccess || bloc.state is DeskPlaceError,
+    );
+    if (!placeRead) return ColoredBox(color: DeskColors.day.screen);
+    final places = context.read<DeskPlaceBloc>();
+    return DeskPageMemory(
+      pageOf: (panel) => switch (places.state) {
+        DeskPlaceSuccess(:final place) => place.pages[panel] ?? 0,
+        _ => 0,
+      },
+      onPage: (panel, page) =>
+          places.add(DeskPlaceEvent.moved(panel: panel, page: page)),
+      child: DeskCanvas(
+        child: EveryMinute(
+          builder: (context, now) {
+            final night = isNightAt(settings, now);
+            return Theme(
+              data: Theme.of(context).copyWith(
+                extensions: [night ? DeskColors.dark : DeskColors.day],
+              ),
+              child: Transform.translate(
+                offset: pixelShiftAt(now),
+                child: BlocSelector<DeskBloc, DeskState, DeskModel>(
+                  selector: (state) =>
+                      state is DeskSuccess ? state.desk : const DeskModel(),
+                  builder: (context, desk) => Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      DeskPages(
+                        desk: desk,
+                        onSettings: () => context.push(AppRoutes.phoneSettings),
+                      ),
+                      if (!desk.connected) _Disconnected(pcName: pcName),
+                    ],
+                  ),
                 ),
               ),
-            ),
-          );
-        },
+            );
+          },
+        ),
       ),
     );
   }

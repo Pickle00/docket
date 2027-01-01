@@ -1,6 +1,7 @@
 import 'package:docket/core/theme/desk_colors.dart';
 import 'package:docket/core/theme/desk_sizes.dart';
 import 'package:docket/models/desk_model.dart';
+import 'package:docket/models/desk_place_model.dart';
 import 'package:docket/widgets/desk/clock/clock_page.dart';
 import 'package:docket/widgets/desk/desk_pager.dart';
 import 'package:docket/widgets/desk/home/home_page.dart';
@@ -25,6 +26,7 @@ class DeskPages extends StatelessWidget {
       fit: StackFit.expand,
       children: [
         DeskPager(
+          panel: DeskPanel.screens,
           dotsAlignment: Alignment.bottomCenter,
           dotsPadding: const EdgeInsets.only(bottom: DeskSizes.dotsBottom),
           pages: [

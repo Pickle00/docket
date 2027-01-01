@@ -2,6 +2,7 @@ import 'package:docket/core/theme/desk_colors.dart';
 import 'package:docket/core/theme/desk_sizes.dart';
 import 'package:docket/core/theme/desk_typography.dart';
 import 'package:docket/models/desk_model.dart';
+import 'package:docket/models/desk_place_model.dart';
 import 'package:docket/widgets/desk/desk_pager.dart';
 import 'package:docket/widgets/desk/music/backdrop.dart';
 import 'package:docket/widgets/desk/music/lyrics_view.dart';
@@ -31,6 +32,7 @@ class MusicPage extends StatelessWidget {
       children: [
         Backdrop(cover: desk.cover),
         DeskPager(
+          panel: DeskPanel.music,
           axis: Axis.vertical,
           dotsAlignment: Alignment.centerRight,
           dotsPadding: const EdgeInsets.only(right: DeskSizes.dotsRight),

@@ -1,3 +1,5 @@
+import 'package:docket/models/desk_place_model.dart';
+import 'package:docket/widgets/desk/desk_page_memory.dart';
 import 'package:docket/widgets/desk/page_dots.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -9,6 +11,7 @@ class DeskPager extends StatefulWidget {
     required this.dotsAlignment,
     required this.dotsPadding,
     this.axis = Axis.horizontal,
+    this.panel,
     super.key,
   });
 
@@ -17,13 +20,35 @@ class DeskPager extends StatefulWidget {
   final Alignment dotsAlignment;
   final EdgeInsets dotsPadding;
 
+  /// Which set of pages these are, to come back to the one last shown.
+  final DeskPanel? panel;
+
   @override
   State<DeskPager> createState() => _DeskPagerState();
 }
 
 class _DeskPagerState extends State<DeskPager> {
-  final PageController _controller = PageController();
-  final ValueNotifier<int> _page = ValueNotifier(0);
+  late final PageController _controller;
+  late final ValueNotifier<int> _page;
+
+  @override
+  void initState() {
+    super.initState();
+    final panel = widget.panel;
+    final saved = panel == null
+        ? 0
+        : DeskPageMemory.maybeOf(context)?.pageOf(panel) ?? 0;
+    final first = saved.clamp(0, widget.pages.length - 1);
+    _controller = PageController(initialPage: first);
+    _page = ValueNotifier(first);
+  }
+
+  void _onPageChanged(int page) {
+    _page.value = page;
+    if (widget.panel case final panel?) {
+      DeskPageMemory.maybeOf(context)?.onPage(panel, page);
+    }
+  }
 
   /// Whether any of the page at [index] is in view, as it is mid swipe.
   bool _shows(int index) {
@@ -61,7 +86,7 @@ class _DeskPagerState extends State<DeskPager> {
         child: PageView(
           controller: _controller,
           scrollDirection: widget.axis,
-          onPageChanged: (page) => _page.value = page,
+          onPageChanged: _onPageChanged,
           children: [
             for (final (index, page) in widget.pages.indexed)
               _KeptAlive(child: _still(index, page)),

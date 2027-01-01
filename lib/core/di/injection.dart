@@ -1,4 +1,5 @@
 import 'package:docket/blocs/desk_bloc/desk_bloc.dart';
+import 'package:docket/blocs/desk_place_bloc/desk_place_bloc.dart';
 import 'package:docket/blocs/desktop_link_bloc/desktop_link_bloc.dart';
 import 'package:docket/blocs/display_settings_bloc/display_settings_bloc.dart';
 import 'package:docket/blocs/music_settings_bloc/music_settings_bloc.dart';
@@ -24,6 +25,7 @@ import 'package:docket/core/services/volume_service.dart';
 import 'package:docket/core/services/youtube_music_service.dart';
 import 'package:docket/core/storage/lyrics_cache.dart';
 import 'package:docket/repositories/desk_feed_repo/desk_feed_repo.dart';
+import 'package:docket/repositories/desk_place_repo/desk_place_repo.dart';
 import 'package:docket/repositories/desktop_link_repo/desktop_link_repo.dart';
 import 'package:docket/repositories/device_repo/device_repo.dart';
 import 'package:docket/repositories/display_settings_repo/display_settings_repo.dart';
@@ -52,7 +54,9 @@ void configureDependencies(DeviceRole role) {
         ..registerLazySingleton<DeskFeed>(() => DeskFeedRepo(link: sl()))
         ..registerFactory(() => DeskBloc(feed: sl()))
         ..registerLazySingleton(() => DisplaySettingsRepo(store: sl()))
-        ..registerFactory(() => DisplaySettingsBloc(repo: sl()));
+        ..registerFactory(() => DisplaySettingsBloc(repo: sl()))
+        ..registerLazySingleton(() => DeskPlaceRepo(store: sl()))
+        ..registerFactory(() => DeskPlaceBloc(repo: sl()));
     case DeviceRole.desktop:
       sl
         ..registerLazySingleton<PhoneFinder>(NsdPhoneFinder.new)

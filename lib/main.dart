@@ -1,4 +1,5 @@
 import 'package:docket/blocs/desk_bloc/desk_bloc.dart';
+import 'package:docket/blocs/desk_place_bloc/desk_place_bloc.dart';
 import 'package:docket/blocs/desktop_link_bloc/desktop_link_bloc.dart';
 import 'package:docket/blocs/display_settings_bloc/display_settings_bloc.dart';
 import 'package:docket/blocs/phone_link_bloc/phone_link_bloc.dart';
@@ -72,6 +73,12 @@ class _DocketAppState extends State<DocketApp> {
             create: (_) =>
                 sl<DisplaySettingsBloc>()
                   ..add(const DisplaySettingsEvent.started()),
+          ),
+          // Read at once, so that it is there when the display comes up.
+          BlocProvider(
+            lazy: false,
+            create: (_) =>
+                sl<DeskPlaceBloc>()..add(const DeskPlaceEvent.started()),
           ),
         ],
         child: app,
