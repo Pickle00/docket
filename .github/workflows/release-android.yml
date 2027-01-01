@@ -34,6 +34,9 @@ jobs:
             exit 1
           fi
           echo "VERSION=$version" >> "$GITHUB_ENV"
+          # Android only updates to a higher number, so each run adds its own.
+          build=$(sed -n 's/^version: *[^+[:space:]]*+\([0-9]*\).*/\1/p' pubspec.yaml)
+          echo "BUILD_NUMBER=$((${build:-0} + GITHUB_RUN_NUMBER))" >> "$GITHUB_ENV"
 
       - uses: actions/setup-java@v6
         with:
@@ -67,7 +70,7 @@ jobs:
       - name: Build the APK
         run: |
           flutter pub get
-          flutter build apk --release
+          flutter build apk --release --build-number="$BUILD_NUMBER"
           cp build/app/outputs/flutter-apk/app-release.apk "docket-$VERSION-android.apk"
 
       - name: Publish the release
