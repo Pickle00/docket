@@ -23,10 +23,11 @@ class LyricsView extends StatelessWidget {
     final colors = DeskColors.of(context);
     final secondary = songPalette(desk.cover, colors).secondary;
     return Padding(
+      // The song's times clear the buttons in the bottom corners.
       padding: const EdgeInsets.fromLTRB(
-        DeskSizes.margin,
+        DeskSizes.marginBesideDots,
         DeskSizes.tilePadding,
-        DeskSizes.margin,
+        DeskSizes.marginBesideDots,
         DeskSizes.marginBottom,
       ),
       child: Column(
