@@ -7,6 +7,8 @@
 
 #include <string>
 
+#include "app_name.h"
+
 // Docket's icon next to the clock, with its menu.
 class TrayIcon {
  public:
@@ -36,7 +38,7 @@ class TrayIcon {
 
   bool enabled_ = false;
   bool can_disconnect_ = false;
-  std::wstring status_ = L"Docket";
+  std::wstring status_ = APP_NAME_WIDE;
   NOTIFYICONDATA data_ = {};
 
   // Sent by Windows when the taskbar appears, also after it restarted.

@@ -4,6 +4,7 @@
 
 #include <algorithm>
 
+#include "app_name.h"
 #include "flutter_window.h"
 #include "utils.h"
 
@@ -14,7 +15,7 @@ constexpr char kStartupArgument[] = "--startup";
 
 // Brings the window of the copy that is already running to the front.
 void ShowRunningCopy() {
-  HWND window = ::FindWindow(L"FLUTTER_RUNNER_WIN32_WINDOW", L"Docket");
+  HWND window = ::FindWindow(L"FLUTTER_RUNNER_WIN32_WINDOW", APP_NAME_WIDE);
   if (!window) {
     return;
   }
@@ -41,7 +42,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev,
   // Two copies would fight over the phone. Debug builds are exempt, because
   // one of them can act as the phone.
 #ifndef _DEBUG
-  ::CreateMutex(nullptr, FALSE, L"Local\\Docket.SingleInstance");
+  ::CreateMutex(nullptr, FALSE, APP_MUTEX);
   if (::GetLastError() == ERROR_ALREADY_EXISTS) {
     if (!started_by_windows) {
       ShowRunningCopy();
@@ -62,7 +63,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev,
   Win32Window::Point origin(10, 10);
   // Just large enough for what the window shows.
   Win32Window::Size size(720, 560);
-  if (!window.Create(L"Docket", origin, size)) {
+  if (!window.Create(APP_NAME_WIDE, origin, size)) {
     return EXIT_FAILURE;
   }
   window.SetQuitOnClose(true);

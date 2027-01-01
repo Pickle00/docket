@@ -9,6 +9,21 @@
       "deviceId": "windows"
     },
     {
+      "name": "Desktop app (Windows, dev)",
+      "type": "dart",
+      "request": "launch",
+      "program": "lib/main.dart",
+      "deviceId": "windows",
+      "toolArgs": ["--dart-define=DOCKET_FLAVOR=dev"]
+    },
+    {
+      "name": "Mobile app (selected phone, dev)",
+      "type": "dart",
+      "request": "launch",
+      "program": "lib/main.dart",
+      "toolArgs": ["--flavor", "dev"]
+    },
+    {
       // Runs on the phone picked in the bottom right corner of VS Code.
       "name": "Mobile app (selected phone)",
       "type": "dart",

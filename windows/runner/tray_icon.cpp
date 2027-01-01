@@ -2,6 +2,7 @@
 
 #include <strsafe.h>
 
+#include "app_name.h"
 #include "resource.h"
 
 namespace {
@@ -106,11 +107,11 @@ TrayIcon::Action TrayIcon::ShowMenu() {
   HMENU menu = ::CreatePopupMenu();
   ::AppendMenu(menu, MF_STRING | MF_GRAYED, 0, EscapeForMenu(status_).c_str());
   ::AppendMenu(menu, MF_SEPARATOR, 0, nullptr);
-  ::AppendMenu(menu, MF_STRING, kOpenItem, L"Open Docket");
+  ::AppendMenu(menu, MF_STRING, kOpenItem, L"Open " APP_NAME_WIDE);
   if (can_disconnect_) {
     ::AppendMenu(menu, MF_STRING, kDisconnectItem, L"Disconnect");
   }
-  ::AppendMenu(menu, MF_STRING, kQuitItem, L"Quit Docket");
+  ::AppendMenu(menu, MF_STRING, kQuitItem, L"Quit " APP_NAME_WIDE);
   ::SetMenuDefaultItem(menu, kOpenItem, FALSE);
 
   POINT cursor;

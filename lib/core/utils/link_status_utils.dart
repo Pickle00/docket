@@ -1,3 +1,4 @@
+import 'package:docket/core/di/app_flavor.dart';
 import 'package:docket/models/device_model.dart';
 import 'package:docket/models/link_status_model.dart';
 
@@ -24,7 +25,7 @@ String desktopProblemText(DesktopLinkProblem problem, String? phoneName) {
 String trayStatusText(DesktopLinkStatusModel status) {
   final phone = status.phoneName ?? 'Phone';
   return switch (status.phase) {
-    DesktopLinkPhase.finding => 'Docket: no phone connected',
+    DesktopLinkPhase.finding => '$appName: no phone connected',
     DesktopLinkPhase.connecting ||
     DesktopLinkPhase.comparing => '$phone: connecting',
     DesktopLinkPhase.connected => '$phone: connected',

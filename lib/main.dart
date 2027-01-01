@@ -3,6 +3,7 @@ import 'package:docket/blocs/desk_place_bloc/desk_place_bloc.dart';
 import 'package:docket/blocs/desktop_link_bloc/desktop_link_bloc.dart';
 import 'package:docket/blocs/display_settings_bloc/display_settings_bloc.dart';
 import 'package:docket/blocs/phone_link_bloc/phone_link_bloc.dart';
+import 'package:docket/core/di/app_flavor.dart';
 import 'package:docket/core/di/device_role.dart';
 import 'package:docket/core/di/injection.dart';
 import 'package:docket/core/router/app_router.dart';
@@ -53,7 +54,7 @@ class _DocketAppState extends State<DocketApp> {
   @override
   Widget build(BuildContext context) {
     final app = MaterialApp.router(
-      title: 'Docket',
+      title: appName,
       debugShowCheckedModeBanner: false,
       theme: AppTheme.dark,
       routerConfig: _router,

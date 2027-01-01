@@ -49,6 +49,17 @@ endfunction()
 set(FLUTTER_MANAGED_DIR "${CMAKE_CURRENT_SOURCE_DIR}/flutter")
 add_subdirectory(${FLUTTER_MANAGED_DIR})
 
+# Flutter has no flavours on Windows, so the dev copy is asked for with
+# --dart-define=DOCKET_FLAVOR=dev. Flutter hands it over in base64.
+set(FLUTTER_CONFIG "${FLUTTER_MANAGED_DIR}/ephemeral/generated_config.cmake")
+file(READ "${FLUTTER_CONFIG}" FLUTTER_CONFIG_TEXT)
+string(FIND "${FLUTTER_CONFIG_TEXT}" "RE9DS0VUX0ZMQVZPUj1kZXY=" DEV_FLAVOR_AT)
+if(NOT DEV_FLAVOR_AT EQUAL -1)
+  add_definitions(-DDOCKET_DEV)
+endif()
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
+  "${FLUTTER_CONFIG}")
+
 # Application build; see runner/CMakeLists.txt.
 add_subdirectory("runner")
 

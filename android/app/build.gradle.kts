@@ -30,6 +30,20 @@ android {
         versionName = flutter.versionName
     }
 
+    // dev installs beside prod, as its own app.
+    flavorDimensions += "environment"
+    productFlavors {
+        create("dev") {
+            dimension = "environment"
+            applicationIdSuffix = ".dev"
+            manifestPlaceholders["appName"] = "Docket Dev"
+        }
+        create("prod") {
+            dimension = "environment"
+            manifestPlaceholders["appName"] = "Docket"
+        }
+    }
+
     buildTypes {
         release {
             // TODO: Add your own signing config for the release build.

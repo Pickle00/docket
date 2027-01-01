@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:docket/core/di/app_flavor.dart';
 import 'package:docket/core/errors/app_exceptions.dart';
 import 'package:win32_registry/win32_registry.dart';
 
@@ -11,7 +12,7 @@ class StartupService {
   /// Where Windows keeps the on and off choices from its own Startup apps list.
   static const String _choicePath =
       r'Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run';
-  static const String _entry = 'Docket';
+  static const String _entry = appName;
 
   /// The argument tells the app to open quietly. Must match main.cpp.
   String get _command => '"${Platform.resolvedExecutable}" --startup';

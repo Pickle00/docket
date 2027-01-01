@@ -48,7 +48,7 @@ Windows app, in `build\windows\x64\runner\Release` (keep the whole folder togeth
 flutter build windows --release
 ```
 
-Android app, one APK for every phone, `build\app\outputs\flutter-apk\app-release.apk` (signed with debug keys, so for your own phone):
+Android app, one APK for every phone, `build\app\outputs\flutter-apk\app-prod-release.apk` (signed with debug keys, so for your own phone):
 
 ```powershell
 flutter build apk --release
@@ -61,6 +61,24 @@ iOS, on a Mac, after setting your signing team in `ios/Runner.xcworkspace`:
 ```sh
 flutter build ios --release
 ```
+
+### Dev copy
+
+A second app called **Docket Dev**, with its own id (`com.callmepickle.docket.dev`), settings and pairing, so it can sit beside the real one. The commands above build the real one (`prod`). A dev APK is `app-dev-release.apk`.
+
+Android and iOS:
+
+```powershell
+flutter build apk --release --flavor dev
+```
+
+Windows has no flavours in Flutter, so it takes a setting instead. The installer script then makes `DocketDevSetup-<version>.exe`:
+
+```powershell
+flutter build windows --release --dart-define=DOCKET_FLAVOR=dev
+```
+
+The same options work with `flutter run`. Both PC apps listen for the browser extension on the same port, so quit one before using YouTube Music with the other.
 
 ## Connect your phone
 
