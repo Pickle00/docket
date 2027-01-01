@@ -1,4 +1,4 @@
-/// Constants both sides of the link agree on. See docs/REQUIREMENTS.md, section 5.
+/// Constants both sides of the link agree on.
 abstract final class LinkProtocol {
   static const int version = 1;
   static const String serviceType = '_docket._tcp';

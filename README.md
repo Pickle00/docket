@@ -108,4 +108,4 @@ After changing a model or a bloc:
 dart run build_runner build
 ```
 
-More detail is in [the requirements](docs/REQUIREMENTS.md). The typeface is Google Sans Flex, under the [Open Font License](assets/fonts/OFL.txt).
+The typeface is Google Sans Flex, under the [Open Font License](assets/fonts/OFL.txt).

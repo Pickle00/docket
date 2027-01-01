@@ -43,3 +43,6 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Working notes, kept on this computer only
+/docs/REQUIREMENTS.md
