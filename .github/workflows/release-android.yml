@@ -64,13 +64,11 @@ jobs:
             "keyPassword=$password" > android/key.properties
           echo "SIGNED=true" >> "$GITHUB_ENV"
 
-      - name: Build the APKs
+      - name: Build the APK
         run: |
           flutter pub get
-          flutter build apk --release --split-per-abi
-          for abi in arm64-v8a armeabi-v7a x86_64; do
-            cp "build/app/outputs/flutter-apk/app-$abi-release.apk" "docket-$VERSION-android-$abi.apk"
-          done
+          flutter build apk --release
+          cp build/app/outputs/flutter-apk/app-release.apk "docket-$VERSION-android.apk"
 
       - name: Publish the release
         env:
@@ -81,12 +79,11 @@ jobs:
           {
             printf '%s\n\n' "$EXTRA"
             git log --no-merges --pretty='- %s' "${previous:+$previous..}HEAD"
-            printf '\n> Most phones need the arm64-v8a file. Older 32-bit phones need armeabi-v7a.\n'
             if [ "${SIGNED:-}" != "true" ]; then
               printf '\n> Signed with a temporary key. Uninstall an older Docket before installing it.\n'
             fi
           } > notes.md
-          gh release create "android-v$VERSION" "docket-$VERSION-android-"*.apk \
+          gh release create "android-v$VERSION" "docket-$VERSION-android.apk" \
             --target "$GITHUB_SHA" \
             --title "Docket for Android $VERSION" \
             --notes-file notes.md \
