@@ -102,6 +102,10 @@ class BusiestAppCard extends StatelessWidget {
                 overflow: TextOverflow.ellipsis,
                 style: DeskTypography.appName.copyWith(color: colors.text),
               ),
+              Text(
+                '${formatAppMemory(app.memoryGb)} of memory',
+                style: DeskTypography.caption.copyWith(color: colors.secondary),
+              ),
               FittedBox(
                 fit: BoxFit.scaleDown,
                 child: Row(
